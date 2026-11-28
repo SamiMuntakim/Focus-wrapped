@@ -80,7 +80,7 @@ const slot = (id) => resize((width) => renderSlot(id, rows, {person, width}));
     <div class="footnotes">
       <p>All ratings are self-reported at the moment of listening, so the dashboard shows what focus is linked to, not what causes it. Every song had music playing; there is no silent baseline.</p>
       <p>Exercise is excluded from hard-task analysis: workouts were sometimes rated as high-focus, but they demand physical, not cognitive, focus.</p>
-      <p>Manavpreet’s ratings repeat almost identically within each activity, and every song has lyrics. Their rows are kept, and every headline holds without them.</p>
+      <p>Manavpreet rated songs very consistently within each activity, and all of their songs had lyrics, so we double-checked that every headline also holds without their rows. It does.</p>
     </div>
   </div>
 </section>

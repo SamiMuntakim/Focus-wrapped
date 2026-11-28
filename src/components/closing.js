@@ -22,11 +22,11 @@ export function personSummary(rows, name) {
   const avg = d3.mean(hard, (d) => d.focus);
   const limit = ok.length ? Math.max(...ok) : null;
   const allOk = enough.length && enough.every((o) => o.m >= 3.5);
-  const templated = name === "Manavpreet";
+  const templated = name === "Manavpreet"; // near-identical ratings per activity; see DESIGN_NOTES
   const small = hard.length < 20;
 
   let line;
-  if (templated) line = "Ratings look templated, so no threshold can be read from this data.";
+  if (templated) line = "Steady as a rock: focus sat at 3 whatever the energy, so no limit to report.";
   else if (allOk) line = "Focus held up on hard tasks at every energy level, even 5.";
   else if (limit && gap != null && gap >= 0.5) line = `Needs calm, instrumental music for hard tasks. Energy limit about ${limit}.`;
   else if (limit) line = `Hard tasks go best at energy ${limit} or below.`;

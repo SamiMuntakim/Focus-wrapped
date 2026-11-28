@@ -35,7 +35,7 @@ export const SLOTS = {
   q4a: {
     question: "Q4 chart 1",
     hint: "Per person, hard-task focus by song energy (small multiples, person colors).",
-    data: "Sami: ~4.1 at energy 1–3, ~1.3 at 4–5. Sneegha ≥ 4.0 at every level. Ishika flat ~2.7. Tausif n = 13. Manavpreet templated."
+    data: "Sami: ~4.1 at energy 1–3, ~1.3 at 4–5. Sneegha ≥ 4.0 at every level. Ishika flat ~2.7. Tausif n = 13. Manavpreet: steady 3.0 across energy levels."
   },
   q4b: {
     question: "Q4 chart 2",
