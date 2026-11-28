@@ -79,8 +79,6 @@ const slot = (id) => resize((width) => renderSlot(id, rows, {person, width}));
     ${closingCards(rows, {person})}
     <div class="footnotes">
       <p>All ratings are self-reported at the moment of listening, so the dashboard shows what focus is linked to, not what causes it. Every song had music playing; there is no silent baseline.</p>
-      <p>Exercise is excluded from hard-task analysis: workouts were sometimes rated as high-focus, but they demand physical, not cognitive, focus.</p>
-      <p>Manavpreet rated songs very consistently within each activity, and all of their songs had lyrics, so we double-checked that every headline also holds without their rows. It does.</p>
-    </div>
+      <p>Exercise is excluded from hard-task analysis: workouts were sometimes rated as high-focus, but they demand physical, not cognitive, focus.</p>    </div>
   </div>
 </section>
