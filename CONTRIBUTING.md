@@ -1,11 +1,10 @@
 # Adding your chart to Focus Wrapped
 
-Each research question has two chart slots. Seven slots are still placeholders:
+Each research question has two chart slots. Five slots are still placeholders:
 
 | Slot | Question |
 |---|---|
-| `q1a`, `q1b` | Q1 Lyrics and cognitive load |
-| `q2b` | Q2 Energy mismatch (chart 2; `q2a` is done) |
+| `q1b` | Q1 Lyrics and cognitive load (chart 2; `q1a` is done) |
 | `q3a`, `q3b` | Q3 Genre by task type |
 | `q4a`, `q4b` | Q4 Individual thresholds |
 
@@ -56,6 +55,6 @@ npm run analyze    # prints the analysis numbers for all four questions
 - Use `PERSON_COLOR` for people, always. Use `EASY`/`HARD` for task type. Don't introduce new colours for identity.
 - Thin marks, `GRID` gridlines, one y-axis, and direct labels instead of a legend when there are 4 or fewer series.
 - Show n and 95% CIs when comparing averages (`stat(values)` gives `{n, mean, lo, hi}`). Hide or grey groups below the minimum n (5; 10 for genres).
-- Every chart needs a `Plot.tip(..., Plot.pointer(...))` tooltip with exact values.
+- Every chart needs a `Plot.tip(..., Plot.pointer(...))` tooltip with exact values. Charts drawn with D3 or HTML use `hoverTip()` from `theme.js` instead.
 - Respond to `person` (the global "Whose Wrapped?" selector): filter, or highlight that person.
 - Say "linked to", not "causes". Lyrics are confounded with person (Sneegha logged most instrumental songs), so compare within person. Don't rely on Manavpreet's rows for a headline, because they look templated.

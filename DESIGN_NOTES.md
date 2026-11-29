@@ -44,5 +44,14 @@ Running log of design and implementation decisions, for the final report.
 - On narrow screens the x-axis end labels shorten to "Calmer" and "More intense", and the right margin shrinks.
 - Title rewrite verified: Sami shows the drop; Sneegha, Ishika, Tausif and Manavpreet get the "didn't clearly cut focus" title, matching the per-person analysis.
 
+## Q1 chart 1 and Q2 chart 2 (Sneegha): port notes
+- Source: Sneegha's notebook `@sneegha-mr/group-11-sneeghas-visuals` (v56). Design kept: activity rings (outer = no lyrics, inner = with lyrics, centre = gap, sorted by focus needed, outcome switch) and mood journey + energy check (activity pills, most common start/end mood, wanted vs played energy track).
+- Both now read the shared cleaned rows and follow the global "Whose Wrapped?" selector; her per-chart Listener dropdowns were removed.
+- **Rings, Everyone view:** lyrics are confounded with person, so only people who logged both kinds (Ishika, Sneegha, Sami, Tausif) are included, and each rating is centred on that person's own average. Result: Studying gap −1.5 (95% CI −1.8 to −1.2); r = −0.92 between focus needed and the lyrics effect across 6 activities (Exercise excluded from r, team decision).
+- **Rings verdicts** ("lyrics worse/better") now need a 95% CI on the gap that excludes zero; otherwise "about the same" (under her threshold) or "no clear gap". Groups under MIN_N are hidden.
+- **Colours:** her lyrics orange `#e76624` / no-lyrics blue `#338ced` passed the validator on `#121212` (CVD ΔE 27.5) and were kept. Her wanted/played pair (`#9ad1ff`/`#f2a93b`) failed the lightness band and chroma floor, so it became `#4c95e8`/`#c4841a` (CVD ΔE 26.4). Values and labels are in text tokens, with coloured dots carrying identity.
+- **Mood chart:** emoji faces became mood words in display type (the dashboard uses no emoji). Wanted and played energy show 95% CI bars and a tooltip. Her notebook computed focus for songs 2+ steps off the wanted energy but didn't show it; it now sits next to the "within 1 step" chip (Studying, everyone: 3.8 vs 2.2).
+- Both charts are width-responsive (rings reflow from one row of 7 to rows of 2 on phones) and keyboard-focusable for tooltips.
+
 ## Placeholder slots
-Seven of the eight charts come from teammates. Each slot renders a dashed placeholder showing the question, a suggested angle and the analysis numbers, so the story reads end to end now. `src/components/charts.js` is the registry; CONTRIBUTING.md is the plug-in contract.
+Five of the eight charts come from teammates. Each remaining slot renders a dashed placeholder showing the question, a suggested angle and the analysis numbers, so the story reads end to end now. `src/components/charts.js` is the registry; CONTRIBUTING.md is the plug-in contract.

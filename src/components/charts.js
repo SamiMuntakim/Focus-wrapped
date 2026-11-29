@@ -3,25 +3,19 @@
 // (rows, {person, width}) => HTMLElement (use figure() from theme.js), import it
 // here, and set `render` on your slot. See CONTRIBUTING.md.
 import {focusChart} from "./energyMismatch.js";
+import {lyricsRings} from "./lyricsRings.js";
+import {moodEnergy} from "./moodEnergy.js";
 import {CREDITS} from "./theme.js";
 
 export const SLOTS = {
-  q1a: {
-    question: "Q1 chart 1",
-    hint: "Within each person, compare focus with lyrics vs instrumental on hard vs easy tasks (lyrics are confounded with person).",
-    data: "Hard tasks: instrumental 4.31 vs lyrics 2.73; within-person gap +0.94 (p < .001), positive for all 4 people with both. Easy tasks: no gap (−0.06)."
-  },
+  q1a: {question: "Q1 chart 1", render: lyricsRings},
   q1b: {
     question: "Q1 chart 2",
     hint: "Show whether the lyrics gap holds at every song-energy level on hard tasks.",
     data: "Hard tasks, lyrics vs instrumental focus by energy 1–5: 3.3/4.5, 2.9/4.5, 3.0/4.3, 2.3/3.5, 2.1/4.6."
   },
   q2a: {question: "Q2 chart 1", render: focusChart},
-  q2b: {
-    question: "Q2 chart 2",
-    hint: "Total stimulation (focus required + song energy, 2–10) vs focus: is there a ceiling?",
-    data: "Focus ≈ 3.7 up to load 7, ≈ 3.0 at 8+ (p < .001). Without Sami the drop disappears (3.55 vs 3.47), so show it per person."
-  },
+  q2b: {question: "Q2 chart 2", render: moodEnergy},
   q3a: {
     question: "Q3 chart 1",
     hint: "Average focus by genre for easy vs hard tasks, hiding genres with n < 10.",

@@ -125,6 +125,67 @@ figure.chart svg { overflow: visible; }
 .seg label:has(input:checked) { background: var(--ink); color: var(--surface); font-weight: 600; }
 .seg label:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: -2px; }
 
+/* Wrapping pill variant of .seg, for longer option lists. */
+.seg.pills { flex-wrap: wrap; gap: 6px; border: 0; border-radius: 0; overflow: visible; }
+.seg.pills label { border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px; }
+
+.chart-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; margin-bottom: 8px; }
+.chart-controls .seg { margin: 0; }
+.chart-key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--muted); }
+.key-item { display: inline-flex; align-items: center; gap: 6px; }
+.key-item i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+/* Tooltip for non-Plot charts (matches Plot.tip). */
+.htip {
+  position: absolute; z-index: 5; pointer-events: none; max-width: 280px;
+  background: #1e1e1e; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px;
+  font-size: 13px; line-height: 1.45; color: var(--ink); box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+}
+.htip strong { display: block; margin-bottom: 2px; }
+.htip span { color: var(--muted); }
+.htip b { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Q1 chart 1: activity rings */
+.rings { margin: 16px 0 0; }
+.rings g:focus-visible rect { stroke: var(--ink); stroke-width: 2; }
+
+/* Q2 chart 2: mood journey + energy check */
+.mood-energy { display: grid; gap: 14px; margin-top: 12px; }
+.mood-journey {
+  display: flex; align-items: center; justify-content: center; gap: 16px 28px; flex-wrap: wrap;
+  background: #1a1a1a; border-radius: 8px; padding: 22px 16px;
+}
+.mood-face { text-align: center; min-width: 150px; }
+.mood-cap { font-size: 12px; color: var(--faint); }
+.mood-word { font: 900 clamp(30px, 4.4vw, 48px)/1.05 var(--display); letter-spacing: -0.03em; margin: 6px 0 4px; }
+.mood-pct { font-size: 13px; color: var(--muted); }
+.mood-mid { text-align: center; }
+.mood-arrow { font-size: 30px; color: var(--muted); line-height: 1; }
+.mood-shift { font: 800 20px var(--body); font-variant-numeric: tabular-nums; }
+.energy-check { background: #1a1a1a; border-radius: 8px; padding: 18px 22px; }
+.e-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 6px; }
+.e-title { font-weight: 800; font-size: 15px; }
+.e-need { font-size: 13px; color: var(--muted); }
+.e-need b { color: var(--ink); }
+.e-track { position: relative; height: 96px; margin: 4px 14px 28px; }
+.e-line { position: absolute; left: 0; right: 0; top: 50%; height: 6px; border-radius: 3px; background: var(--grid); transform: translateY(-50%); }
+.e-tick { position: absolute; top: calc(50% + 30px); transform: translateX(-50%); font-size: 11px; color: var(--faint); white-space: nowrap; }
+.e-ci { position: absolute; height: 6px; border-radius: 3px; opacity: 0.45; }
+.e-dot {
+  position: absolute; top: 50%; width: 18px; height: 18px; border-radius: 50%;
+  border: 3px solid #1a1a1a; transform: translate(-50%, -50%); cursor: default;
+}
+.e-dot:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.e-lab { position: absolute; transform: translateX(-50%); font-size: 12px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.e-lab.up { bottom: calc(50% + 14px); }
+.e-lab.down { top: calc(50% + 12px); }
+.e-chips { display: flex; gap: 12px; flex-wrap: wrap; }
+.e-chip { flex: 1; min-width: 200px; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; text-align: center; }
+.e-chip-title { font-size: 12px; color: var(--muted); }
+.e-chip-val { font: 800 26px var(--body); font-variant-numeric: tabular-nums; }
+.e-chip-val span { font-size: 13px; font-weight: 400; color: var(--muted); }
+.e-chip-n { font-size: 11.5px; color: var(--faint); }
+
 /* ---------- placeholder slots ---------- */
 .slot {
   border: 1.5px dashed var(--line); border-radius: 8px; padding: 32px 24px;

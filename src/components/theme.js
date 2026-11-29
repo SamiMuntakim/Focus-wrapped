@@ -23,10 +23,10 @@ export const HARD = "#f2f2f2";
 
 // Chart authorship. Fill in names before submitting.
 export const CREDITS = {
-  q1a: "Team member",
+  q1a: "Sneegha",
   q1b: "Team member",
   q2a: "Sami",
-  q2b: "Team member",
+  q2b: "Sneegha",
   q3a: "Team member",
   q3b: "Team member",
   q4a: "Team member",
@@ -35,12 +35,59 @@ export const CREDITS = {
 
 export const MIN_N = 5;
 
-// Mean with a normal-approximation 95% CI, clamped to the 1–5 scale.
-export function stat(values) {
+// Mean with a normal-approximation 95% CI, clamped to the scale (1–5 by
+// default; pass [0, 1] for shares). `se` is the standard error.
+export function stat(values, [min, max] = [1, 5]) {
   const n = values.length;
   const mean = d3.mean(values);
-  const half = n > 1 ? (1.96 * d3.deviation(values)) / Math.sqrt(n) : 0;
-  return {n, mean, lo: Math.max(1, mean - half), hi: Math.min(5, mean + half)};
+  const se = n > 1 ? d3.deviation(values) / Math.sqrt(n) : 0;
+  const half = 1.96 * se;
+  return {n, mean, se, lo: Math.max(min, mean - half), hi: Math.min(max, mean + half)};
+}
+
+// Hover/focus tooltip for charts drawn without Plot (Plot charts use Plot.tip).
+// Same look as Plot's tip: a title line, then label/value rows.
+export function hoverTip(host) {
+  host.style.position = "relative";
+  const tip = document.createElement("div");
+  tip.className = "htip";
+  tip.setAttribute("role", "status");
+  tip.hidden = true;
+  host.append(tip);
+  return {
+    show(target, title, rows) {
+      const h = document.createElement("strong");
+      h.textContent = title;
+      tip.replaceChildren(h, ...rows.map(([k, v]) => {
+        const r = document.createElement("div");
+        const a = document.createElement("span");
+        a.textContent = `${k} `;
+        const b = document.createElement("b");
+        b.textContent = v;
+        r.append(a, b);
+        return r;
+      }));
+      tip.hidden = false;
+      const hb = host.getBoundingClientRect(), tb = target.getBoundingClientRect();
+      const w = tip.offsetWidth, ht = tip.offsetHeight;
+      const x = Math.max(0, Math.min(hb.width - w, tb.left - hb.left + tb.width / 2 - w / 2));
+      let y = tb.top - hb.top - ht - 8;
+      if (tb.top - ht - 8 < 60) y = tb.bottom - hb.top + 8; // no room above (fixed top bar)
+      tip.style.left = `${x}px`;
+      tip.style.top = `${y}px`;
+    },
+    hide() { tip.hidden = true; }
+  };
+}
+
+// A colored dot + label, for chart keys (text stays in text tokens).
+export function keyItem(color, label) {
+  const s = document.createElement("span");
+  s.className = "key-item";
+  const dot = document.createElement("i");
+  dot.style.background = color;
+  s.append(dot, document.createTextNode(label));
+  return s;
 }
 
 export const fmt = (v, d = 1) => (v == null || Number.isNaN(v) ? "–" : v.toFixed(d));
