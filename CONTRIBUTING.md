@@ -1,12 +1,6 @@
 # Adding your chart to Focus Wrapped
 
-Each research question has two chart slots. One slot is still a placeholder:
-
-| Slot | Question |
-|---|---|
-| `q3b` | Q3 Genre by task type (chart 2; `q3a` is done) |
-
-The placeholder on the live page shows what the data says for that question.
+Each research question has two chart slots, and all eight are filled. If a slot is ever emptied (drop its `render`), the page shows a placeholder with the slot's `hint` and `data`.
 
 ## Run it locally
 You need Node 18 or later.

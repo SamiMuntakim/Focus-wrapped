@@ -37,7 +37,7 @@ export const CREDITS = {
   q2a: "Sami",
   q2b: "Sneegha",
   q3a: "Ishika",
-  q3b: "Team member",
+  q3b: "Manavpreet",
   q4a: "Ishika",
   q4b: "Tausif"
 };
