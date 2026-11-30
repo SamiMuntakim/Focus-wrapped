@@ -94,3 +94,17 @@ All eight slots are filled. `src/components/charts.js` is the registry; an empti
 - **Pin to compare:** any chart (up to 3) moves into a Compare strip above the grid at full size, side by side; its slot shows a dashed "pinned in Compare" stub. Pinning a fourth replaces the oldest. Pins persist per browser and are not cleared by Reset (Reset is for filters).
 - **Expand:** opens the chart full size (up to 1100px) in a modal `<dialog>` with every control and note. Clicking a genre or an energy level inside it still filters the page (the dialog redraws on each render). Esc or the backdrop closes it, and focus returns to the Expand button.
 - Filters, linked hover and click-to-filter work the same in all three layouts, in Compare and in Expand.
+
+## Dashboard refresh (Nov 30)
+- Widened the dashboard canvas to 1,920px with responsive gutters; new visitors start with full-size charts. Existing browser layout choices remain respected. The 4-per-screen and All 8 layouts remain available.
+- Added a music-themed intro with a CSS record, four research-question jump links, and selection-driven totals for records, listeners, average reported focus and average fit. Empty selections show a dash for means. These are descriptive summaries of the selected records, with no new data or causal inference.
+- Kept the eight chart implementations, credits, filtering exceptions, linked highlighting, Compare and expanded views. The guide explains that comparison charts may retain records outside a filtered total.
+- The story finale now fills its container: three cards followed by two wider cards on desktops, five columns on very wide screens, two columns on tablets, and one on phones.
+- No dataset values or analysis definitions were changed.
+- Validation: Observable production build; browser checks at desktop and phone sizes; listener filtering and summary updates; pin/unpin; expand/close; overview toggle; question navigation.
+
+## Coordinated dashboard selection
+- All original visualization modules and encodings remain unchanged. Shared controls operate through the existing per-chart filter contracts.
+- A common selection strip shows the selected record count and removable chips for every active filter, including chart-driven genre and energy selections. An empty-selection message explains how to recover.
+- Each full-size chart states its record count and explicitly identifies comparison dimensions retained outside the active selection. This prevents the global total from being mistaken for every chart's sample size.
+- Keyboard focus leaving a linked mark now clears or transfers highlighting, matching pointer behavior.
