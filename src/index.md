@@ -21,15 +21,15 @@ const slot = (id) => resize((width) => renderSlot(id, rows, {person, width}));
 <section class="screen field intro" data-label="Intro">
   <div class="inner">
     <h1 class="reveal">Focus Wrapped</h1>
-    <p class="lede reveal">Five of us logged 1,231 songs during everyday tasks and rated how each one affected our focus.</p>
+    <p class="lede reveal">Five of us contributed ${rows.length.toLocaleString()} listening records about music, everyday activities and self-reported focus.</p>
   </div>
 </section>
 
 <section class="screen field q1" data-label="Chapter 1: Lyrics">
   <div class="inner">
     <p class="num reveal">Chapter 1</p>
-    <h2 class="reveal">Lyrics only cost focus when the task is hard.</h2>
-    <p class="lede reveal">All four of us who logged both kinds of song focused better on hard tasks without vocals.</p>
+    <h2 class="reveal">Lyrics are linked to lower focus on hard tasks.</h2>
+    <p class="lede reveal">Compare lyrical and instrumental music within listeners, then explore how the pattern differs across activities.</p>
   </div>
 </section>
 
@@ -40,8 +40,8 @@ const slot = (id) => resize((width) => renderSlot(id, rows, {person, width}));
 <section class="screen field q2" data-label="Chapter 2: Energy mismatch">
   <div class="inner">
     <p class="num reveal">Chapter 2</p>
-    <h2 class="reveal">We want calmer music for hard tasks, but we don’t play it.</h2>
-    <p class="lede reveal">The energy we wanted fell from 3.1 to 2.2 on hard tasks. The energy we actually played barely moved.</p>
+    <h2 class="reveal">For hard tasks, the music we play can be more intense than we want.</h2>
+    <p class="lede reveal">The mismatch view compares desired and perceived song energy, with easy and hard tasks shown on the same scale.</p>
   </div>
 </section>
 
@@ -52,8 +52,8 @@ const slot = (id) => resize((width) => renderSlot(id, rows, {person, width}));
 <section class="screen field q3" data-label="Chapter 3: Genre">
   <div class="inner">
     <p class="num reveal">Chapter 3</p>
-    <h2 class="reveal">For hard tasks, calm genres win. For easy ones, genre barely matters.</h2>
-    <p class="lede reveal">Classical and lo-fi led on hard tasks; on easy tasks every well-sampled genre landed between 3.4 and 3.9.</p>
+    <h2 class="reveal">Genre and focus depend on the task.</h2>
+    <p class="lede reveal">Compare genre ratings across task demands, check sample sizes, and see whether a pattern depends on who contributed the records.</p>
   </div>
 </section>
 
@@ -65,7 +65,7 @@ const slot = (id) => resize((width) => renderSlot(id, rows, {person, width}));
   <div class="inner">
     <p class="num reveal">Chapter 4</p>
     <h2 class="reveal">There’s no universal rule. Distraction depends on the person.</h2>
-    <p class="lede reveal">One of us loses focus past energy 3; another stays focused at energy 5.</p>
+    <p class="lede reveal">Individual views reveal differences that can disappear when all listeners are averaged together.</p>
   </div>
 </section>
 

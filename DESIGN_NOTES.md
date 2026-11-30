@@ -108,3 +108,6 @@ All eight slots are filled. `src/components/charts.js` is the registry; an empti
 - A common selection strip shows the selected record count and removable chips for every active filter, including chart-driven genre and energy selections. An empty-selection message explains how to recover.
 - Each full-size chart states its record count and explicitly identifies comparison dimensions retained outside the active selection. This prevents the global total from being mistaken for every chart's sample size.
 - Keyboard focus leaving a linked mark now clears or transfers highlighting, matching pointer behavior.
+
+## Final story accuracy check
+- The introduction reads the current record count from the loaded data instead of a stale literal. Chapter narration now describes the comparison being made without stale numeric summaries or causal claims. The original eight visualization components are unchanged.
