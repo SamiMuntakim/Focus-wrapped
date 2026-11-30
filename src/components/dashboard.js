@@ -87,17 +87,38 @@ export function dashboard(raw) {
   // Layout state, kept apart from the filters so Reset leaves it alone.
   // "four": one row of four cards per screen; "all": two rows, all eight charts.
   const VIEWS = ["four", "all", "detail"];
-  let view = VIEWS.includes(store.get("view", "four")) ? store.get("view", "four") : "four";
+  let view = VIEWS.includes(store.get("view", "detail")) ? store.get("view", "detail") : "detail";
   let pins = (Array.isArray(store.get("pins", [])) ? store.get("pins", []) : []).filter((s) => SLOT.has(s)).slice(0, MAX_PINS);
   let expanded = null;
 
   const root = h("div", "dash");
   const intro = h("header", "dash-intro");
-  intro.append(
-    h("h1", null, "Explore the data"),
-    h("p", null, `Five of us logged ${rows.length.toLocaleString()} songs while doing everyday tasks. For each song we rated, from 1 to 5, how energetic it felt, how much energy we wanted, how much focus the task needed, and how the song affected our focus.`),
-    h("p", "dash-how", "Filters change every chart. Hover a mark to highlight the same group in every chart. Click a genre or an energy level to filter by it. Pin charts to compare them side by side, or expand one to read it full size.")
+  const introCopy = h("div", "dash-intro-copy");
+  introCopy.append(
+    h("p", "dash-eyebrow", "CPSC 482 · Group 11"),
+    h("h1", null, "Music, activities and focus"),
+    h("p", null, "We tracked the music we listened to while studying, commuting, exercising and doing other everyday activities. These charts compare our listening choices with our ratings of focus and fit."),
+    h("a", "dash-story-link", "Read our findings")
   );
+  introCopy.lastChild.href = "./";
+  const record = h("div", "dash-record");
+  record.setAttribute("aria-hidden", "true");
+  const grooves = h("div", "dash-record-disc");
+  grooves.append(h("span", null, "FOCUS"), h("strong", null, "WRAPPED"));
+  record.append(grooves);
+  intro.append(introCopy, record);
+  const stats = h("section", "dash-stats");
+  stats.setAttribute("aria-label", "Current selection summary");
+  const shortcuts = h("nav", "dash-shortcuts");
+  shortcuts.setAttribute("aria-label", "Research questions");
+  const topics = ["Lyrics & attention", "Energy & mood", "Genre & demand", "Your focus threshold"];
+  QUESTIONS.forEach((q, i) => {
+    const link = h("a", `dash-shortcut ${q.id}`);
+    link.href = `#${q.id}`;
+    link.append(h("span", null, `QUESTION ${i + 1}`), h("strong", null, topics[i]));
+    shortcuts.append(link);
+  });
+  const guide = h("p", "dash-how", "Choose a listener or activity to explore the records. Hover over a chart to highlight related groups, or pin charts to compare them. Some charts keep comparison groups visible, so their sample sizes can differ from the totals above.");
   const bar = h("div", "filterbar");
   bar.setAttribute("role", "region");
   bar.setAttribute("aria-label", "Filters");
@@ -126,7 +147,7 @@ export function dashboard(raw) {
   for (const p of ["Everyone", ...PEOPLE]) whose.append(new Option(p, p));
   whose.addEventListener("input", () => { if (whose.value !== S.person) set({person: whose.value}); });
 
-  root.append(intro, bar, viewEl, compareEl, rowsEl, dlg, whose);
+  root.append(intro, stats, shortcuts, bar, guide, viewEl, compareEl, rowsEl, dlg, whose);
 
   const set = (patch) => { S = {...S, ...patch}; render(); };
   const togglePin = (slot) => {
@@ -136,6 +157,22 @@ export function dashboard(raw) {
   };
   const openExpanded = (slot) => { expanded = slot; render(); if (!dlg.open) dlg.showModal(); };
   const filtered = (skip = []) => rows.filter((d) => pass(d, skip, S));
+
+  function summaryContent() {
+    const selected = filtered();
+    const mean = (key) => selected.length ? `${d3.mean(selected, (d) => d[key]).toFixed(1)} / 5` : "—";
+    const metrics = [
+      [selected.length.toLocaleString(), "Listening records", `${rows.length.toLocaleString()} in the full dataset`],
+      [String(new Set(selected.map((d) => d.name)).size), "Listeners", S.person === "Everyone" ? "Team members in this selection" : S.person],
+      [mean("focus"), "Reported focus", "Average self-reported effect"],
+      [mean("fit"), "Music–activity fit", "Average listener-rated fit"]
+    ];
+    return metrics.map(([value, label, note]) => {
+      const item = h("div", "dash-stat");
+      item.append(h("span", "dash-stat-label", label), h("strong", null, value), h("span", "dash-stat-note", note));
+      return item;
+    });
+  }
 
   // ---------- filter bar ----------
   function seg(label, options, current, onPick) {
@@ -215,7 +252,7 @@ export function dashboard(raw) {
     const layout = seg("Layout", [
       {value: "four", label: "4 per screen"},
       {value: "all", label: "All 8"},
-      {value: "detail", label: "Detail"}
+      {value: "detail", label: "Full-size charts"}
     ], view, (v) => { view = v; store.set("view", v); render(); });
     layout.classList.add("flayout");
     const hint = h("p", "view-hint", view === "detail"
@@ -362,6 +399,7 @@ export function dashboard(raw) {
   }
   function questionRow(q, i, w) {
     const sec = h("section", `q-row ${q.id}`);
+    sec.id = q.id;
     sec.setAttribute("aria-labelledby", `${q.id}-title`);
     const head = h("header", "q-head");
     head.append(h("span", "q-num", String(i + 1)));
@@ -412,6 +450,7 @@ export function dashboard(raw) {
   function render() {
     const key = document.activeElement?.dataset?.key;
     whose.value = S.person;
+    stats.replaceChildren(...summaryContent());
     bar.replaceChildren(...barContent());
     viewEl.replaceChildren(...viewContent());
     const G = 16;
@@ -420,7 +459,7 @@ export function dashboard(raw) {
     const over = view !== "detail";
     const qcols = over ? (width >= 1200 ? 4 : width >= 720 ? 2 : 1) : 1;
     const cols = over ? 1 : width >= 1000 ? 2 : 1;
-    const pad = over ? 28 : 40;
+    const pad = over ? 34 : width < 720 ? 38 : 54;
     const colW = (width - G * (qcols - 1)) / qcols;
     const w = Math.max(260, Math.floor((colW - G * (cols - 1)) / cols) - pad);
     rowsEl.classList.toggle("overview", over);
