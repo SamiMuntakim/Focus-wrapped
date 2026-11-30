@@ -48,10 +48,10 @@ Ishika	Those Eyes - New West	Relaxing or hobbies	Pop	Yes	2	2	1	5	3	Early Evening
 Ishika	Dandelions - Ruth B.	Chores	Pop	Yes	3	4	2	4	3	Early Afternoon	Stopped midway	As expected	Happy	More relaxed	Slightly familiar
 Ishika	Interstellar: Cornfield Chase - Hans Zimmer	Studying	Other	No	3	3	5	5	5	Late Morning	Completed as planned	As expected	Tired	More relaxed	Slightly familiar
 Ishika	Oppenheimer: Can You Hear The Music - Ludwig Göransson	Studying	Other	No	4	4	5	5	4	Late Afternoon	Completed as planned	As expected	Motivated	Neutral	Slightly familiar
-Sneegha	Sao paulo (Weekend)	Commuting	Pop	Yes	5	5	2	3	4	Late Afternoon	Mostly completed	Slightly easier than expected	Calm	More relaxed	Very familiar
+Sneegha	Sao paulo (Weekend)	Commuting	Pop	Yes	5	5	2	3	4	Late Afternoon	Mostly completed	Slightly easier than expected	Calm	More alert	Very familiar
 Sneegha	On the floor - Jennifer	Studying	Pop	No	5	4	5	5	5	Late Morning	Completed as planned	Much easier than expected	Happy	More motivated	Extremely familiar
 Sneegha	Kalyani- Shreya Ghoshal	Studying	Romantic	Yes	5	4	5	4	5	Early Afternoon	Completed as planned	Much easier than expected	Happy	Calm	Very familiar
-Sneegha	Bloodline	Exercising	Electronic	Yes	3	2	2	2	1	Early Evening	Partially completed	Much easier than expected	Neutral	Calm	Somewhat familiar
+Sneegha	Bloodline	Exercising	Electronic	Yes	3	2	2	2	1	Early Evening	Partially completed	Much easier than expected	Neutral	More alert	Somewhat familiar
 Sneegha	Radhimaa - Sai Abhyankkar	Relaxing or hobbies	Classical	No	5	5	5	5	5	Late Evening	Partially completed	Slightly easier than expected	Calm	More relaxed	Slightly familiar
 Sneegha	Timeless (Weekend)	Socializing	Pop	Yes	4	4	1	3	3	Early Afternoon	Mostly completed	As expected	Happy	Calm	Somewhat familiar
 Sneegha	Othaiyadi Pathayila - Anirudh	Chores	Jazz	No	5	5	5	5	5	Early Evening	Partially completed	Slightly harder than expected	Tired	More relaxed	Extremely familiar
@@ -61,17 +61,17 @@ Sneegha	Animals	Studying	Electronic	No	4	3	5	4	4	Early Evening	Completed as plan
 Sneegha	Unforgettable	Relaxing or hobbies	Rock	No	4	3	1	3	5	Late Evening	Partially completed	Slightly easier than expected	Calm	More relaxed	Very familiar
 Sneegha	Jennie	Relaxing or hobbies	Pop	Yes	4	3	1	4	2	Early Evening	Mostly completed	Slightly easier than expected	Stressed	More relaxed	Very familiar
 Sneegha	Gimme More	Studying	Jazz	Yes	3	3	5	3	3	Early Afternoon	Completed as planned	Much easier than expected	Happy	More motivated	Extremely familiar
-Sneegha	Starboy (Weekend)	Exercising	Hip-hop/Rap	Yes	5	4	2	3	4	Late Afternoon	Mostly completed	Much easier than expected	Calm	More alert	Very familiar
+Sneegha	Starboy (Weekend)	Exercising	Hip-hop/Rap	Yes	5	4	2	3	4	Late Afternoon	Mostly completed	Much easier than expected	Calm	Happy	Very familiar
 Sneegha	Step on up	Relaxing or hobbies	Rock	No	4	3	2	2	3	Early Afternoon	Mostly completed	Slightly easier than expected	Stressed	More relaxed	Very familiar
-Sneegha	Espresso- Sabrina	Commuting	Lo-fi	Yes	3	4	3	3	5	Early Evening	Completed as planned	Slightly easier than expected	Tired	Calm	Very familiar
-Sneegha	Lose My mind	Commuting	Lo-fi	Yes	4	3	4	4	5	Late Evening	Completed as planned	As expected	Anxious	Calm	Very familiar
-Sneegha	Veera Vezha	Commuting	Hip-hop/Rap	No	5	3	3	3	5	Early Afternoon	Completed as planned	As expected	Anxious	Happy	Very familiar
+Sneegha	Espresso- Sabrina	Commuting	Lo-fi	Yes	3	4	3	3	5	Early Evening	Completed as planned	Slightly easier than expected	Tired	More alert	Very familiar
+Sneegha	Lose My mind	Commuting	Lo-fi	Yes	4	3	4	4	5	Late Evening	Completed as planned	As expected	Anxious	More alert	Very familiar
+Sneegha	Veera Vezha	Commuting	Hip-hop/Rap	No	5	3	3	3	5	Early Afternoon	Completed as planned	As expected	Anxious	More alert	Very familiar
 Sneegha	Him and I	Relaxing or hobbies	Romantic	Yes	5	2	4	2	4	Late Morning	Mostly completed	Much easier than expected	Calm	More relaxed	Extremely familiar
 Sneegha	Mental Manadhil - A.R.Rahman	Relaxing or hobbies	Romantic	Yes	5	2	2	4	3	Late Morning	Mostly completed	Slightly easier than expected	Neutral	More relaxed	Extremely familiar
 Sneegha	Ek Daffa - Arjun	Relaxing or hobbies	Romantic	No	5	3	3	2	4	Late Afternoon	Mostly completed	Slightly easier than expected	Calm	More relaxed	Very familiar
 Sneegha	Naa Ready - Anirudh	Relaxing or hobbies	Hip-hop/Rap	No	4	5	5	5	3	Early Evening	Mostly completed	Slightly easier than expected	Calm	Happy	Extremely familiar
 Sneegha	Hangova - Anirudh	Commuting	Romantic	No	4	4	3	4	5	Late Evening	Mostly completed	Slightly easier than expected	Anxious	Calm	Very familiar
-Sneegha	No lie	Chores	Hip-hop/Rap	Yes	3	3	2	3	2	Early Evening	Stopped midway	As expected	Stressed	Neutral	Very familiar
+Sneegha	No lie	Chores	Hip-hop/Rap	Yes	3	3	2	3	2	Early Evening	Stopped midway	As expected	Stressed	Calm	Very familiar
 Sneegha	Pavazha Malli- Sai Abhyankkar	Studying	Romantic	No	5	5	5	5	5	Early Afternoon	Completed as planned	Much easier than expected	Happy	More relaxed	Extremely familiar
 Sneegha	Rathinamo - Saurav	Studying	Romantic	Yes	3	3	5	2	5	Early Afternoon	Completed as planned	Much easier than expected	Calm	More relaxed	Extremely familiar
 Sneegha	Kadhal Sadugudu	Studying	Romantic	Yes	4	2	5	3	5	Late Morning	Completed as planned	Much easier than expected	Calm	More motivated	Extremely familiar
@@ -83,131 +83,131 @@ Sneegha	Ride or Die	Chores	Hip-hop/Rap	No	3	3	2	4	2	Late Afternoon	Mostly comple
 Sneegha	Bye	Other	Lo-fi	Yes	2	2	2	3	3	Early Evening	Completed as planned	Slightly easier than expected	Neutral	More relaxed	Somewhat familiar
 Sneegha	Infinity	Commuting	Rock	Yes	2	3	3	2	5	Late Evening	Mostly completed	Slightly easier than expected	Anxious	Calm	Somewhat familiar
 Sneegha	Vizhi Veekura - Sai	Chores	Rock	Yes	5	5	3	5	3	Late Evening	Partially completed	Slightly harder than expected	Sad	More relaxed	Very familiar
-Sneegha	Ravana Mavandaa- Anirudh	Commuting	Rock	No	5	5	4	4	5	Early Afternoon	Mostly completed	As expected	Anxious	Calm	Somewhat familiar
-Sneegha	Ala Bolelo-Anirudh	Commuting	Electronic	Yes	4	4	3	5	3	Early Afternoon	Mostly completed	Slightly easier than expected	Anxious	Calm	Very familiar
-Sneegha	Snehithane Snehithane	Commuting	Lo-fi	No	3	2	4	3	5	Early Evening	Completed as planned	As expected	Calm	More relaxed	Very familiar
+Sneegha	Ravana Mavandaa- Anirudh	Commuting	Rock	No	5	5	4	4	5	Early Afternoon	Mostly completed	As expected	Anxious	More alert	Somewhat familiar
+Sneegha	Ala Bolelo-Anirudh	Commuting	Electronic	Yes	4	4	3	5	3	Early Afternoon	Mostly completed	Slightly easier than expected	Anxious	More alert	Very familiar
+Sneegha	Snehithane Snehithane	Commuting	Lo-fi	No	3	2	4	3	5	Early Evening	Completed as planned	As expected	Calm	More alert	Very familiar
 Sneegha	New York Nagaram	Relaxing or hobbies	Rock	No	3	3	3	2	4	Late Evening	Mostly completed	Slightly easier than expected	Neutral	Happy	Extremely familiar
-Sneegha	Blood, Sweat and Tears - BTS	Studying	Rock	Yes	5	4	5	2	5	Early Afternoon	Completed as planned	Much easier than expected	Tired	Happy	Very familiar
+Sneegha	Blood, Sweat and Tears - BTS	Studying	Rock	Yes	5	4	5	2	3	Early Afternoon	Completed as planned	Much easier than expected	Tired	Happy	Very familiar
 Sneegha	Badass - Anirudh	Relaxing or hobbies	Pop	Yes	5	5	2	5	3	Late Morning	Mostly completed	Slightly easier than expected	Calm	Happy	Extremely familiar
 Sneegha	Aaya Sher - Anirudh	Commuting	Rock	No	4	4	3	4	5	Early Evening	Mostly completed	As expected	Anxious	More relaxed	Very familiar
-Sneegha	Aasa Kooda - sai Abhyankkar	Chores	Romantic	Yes	5	5	4	5	2	Late Afternoon	Partially completed	Slightly harder than expected	Stressed	Happy	Extremely familiar
-Sneegha	Freaked Out	Exercising	Rock	Yes	3	3	2	2	4	Late Morning	Mostly completed	As expected	Neutral	More relaxed	Very familiar
+Sneegha	Aasa Kooda - sai Abhyankkar	Chores	Romantic	Yes	5	5	4	5	2	Late Afternoon	Partially completed	Slightly harder than expected	Stressed	Calm	Extremely familiar
+Sneegha	Freaked Out	Exercising	Rock	Yes	3	3	2	2	4	Late Morning	Mostly completed	As expected	Neutral	More alert	Very familiar
 Sneegha	One of the Girls	Commuting	Lo-fi	No	3	4	3	3	5	Late Evening	Completed as planned	As expected	Tired	Calm	Very familiar
 Sneegha	Talk	Relaxing or hobbies	Lo-fi	Yes	3	2	3	2	4	Early Evening	Mostly completed	Slightly easier than expected	Calm	Happy	Very familiar
 Sneegha	Yeshanagula - Anirudh	Relaxing or hobbies	Hip-hop/Rap	No	3	4	2	4	3	Early Afternoon	Mostly completed	Slightly easier than expected	Calm	More relaxed	Extremely familiar
 Sneegha	Dracula	Commuting	Pop	Yes	4	3	3	4	5	Early Afternoon	Completed as planned	As expected	Tired	More distracted	Very familiar
 Sneegha	Wild Theme	Chores	Rock	No	4	4	2	2	3	Late Morning	Stopped midway	Slightly harder than expected	Neutral	More alert	Very familiar
-Sneegha	Ordinary Person	Chores	Pop	Yes	3	2	4	3	2	Late Evening	Partially completed	Slightly harder than expected	Tired	More alert	Very familiar
+Sneegha	Ordinary Person	Chores	Pop	Yes	3	2	4	3	2	Late Evening	Stopped midway	Slightly harder than expected	Tired	More alert	Very familiar
 Sneegha	Jolly O Gymkhana - Vijay	Exercising	Electronic	No	5	5	2	3	3	Late Evening	Mostly completed	Slightly harder than expected	Calm	More alert	Very familiar
 Sneegha	Sports car - Tate McRae	Chores	Pop	Yes	1	3	4	1	4	Early Evening	Partially completed	Slightly harder than expected	Sad	Neutral	Very familiar
 Sneegha	Clair de Lune - Claude Debussy	Studying	Classical	No	3	1	5	5	5	Early Afternoon	Completed as planned	Much easier than expected	Calm	More motivated	Extremely familiar
 Sneegha	Late Night Talking - Harry Styles	Socializing	Romantic	No	2	2	2	5	4	Early Afternoon	Mostly completed	As expected	Happy	More relaxed	Somewhat familiar
-Sneegha	One Kiss - Calvin Harris, Dua Lipa	Commuting	Electronic	No	5	3	3	4	3	Late Evening	Completed as planned	Slightly easier than expected	Calm	Neutral	Somewhat familiar
-Sneegha	Bed Chem - Sabrina Carpenter	Chores	Pop	Yes	4	4	4	2	3	Late Afternoon	Stopped midway	Slightly harder than expected	Tired	Neutral	Very familiar
+Sneegha	One Kiss - Calvin Harris, Dua Lipa	Commuting	Electronic	No	5	3	3	4	3	Late Evening	Completed as planned	Slightly easier than expected	Calm	More alert	Somewhat familiar
+Sneegha	Bed Chem - Sabrina Carpenter	Chores	Pop	Yes	4	4	4	2	3	Late Afternoon	Stopped midway	Slightly harder than expected	Tired	Calm	Very familiar
 Sneegha	Don't Worry Be Happy - Bobby McFerrin	Socializing	Other	No	1	2	3	5	5	Late Afternoon	Mostly completed	As expected	Anxious	Happy	Somewhat familiar
 Sneegha	greedy - Tate McRae	Chores	Pop	Yes	1	3	4	4	4	Late Afternoon	Partially completed	As expected	Stressed	More alert	Very familiar
 Sneegha	Hukum - Anirudh Ravichander	Studying	Lo-fi	No	1	1	5	5	5	Late Evening	Completed as planned	Much easier than expected	Calm	Happy	Extremely familiar
 Sneegha	Get You - Daniel Caesar, Kali Uchis	Socializing	R&B/Soul	Yes	2	3	2	5	5	Late Evening	Mostly completed	As expected	Anxious	Happy	Very familiar
-Sneegha	Aaluma Doluma - Anirudh Ravichander	Exercising	Electronic	No	5	4	3	4	3	Early Evening	Mostly completed	As expected	Neutral	Calm	Somewhat familiar
+Sneegha	Aaluma Doluma - Anirudh Ravichander	Exercising	Electronic	No	5	4	3	4	3	Early Evening	Mostly completed	As expected	Neutral	More alert	Somewhat familiar
 Sneegha	Morning Mood - Edvard Grieg	Studying	Classical	No	3	1	5	5	5	Late Morning	Completed as planned	Much easier than expected	Stressed	More motivated	Extremely familiar
-Sneegha	Redbone - Childish Gambino	Relaxing or hobbies	R&B/Soul	No	1	2	2	4	5	Late Evening	Mostly completed	Slightly easier than expected	Calm	Happy	
+Sneegha	Redbone - Childish Gambino	Relaxing or hobbies	R&B/Soul	No	1	2	2	4	5	Late Evening	Mostly completed	Slightly easier than expected	Calm	Happy	Extremely familiar
 Sneegha	Hosanna - Vijay Prakash, Suzanne D'Mello, Blaaze	Socializing	Romantic	Yes	2	3	2	5	4	Early Afternoon	Mostly completed	As expected	Calm	Happy	Very familiar
 Sneegha	Kannukulla - Sai Abhyankkar, Jonita Gandhi	Relaxing or hobbies	Romantic	No	1	2	2	5	5	Early Evening	Mostly completed	Slightly easier than expected	Stressed	More relaxed	Very familiar
 Sneegha	So Baby - Anirudh Ravichander, Jonita Gandhi	Socializing	Romantic	No	2	3	2	5	5	Early Afternoon	Mostly completed	As expected	Calm	More relaxed	Very familiar
-Sneegha	Manchild - Sabrina Carpenter	Chores	Pop	No	1	4	4	2	5	Late Evening	Partially completed	As expected	Stressed	More relaxed	Very familiar
+Sneegha	Manchild - Sabrina Carpenter	Chores	Pop	No	1	4	4	2	5	Late Evening	Partially completed	As expected	Stressed	Calm	Very familiar
 Sneegha	God's Plan - Drake	Studying	Classical	No	1	1	5	5	5	Late Morning	Completed as planned	Much easier than expected	Stressed	Happy	Extremely familiar
 Sneegha	Takkaru Takkaru - Hiphop Tamizha	Exercising	Hip-hop/Rap	No	4	4	2	4	4	Early Evening	Partially completed	Much easier than expected	Neutral	More alert	Slightly familiar
 Sneegha	Natural - Imagine Dragons	Commuting	Rock	No	4	4	5	5	4	Late Evening	Mostly completed	Slightly easier than expected	Anxious	Calm	Very familiar
-Sneegha	On My Way - Alan Walker, Sabrina Carpenter, Farruko	Exercising	Electronic	Yes	5	4	3	4	3	Late Afternoon	Mostly completed	Much easier than expected	Stressed	More relaxed	Very familiar
-Sneegha	Abracadabra - Lady Gaga	Commuting	Pop	No	5	4	4	5	4	Late Evening	Completed as planned	As expected	Anxious	Calm	Somewhat familiar
+Sneegha	On My Way - Alan Walker, Sabrina Carpenter, Farruko	Exercising	Electronic	Yes	5	4	3	4	3	Late Afternoon	Mostly completed	Much easier than expected	Stressed	More alert	Very familiar
+Sneegha	Abracadabra - Lady Gaga	Commuting	Pop	No	5	4	4	5	4	Late Evening	Completed as planned	As expected	Anxious	More alert	Somewhat familiar
 Sneegha	That's What I Like - Bruno Mars	Studying	Romantic	No	2	2	5	5	5	Early Morning	Completed as planned	Much easier than expected	Anxious	More motivated	Extremely familiar
 Sneegha	Treasure - Bruno Mars	Chores	Pop	Yes	4	4	3	4	3	Early Evening	Partially completed	As expected	Tired	More alert	Very familiar
 Sneegha	Cuff It - Beyoncé	Exercising	R&B/Soul	No	4	5	3	4	4	Late Afternoon	Mostly completed	As expected	Stressed	More alert	Very familiar
 Sneegha	Dynamite - BTS	Exercising	Pop	Yes	5	4	2	5	5	Late Evening	Mostly completed	As expected	Tired	More alert	Somewhat familiar
 Sneegha	Sunflower - Post Malone, Swae Lee	Socializing	Pop	Yes	2	1	4	3	4	Early Evening	Mostly completed	As expected	Anxious	More relaxed	Somewhat familiar
 Sneegha	Come Away With Me - Norah Jones	Studying	Jazz	No	2	2	5	5	5	Late Morning	Completed as planned	Much easier than expected	Anxious	Happy	Extremely familiar
-Sneegha	Hot To Go! - Chappell Roan	Chores	Pop	No	4	3	4	3	4	Late Afternoon	Partially completed	Slightly harder than expected	Tired	More relaxed	Very familiar
-Sneegha	Don't Stop Me Now - Queen	Exercising	Rock	Yes	5	5	3	4	5	Late Afternoon	Mostly completed	As expected	Happy	More relaxed	Very familiar
+Sneegha	Hot To Go! - Chappell Roan	Chores	Pop	No	4	3	4	3	4	Late Afternoon	Partially completed	Slightly harder than expected	Tired	Calm	Very familiar
+Sneegha	Don't Stop Me Now - Queen	Exercising	Rock	Yes	5	5	3	4	5	Late Afternoon	Mostly completed	As expected	Happy	More alert	Very familiar
 Sneegha	What a Wonderful World - Louis Armstrong	Studying	Jazz	No	1	1	5	5	4	Early Evening	Completed as planned	Much easier than expected	Happy	More relaxed	Extremely familiar
 Sneegha	Air on the G String - Johann Sebastian Bach	Studying	Classical	No	1	1	5	5	5	Late Morning	Completed as planned	Much easier than expected	Stressed	More relaxed	Extremely familiar
 Sneegha	Can't Feel My Face - The Weeknd	Commuting	Pop	Yes	5	4	4	5	5	Early Morning	Mostly completed	Slightly easier than expected	Neutral	Happy	Very familiar
-Sneegha	Golden - Harry Styles	Socializing	Pop	Yes	3	3	1	5	5	Early Afternoon	Mostly completed	As expected	Happy	Calm	Somewhat familiar
+Sneegha	Golden - Harry Styles	Socializing	Pop	Yes	3	3	1	5	5	Early Afternoon	Mostly completed	As expected	Happy	More alert	Somewhat familiar
 Sneegha	Vaseegara - Jayashri	Socializing	Romantic	Yes	2	3	1	5	4	Early Afternoon	Mostly completed	As expected	Happy	More relaxed	Very familiar
 Sneegha	Sway - Michael Bublé	Socializing	Jazz	No	2	2	1	5	4	Late Evening	Mostly completed	As expected	Calm	More relaxed	Very familiar
-Sneegha	Alaikaa Laikaa - Javed Ali, Sayonara Philip, Sharmila	Exercising	Electronic	No	5	4	3	3	4	Early Evening	Mostly completed	Much easier than expected	Tired	More alert	Very familiar
-Sneegha	Stronger - Kanye West	Exercising	Hip-hop/Rap	Yes	5	4	3	4	4	Late Afternoon	Mostly completed	As expected	Happy	Calm	Very familiar
-Sneegha	APT. - ROSÉ, Bruno Mars	Studying	Jazz	No	1	1	5	5	5	Late Evening	Completed as planned	Much easier than expected	Calm	Happy	Extremely familiar
+Sneegha	Alaikaa Laikaa - Javed Ali, Sayonara Philip, Sharmila	Listening to music	Electronic	No	5	4	3	3	4	Early Evening	Mostly completed	Much easier than expected	Tired	More alert	Very familiar
+Sneegha	Stronger - Kanye West	Exercising	Hip-hop/Rap	Yes	5	4	3	4	4	Late Afternoon	Mostly completed	As expected	Happy	More alert	Very familiar
+Sneegha	APT. - ROSÉ, Bruno Mars	Studying	Jazz	Yes	1	1	5	5	5	Late Evening	Partially completed	Much easier than expected	Calm	Happy	Extremely familiar
 Sneegha	Break Free - Ariana Grande, Zedd	Studying	Lo-fi	No	1	1	5	5	5	Late Morning	Completed as planned	Much easier than expected	Happy	More relaxed	Extremely familiar
 Sneegha	Best Friend - Rex Orange County	Relaxing or hobbies	Lo-fi	No	1	3	1	5	4	Early Afternoon	Mostly completed	Slightly easier than expected	Neutral	More relaxed	Very familiar
-Sneegha	Feather - Sabrina Carpenter	Chores	Pop	No	2	5	3	3	3	Early Evening	Partially completed	As expected	Tired	More alert	Very familiar
+Sneegha	Feather - Sabrina Carpenter	Chores	Pop	No	2	5	3	3	3	Early Evening	Partially completed	Slightly harder than expected	Tired	More alert	Very familiar
 Sneegha	Beast Mode - Anirudh Ravichander	Exercising	Electronic	No	5	5	2	4	4	Early Evening	Mostly completed	Much easier than expected	Tired	More relaxed	Somewhat familiar
 Sneegha	Thinking Out Loud - Ed Sheeran	Relaxing or hobbies	Romantic	No	2	3	1	5	4	Early Afternoon	Mostly completed	Slightly easier than expected	Neutral	Happy	Extremely familiar
-Sneegha	Weightless - Marconi Union	Studying	Lo-fi	No	1	1	5	5	5	Early Afternoon	Completed as planned	Much easier than expected	Calm	More motivated	Extremely familiar
-Sneegha	360 - Charli xcx	Chores	Electronic	Yes	2	3	4	3	3	Early Evening	Partially completed	As expected	Tired	Stressed	Very familiar
+Sneegha	Weightless - Marconi Union	Studying	Lo-fi	Yes	1	1	5	5	3	Early Afternoon	Completed as planned	Much easier than expected	Calm	More motivated	Extremely familiar
+Sneegha	360 - Charli xcx	Chores	Electronic	Yes	2	3	4	3	3	Early Evening	Partially completed	As expected	Tired	Calm	Very familiar
 Sneegha	Adore You - Harry Styles	Relaxing or hobbies	Romantic	No	1	3	1	5	5	Early Afternoon	Partially completed	Slightly easier than expected	Neutral	More relaxed	Extremely familiar
 Sneegha	Good Day - Surfaces	Socializing	Pop	Yes	2	2	4	5	5	Late Afternoon	Mostly completed	As expected	Happy	More relaxed	Slightly familiar
-Sneegha	SICKO MODE - Travis Scott	Exercising	Hip-hop/Rap	No	5	5	3	4	5	Early Evening	Mostly completed	Much easier than expected	Tired	Calm	Very familiar
+Sneegha	SICKO MODE - Travis Scott	Exercising	Hip-hop/Rap	No	5	5	3	4	5	Early Evening	Mostly completed	Much easier than expected	Tired	More alert	Very familiar
 Sneegha	Megham Karukatha - Dhanush, Dhee	Relaxing or hobbies	Romantic	No	1	2	2	5	4	Early Afternoon	Partially completed	Slightly easier than expected	Stressed	Happy	Very familiar
 Sneegha	Just Dance - Lady Gaga, Colby O'Donis	Commuting	Pop	No	3	4	4	5	5	Late Evening	Mostly completed	Slightly easier than expected	Anxious	Neutral	Very familiar
 Sneegha	Selfie Pulla - Vijay, Sunidhi Chauhan	Studying	Romantic	No	2	2	5	5	5	Late Evening	Completed as planned	Much easier than expected	Happy	More relaxed	Extremely familiar
-Sneegha	Why This Kolaveri Di - Dhanush	Commuting	Pop	Yes	4	4	4	4	4	Early Morning	Mostly completed	Slightly easier than expected	Anxious	Calm	Very familiar
-Sneegha	The Nights - Avicii	Commuting	Electronic	Yes	4	3	5	5	5	Late Evening	Mostly completed	As expected	Anxious	Calm	Somewhat familiar
+Sneegha	Why This Kolaveri Di - Dhanush	Commuting	Pop	Yes	4	4	4	4	4	Early Morning	Mostly completed	Slightly easier than expected	Anxious	More alert	Very familiar
+Sneegha	The Nights - Avicii	Commuting	Electronic	Yes	4	3	5	5	5	Late Evening	Mostly completed	As expected	Anxious	More alert	Somewhat familiar
 Sneegha	Here Comes the Sun - The Beatles	Relaxing or hobbies	Rock	No	1	2	2	5	5	Early Afternoon	Partially completed	Slightly easier than expected	Stressed	More relaxed	Very familiar
-Sneegha	goosebumps - Travis Scott	Exercising	Hip-hop/Rap	No	5	4	3	4	3	Early Evening	Mostly completed	Slightly harder than expected	Calm	More relaxed	Somewhat familiar
-Sneegha	How You Like That - BLACKPINK	Exercising	Hip-hop/Rap	No	4	4	2	3	3	Early Evening	Partially completed	Much easier than expected	Neutral	More relaxed	Very familiar
-Sneegha	Shut Up and Dance - WALK THE MOON	Commuting	Rock	No	4	3	4	4	3	Late Evening	Mostly completed	Slightly easier than expected	Anxious	Happy	Very familiar
-Sneegha	Nonsense - Sabrina Carpenter	Chores	Pop	No	3	4	4	3	4	Early Evening	Mostly completed	Slightly harder than expected	Sad	More alert	Extremely familiar
-Sneegha	Can't Stop the Feeling! - Justin Timberlake	Commuting	Pop	No	4	4	4	5	4	Late Evening	Mostly completed	Slightly easier than expected	Anxious	More relaxed	Very familiar
+Sneegha	goosebumps - Travis Scott	Exercising	Hip-hop/Rap	No	5	4	3	4	3	Early Evening	Mostly completed	Slightly harder than expected	Calm	More alert	Somewhat familiar
+Sneegha	How You Like That - BLACKPINK	Exercising	Hip-hop/Rap	No	4	4	2	3	3	Early Evening	Partially completed	Much easier than expected	Neutral	More alert	Very familiar
+Sneegha	Shut Up and Dance - WALK THE MOON	Commuting	Rock	No	4	3	4	4	3	Late Evening	Mostly completed	Slightly easier than expected	Anxious	More alert	Very familiar
+Sneegha	Nonsense - Sabrina Carpenter	Chores	Pop	No	3	4	4	3	4	Early Evening	Mostly completed	Slightly harder than expected	Sad	Calm	Extremely familiar
+Sneegha	Can't Stop the Feeling! - Justin Timberlake	Commuting	Pop	No	4	4	4	5	4	Late Evening	Mostly completed	Slightly easier than expected	Anxious	More alert	Very familiar
 Sneegha	Lovely Day - Bill Withers	Socializing	R&B/Soul	Yes	1	2	3	4	4	Late Afternoon	Mostly completed	As expected	Happy	More relaxed	Somewhat familiar
 Sneegha	Till I Collapse - Eminem, Nate Dogg	Exercising	Hip-hop/Rap	No	4	5	2	4	5	Early Evening	Mostly completed	As expected	Tired	More alert	Very familiar
-Sneegha	Spring (The Four Seasons) - Antonio Vivaldi	Studying	Classical	No	2	1	5	5	5	Early Afternoon	Completed as planned	Much easier than expected	Neutral	More motivated	Extremely familiar
+Sneegha	Spring (The Four Seasons) - Antonio Vivaldi	Studying	Classical	Yes	2	1	5	5	3	Early Afternoon	Completed as planned	Much easier than expected	Neutral	More motivated	Extremely familiar
 Sneegha	Island in the Sun - Weezer	Relaxing or hobbies	Rock	No	1	2	1	5	4	Early Afternoon	Mostly completed	Slightly easier than expected	Calm	Happy	Slightly familiar
-Sneegha	IDOL - BTS	Exercising	Hip-hop/Rap	No	5	5	3	3	4	Late Afternoon	Mostly completed	As expected	Neutral	More motivated	Somewhat familiar
+Sneegha	IDOL - BTS	Exercising	Hip-hop/Rap	No	5	5	3	3	4	Late Afternoon	Mostly completed	As expected	Neutral	More alert	Somewhat familiar
 Sneegha	Best Part - Daniel Caesar, H.E.R.	Studying	Romantic	No	2	1	5	5	5	Early Afternoon	Completed as planned	Slightly easier than expected	Happy	More relaxed	Extremely familiar
-Sneegha	Katchi Sera - Sai Abhyankkar	Exercising	Pop	No	5	5	3	5	4	Late Afternoon	Mostly completed	Much easier than expected	Tired	More relaxed	Very familiar
+Sneegha	Katchi Sera - Sai Abhyankkar	Exercising	Pop	No	5	5	3	5	4	Late Afternoon	Mostly completed	Much easier than expected	Tired	More alert	Very familiar
 Sneegha	Femininomenon - Chappell Roan	Chores	Pop	No	2	3	3	1	3	Early Afternoon	Partially completed	As expected	Stressed	More relaxed	Very familiar
 Sneegha	Music for a Sushi Restaurant - Harry Styles	Studying	R&B/Soul	No	2	1	5	5	5	Early Evening	Completed as planned	Much easier than expected	Happy	More relaxed	Extremely familiar
 Sneegha	Hayyoda - Anirudh Ravichander, Priya Mali	Studying	Romantic	No	1	2	5	5	5	Early Evening	Completed as planned	Much easier than expected	Anxious	More relaxed	Extremely familiar
 Sneegha	Three Little Birds - Bob Marley & The Wailers	Socializing	Other	Yes	3	2	2	5	5	Early Afternoon	Mostly completed	As expected	Happy	More alert	Somewhat familiar
 Sneegha	Sunset Lover - Petit Biscuit	Studying	Lo-fi	No	2	1	5	5	5	Early Afternoon	Completed as planned	Much easier than expected	Happy	More motivated	Extremely familiar
-Sneegha	Thee Thalapathy - Silambarasan TR	Exercising	Pop	No	5	5	2	4	5	Early Evening	Partially completed	Much easier than expected	Neutral	More relaxed	Very familiar
-Sneegha	Chellama - Anirudh Ravichander, Jonita Gandhi	Exercising	Electronic	No	5	4	3	5	4	Early Evening	Mostly completed	As expected	Stressed	More relaxed	Very familiar
-Sneegha	Juno - Sabrina Carpenter	Chores	Pop	No	4	4	4	4	4	Early Afternoon	Partially completed	As expected	Stressed	Neutral	Extremely familiar
+Sneegha	Thee Thalapathy - Silambarasan TR	Exercising	Pop	No	5	5	2	4	5	Early Evening	Partially completed	Much easier than expected	Neutral	More alert	Very familiar
+Sneegha	Chellama - Anirudh Ravichander, Jonita Gandhi	Exercising	Electronic	No	5	4	3	5	4	Early Evening	Mostly completed	As expected	Stressed	More alert	Very familiar
+Sneegha	Juno - Sabrina Carpenter	Chores	Pop	No	4	4	4	4	4	Early Afternoon	Partially completed	As expected	Stressed	Calm	Extremely familiar
 Sneegha	Blank Space - Taylor Swift	Studying	Romantic	No	1	2	5	5	5	Late Morning	Completed as planned	Much easier than expected	Happy	More relaxed	Extremely familiar
 Sneegha	Houdini - Dua Lipa	Chores	Pop	Yes	3	4	4	3	4	Early Evening	Partially completed	Slightly harder than expected	Neutral	More relaxed	Very familiar
 Sneegha	HUMBLE. - Kendrick Lamar	Exercising	Hip-hop/Rap	No	4	5	2	3	4	Late Afternoon	Mostly completed	Slightly harder than expected	Tired	Neutral	Very familiar
 Sneegha	Arabic kuthu - Anirudh Ravichander, Jonita Gandhi	Studying	Romantic	No	2	1	5	5	5	Early Morning	Completed as planned	Much easier than expected	Happy	More relaxed	Extremely familiar
-Sneegha	Vaathi Coming - Anirudh Ravichander	Exercising	Electronic	No	5	5	3	4	5	Late Evening	Mostly completed	Much easier than expected	Tired	More relaxed	Very familiar
-Sneegha	Oorum Blood - Sai Abhyankkar	Exercising	Hip-hop/Rap	No	5	4	3	4	4	Late Afternoon	Mostly completed	As expected	Tired	Neutral	Somewhat familiar
-Sneegha	Lose Yourself - Eminem	Exercising	Hip-hop/Rap	No	4	5	2	4	5	Late Afternoon	Partially completed	As expected	Happy	Neutral	Somewhat familiar
+Sneegha	Vaathi Coming - Anirudh Ravichander	Exercising	Electronic	No	5	5	3	4	5	Late Evening	Mostly completed	Much easier than expected	Tired	More alert	Very familiar
+Sneegha	Oorum Blood - Sai Abhyankkar	Exercising	Hip-hop/Rap	No	5	4	3	4	4	Late Afternoon	Mostly completed	As expected	Tired	More alert	Somewhat familiar
+Sneegha	Lose Yourself - Eminem	Exercising	Hip-hop/Rap	No	4	5	2	4	5	Late Afternoon	Partially completed	As expected	Happy	More alert	Somewhat familiar
 Sneegha	About Damn Time - Lizzo	Commuting	Pop	No	3	3	5	5	5	Early Morning	Mostly completed	As expected	Anxious	Neutral	Very familiar
 Sneegha	Mantra - JENNIE	Relaxing or hobbies	Pop	Yes	2	3	1	5	4	Late Evening	Mostly completed	Slightly easier than expected	Stressed	Happy	Very familiar
-Sneegha	Mr. Brightside - The Killers	Exercising	Rock	No	5	4	3	4	4	Early Evening	Mostly completed	As expected	Tired	Neutral	Slightly familiar
+Sneegha	Mr. Brightside - The Killers	Exercising	Rock	No	5	4	3	4	4	Early Evening	Mostly completed	As expected	Tired	More alert	Slightly familiar
 Sneegha	2 hands - Tate McRae	Chores	Pop	No	1	3	4	3	3	Early Afternoon	Partially completed	Slightly harder than expected	Neutral	More relaxed	Extremely familiar
 Sneegha	Paint The Town Red - Doja Cat	Chores	Pop	Yes	1	3	4	2	4	Early Evening	Mostly completed	Slightly harder than expected	Tired	More alert	Very familiar
 Sneegha	Yaendi Yaendi - Vijay	Studying	Romantic	No	2	2	5	5	5	Late Evening	Completed as planned	Slightly easier than expected	Tired	More relaxed	Extremely familiar
-Sneegha	Urvasi Urvasi - A. R. Rahman, Suresh Peters, Shahul Hameed	Commuting	Pop	No	3	3	3	4	3	Late Evening	Mostly completed	As expected	Anxious	More distracted	Very familiar
+Sneegha	Urvasi Urvasi - A. R. Rahman, Suresh Peters, Shahul Hameed	Commuting	Pop	No	3	3	3	4	3	Late Evening	Mostly completed	As expected	Anxious	More alert	Very familiar
 Sneegha	Comptine d'un autre été - Yann Tiersen	Studying	Classical	No	1	1	5	5	5	Late Morning	Completed as planned	Much easier than expected	Anxious	More motivated	Extremely familiar
-Sneegha	Woman - Doja Cat	Chores	Pop	No	2	5	3	4	4	Early Afternoon	Mostly completed	As expected	Neutral	Happy	Extremely familiar
+Sneegha	Woman - Doja Cat	Chores	Pop	No	2	5	3	4	4	Early Afternoon	Mostly completed	As expected	Neutral	Calm	Extremely familiar
 Sneegha	Good as Hell - Lizzo	Commuting	R&B/Soul	Yes	4	4	3	1	5	Late Evening	Completed as planned	As expected	Calm	More relaxed	Very familiar
 Sneegha	Firestone - Kygo, Conrad Sewell	Relaxing or hobbies	Electronic	No	2	3	2	5	4	Late Evening	Mostly completed	Slightly easier than expected	Calm	More relaxed	Very familiar
 Sneegha	Into You - Ariana Grande	Relaxing or hobbies	Pop	Yes	2	3	1	5	4	Early Afternoon	Partially completed	Slightly easier than expected	Stressed	Happy	Very familiar
 Sneegha	Put Your Records On - Corinne Bailey Rae	Studying	R&B/Soul	No	2	2	5	5	5	Early Afternoon	Completed as planned	Much easier than expected	Motivated	More relaxed	Extremely familiar
-Sneegha	Industry Baby - Lil Nas X, Jack Harlow	Exercising	Hip-hop/Rap	No	5	5	3	5	3	Late Afternoon	Mostly completed	As expected	Calm	More relaxed	Very familiar
+Sneegha	Industry Baby - Lil Nas X, Jack Harlow	Exercising	Hip-hop/Rap	No	5	5	3	5	3	Late Afternoon	Mostly completed	As expected	Calm	More alert	Very familiar
 Sneegha	Blinding Lights - The Weeknd	Exercising	Electronic	Yes	4	4	3	4	5	Late Afternoon	Mostly completed	Much easier than expected	Neutral	More alert	Very familiar
 Sneegha	Pink + White - Frank Ocean	Studying	R&B/Soul	No	5	1	5	5	5	Early Afternoon	Completed as planned	Much easier than expected	Happy	More motivated	Extremely familiar
 Sneegha	Putaapu Gang - Anirudh Ravichander	Exercising	Hip-hop/Rap	No	5	5	2	4	5	Late Evening	Mostly completed	Much easier than expected	Tired	More relaxed	Very familiar
 Sneegha	Perfect - Ed Sheeran	Relaxing or hobbies	Romantic	Yes	2	3	2	5	4	Late Evening	Partially completed	Slightly easier than expected	Stressed	More relaxed	Extremely familiar
-Sneegha	We Found Love - Rihanna, Calvin Harris	Commuting	Electronic	Yes	4	3	4	5	5	Early Morning	Completed as planned	As expected	Anxious	Calm	Somewhat familiar
-Sneegha	Cruel Summer - Taylor Swift	Chores	Pop	No	2	3	4	4	4	Early Evening	Partially completed	As expected	Sad	Stressed	Very familiar
-Sneegha	Pink Pony Club - Chappell Roan	Chores	Pop	No	3	4	4	4	3	Early Evening	Partially completed	Slightly harder than expected	Neutral	Stressed	Extremely familiar
+Sneegha	We Found Love - Rihanna, Calvin Harris	Commuting	Electronic	Yes	4	3	4	5	5	Early Morning	Completed as planned	As expected	Anxious	More alert	Somewhat familiar
+Sneegha	Cruel Summer - Taylor Swift	Chores	Pop	No	2	3	4	4	4	Early Evening	Partially completed	As expected	Sad	Calm	Very familiar
+Sneegha	Pink Pony Club - Chappell Roan	Chores	Pop	No	3	4	4	4	3	Early Evening	Partially completed	Slightly harder than expected	Neutral	Calm	Extremely familiar
 Sneegha	Good Time - Owl City, Carly Rae Jepsen	Commuting	Pop	Yes	4	3	4	4	4	Early Morning	Mostly completed	As expected	Anxious	Calm	Somewhat familiar
 Sneegha	Kiss Me More - Doja Cat, SZA	Relaxing or hobbies	R&B/Soul	Yes	1	2	1	5	4	Late Evening	Mostly completed	Slightly easier than expected	Neutral	More relaxed	Very familiar
 Sneegha	Thaai Kelavi - Anirudh Ravichander	Commuting	Pop	No	4	3	3	4	5	Late Evening	Completed as planned	Slightly easier than expected	Anxious	Happy	Somewhat familiar
 Sneegha	I'm Good (Blue) - David Guetta, Bebe Rexha	Commuting	Electronic	No	3	4	3	4	4	Late Evening	Completed as planned	As expected	Neutral	Calm	Very familiar
-Sneegha	Happy - Pharrell Williams	Chores	R&B/Soul	No	3	4	4	3	4	Late Afternoon	Partially completed	Slightly harder than expected	Neutral	More alert	Very familiar
+Sneegha	Happy - Pharrell Williams	Chores	R&B/Soul	No	3	4	4	3	4	Late Afternoon	Partially completed	Slightly harder than expected	Neutral	Calm	Very familiar
 Sneegha	Leave the Door Open - Silk Sonic	Relaxing or hobbies	R&B/Soul	No	1	3	1	5	5	Early Afternoon	Mostly completed	Slightly easier than expected	Calm	Happy	Slightly familiar
-Sneegha	Banana Pancakes - Jack Johnson	Studying	Lo-fi	No	2	1	5	5	5	Late Morning	Completed as planned	Slightly easier than expected	Happy	More motivated	Extremely familiar
+Sneegha	Banana Pancakes - Jack Johnson	Studying	Lo-fi	Yes	2	1	5	3	3	Late Morning	Completed as planned	Slightly easier than expected	Happy	More motivated	Extremely familiar
 Sneegha	I Wanna Dance with Somebody - Whitney Houston	Commuting	Pop	No	4	3	5	4	4	Late Evening	Mostly completed	As expected	Anxious	Calm	Very familiar
 Sneegha	Enjoy Enjaami - Dhee, Arivu	Commuting	Hip-hop/Rap	Yes	4	4	4	5	4	Late Evening	Mostly completed	Slightly easier than expected	Anxious	More relaxed	Very familiar
 Sneegha	Sithira Puthiri - Sai Abhyankkar, Vivek	Commuting	Pop	No	4	4	5	5	5	Early Morning	Mostly completed	Slightly easier than expected	Anxious	More relaxed	Somewhat familiar
@@ -217,7 +217,7 @@ Sneegha	Salambala - Anirudh Ravichander, Sai Abhyankkar, Super Subu	Commuting	Po
 Sneegha	Loving Is Easy - Rex Orange County, Benny Sings	Relaxing or hobbies	Lo-fi	Yes	1	3	1	4	5	Early Afternoon	Partially completed	Slightly easier than expected	Calm	More relaxed	Very familiar
 Sneegha	Just the Way You Are - Bruno Mars	Relaxing or hobbies	Romantic	No	1	3	2	5	4	Early Afternoon	Mostly completed	Slightly easier than expected	Neutral	Happy	Slightly familiar
 Sneegha	One Name - Anirudh Ravichander	Commuting	Pop	No	4	3	3	4	3	Late Evening	Mostly completed	Slightly easier than expected	Tired	Happy	Very familiar
-Sneegha	DDU-DU DDU-DU - BLACKPINK	Exercising	Hip-hop/Rap	No	4	5	3	4	5	Early Evening	Mostly completed	Much easier than expected	Tired	Calm	Very familiar
+Sneegha	DDU-DU DDU-DU - BLACKPINK	Exercising	Hip-hop/Rap	No	4	5	3	4	5	Early Evening	Mostly completed	Much easier than expected	Tired	More alert	Very familiar
 Sneegha	Haven't Met You Yet - Michael Bublé	Relaxing or hobbies	Jazz	Yes	1	2	2	5	5	Late Evening	Partially completed	Slightly easier than expected	Stressed	Happy	Very familiar
 Sneegha	Eye of the Tiger - Survivor	Exercising	Rock	No	5	5	3	4	4	Late Evening	Mostly completed	Much easier than expected	Tired	Neutral	Somewhat familiar
 Sneegha	Uptown Funk - Mark Ronson, Bruno Mars	Chores	R&B/Soul	Yes	3	3	4	4	4	Early Evening	Stopped midway	Slightly harder than expected	Stressed	More relaxed	Very familiar
@@ -228,8 +228,8 @@ Sneegha	Ho Hey - The Lumineers	Relaxing or hobbies	Other	No	2	2	1	4	4	Early Afte
 Sneegha	Kandangi Kandangi - Vijay, Shreya Ghoshal	Studying	Classical	No	1	1	5	5	5	Early Morning	Completed as planned	Much easier than expected	Calm	More relaxed	Extremely familiar
 Sneegha	Better Together - Jack Johnson	Studying	Romantic	No	2	1	5	5	5	Early Afternoon	Completed as planned	Much easier than expected	Stressed	More relaxed	Extremely familiar
 Sneegha	Upside Down - Jack Johnson	Studying	Lo-fi	No	2	2	5	5	5	Early Morning	Completed as planned	Much easier than expected	Stressed	More motivated	Extremely familiar
-Sneegha	Thalapathy Kacheri - Anirudh Ravichander, Vijay, Arivu	Exercising	Hip-hop/Rap	No	4	5	2	4	5	Late Afternoon	Mostly completed	Much easier than expected	Happy	Calm	Very familiar
-Sneegha	Halamithi Habibo - Anirudh Ravichander, Jonita Gandhi	Studying	Lo-fi	No	1	1	5	5	5	Late Morning	Completed as planned	Much easier than expected	Motivated	More motivated	Extremely familiar
+Sneegha	Thalapathy Kacheri - Anirudh Ravichander, Vijay, Arivu	Exercising	Hip-hop/Rap	No	4	5	2	4	5	Late Afternoon	Mostly completed	Much easier than expected	Happy	More alert	Very familiar
+Sneegha	Halamithi Habibo - Anirudh Ravichander, Jonita Gandhi	Studying	Lo-fi	Yes	1	1	5	3	3	Late Morning	Completed as planned	Much easier than expected	Motivated	More motivated	Extremely familiar
 Sneegha	Chuttamalle - Anirudh Ravichander, Shilpa Rao	Studying	Romantic	No	2	2	5	5	5	Early Morning	Completed as planned	Much easier than expected	Neutral	More relaxed	Extremely familiar
 Sneegha	Count on Me - Bruno Mars	Socializing	Romantic	No	4	2	2	5	4	Late Evening	Mostly completed	As expected	Happy	More relaxed	Slightly familiar
 Sneegha	Dream a Little Dream of Me - Ella Fitzgerald, Louis Armstrong	Studying	Jazz	No	5	1	5	5	4	Late Morning	Completed as planned	Much easier than expected	Happy	More motivated	Extremely familiar
@@ -239,16 +239,16 @@ Sneegha	Sodakku - Anirudh Ravichander, Suyash Rao	Commuting	Electronic	No	4	3	4	
 Sneegha	Ranjithame - Vijay, M. M. Manasi	Commuting	Pop	No	5	4	4	5	4	Early Morning	Mostly completed	As expected	Neutral	Happy	Somewhat familiar
 Sneegha	Permission to Dance - BTS	Relaxing or hobbies	Pop	Yes	2	3	1	5	5	Early Afternoon	Mostly completed	Slightly easier than expected	Stressed	More relaxed	Slightly familiar
 Sneegha	Isn't She Lovely - Stevie Wonder	Relaxing or hobbies	R&B/Soul	Yes	2	2	2	5	5	Late Evening	Mostly completed	Slightly easier than expected	Calm	More relaxed	Extremely familiar
-Sneegha	ON - BTS	Exercising	Hip-hop/Rap	No	4	5	3	4	4	Early Evening	Mostly completed	Much easier than expected	Stressed	More relaxed	Somewhat familiar
+Sneegha	ON - BTS	Exercising	Hip-hop/Rap	No	4	5	3	4	4	Early Evening	Mostly completed	Much easier than expected	Stressed	More alert	Somewhat familiar
 Sneegha	I'm Yours - Jason Mraz	Socializing	Pop	Yes	2	2	3	5	5	Late Afternoon	Mostly completed	As expected	Anxious	Happy	Very familiar
 Sneegha	Eine kleine Nachtmusik - Wolfgang Amadeus Mozart	Studying	Classical	No	2	1	5	5	5	Early Afternoon	Completed as planned	Much easier than expected	Happy	More relaxed	Extremely familiar
 Sneegha	Dreams - Fleetwood Mac	Relaxing or hobbies	Rock	No	2	2	2	5	5	Early Afternoon	Mostly completed	Slightly easier than expected	Calm	Happy	Extremely familiar
 Sneegha	Standing Next to You - Jung Kook	Relaxing or hobbies	Romantic	No	2	2	1	5	5	Late Evening	Mostly completed	Slightly easier than expected	Neutral	Happy	Very familiar
-Sneegha	7 rings - Ariana Grande	Studying	R&B/Soul	No	2	1	5	5	5	Early Evening	Completed as planned	Much easier than expected	Tired	More motivated	Extremely familiar
-Sneegha	Taste - Sabrina Carpenter	Chores	Pop	No	4	5	4	4	4	Early Afternoon	Partially completed	Slightly harder than expected	Stressed	More alert	Extremely familiar
+Sneegha	7 rings - Ariana Grande	Studying	R&B/Soul	Yes	2	1	5	3	3	Early Evening	Completed as planned	Much easier than expected	Tired	More motivated	Extremely familiar
+Sneegha	Taste - Sabrina Carpenter	Chores	Pop	No	4	5	4	4	4	Early Afternoon	Partially completed	Slightly harder than expected	Stressed	Calm	Extremely familiar
 Sneegha	Feeling Good - Michael Bublé	Socializing	Jazz	Yes	1	2	3	3	5	Early Evening	Mostly completed	As expected	Happy	More relaxed	Slightly familiar
-Sneegha	Dance The Night - Dua Lipa	Chores	Pop	No	3	4	3	4	4	Early Evening	Partially completed	As expected	Stressed	More relaxed	Very familiar
-Sneegha	Zinda Banda - Anirudh Ravichander	Exercising	Pop	No	4	5	3	4	4	Early Evening	Mostly completed	Slightly easier than expected	Happy	More relaxed	Very familiar
+Sneegha	Dance The Night - Dua Lipa	Chores	Pop	No	3	4	3	4	4	Early Evening	Partially completed	As expected	Stressed	Calm	Very familiar
+Sneegha	Zinda Banda - Anirudh Ravichander	Exercising	Pop	No	4	5	3	4	4	Early Evening	Mostly completed	Slightly easier than expected	Happy	More alert	Very familiar
 Sneegha	Oru Pere Varalaaru - Anirudh Ravichander	Commuting	Pop	No	4	4	4	4	4	Late Evening	Mostly completed	As expected	Neutral	Calm	Very familiar
 Sneegha	Poker Face - Lady Gaga	Commuting	Electronic	Yes	4	4	4	1	5	Late Evening	Mostly completed	As expected	Neutral	Calm	Somewhat familiar
 Sneegha	The Girl from Ipanema - Stan Getz, Astrud Gilberto	Studying	Jazz	No	1	1	5	5	5	Early Afternoon	Completed as planned	Slightly easier than expected	Calm	More motivated	Extremely familiar
@@ -256,10 +256,10 @@ Sneegha	Lucky - Jason Mraz, Colbie Caillat	Socializing	Pop	No	2	2	4	5	4	Late Aft
 Sneegha	Marry You - Bruno Mars	Relaxing or hobbies	Romantic	No	2	3	1	5	5	Early Afternoon	Partially completed	Slightly easier than expected	Neutral	Happy	Very familiar
 Sneegha	Sunday Best - Surfaces	Socializing	Pop	Yes	1	2	4	3	4	Early Evening	Mostly completed	As expected	Happy	More relaxed	Slightly familiar
 Sneegha	This Is What You Came For - Calvin Harris, Rihanna	Studying	Lo-fi	No	1	2	5	5	5	Early Morning	Completed as planned	Slightly easier than expected	Neutral	More relaxed	Extremely familiar
-Sneegha	Apple - Charli xcx	Chores	Electronic	Yes	3	3	4	3	4	Early Afternoon	Partially completed	As expected	Sad	More relaxed	Extremely familiar
+Sneegha	Apple - Charli xcx	Chores	Electronic	Yes	3	3	4	3	4	Early Afternoon	Partially completed	As expected	Sad	Calm	Extremely familiar
 Sneegha	Experience - Ludovico Einaudi	Studying	Classical	No	1	2	5	5	5	Early Afternoon	Completed as planned	Much easier than expected	Happy	More relaxed	Extremely familiar
 Sneegha	Physical - Dua Lipa	Chores	Pop	No	2	4	4	4	3	Early Evening	Mostly completed	As expected	Tired	More alert	Extremely familiar
-Sneegha	Google Google - Vijay, Andrea Jeremiah	Exercising	Electronic	No	5	5	3	3	5	Late Afternoon	Mostly completed	As expected	Neutral	More relaxed	Very familiar
+Sneegha	Google Google - Vijay, Andrea Jeremiah	Exercising	Electronic	No	5	5	3	3	5	Late Afternoon	Mostly completed	As expected	Neutral	More alert	Very familiar
 Sneegha	How Deep Is Your Love - Calvin Harris, Disciples	Studying	Lo-fi	No	2	2	5	5	5	Late Evening	Completed as planned	Much easier than expected	Anxious	More motivated	Extremely familiar
 Sneegha	Golden Hour - JVKE	Studying	Romantic	No	4	2	5	5	5	Early Afternoon	Completed as planned	Slightly easier than expected	Happy	More motivated	Extremely familiar
 Sneegha	Seven - Jung Kook, Latto	Relaxing or hobbies	Pop	Yes	1	3	1	5	3	Late Evening	Partially completed	Slightly easier than expected	Stressed	Happy	Very familiar
@@ -268,7 +268,7 @@ Sneegha	Vaadi Vaadi - Vijay, Vadivelu	Commuting	Pop	No	4	3	5	5	4	Early Morning	M
 Sneegha	Aadungada Yennai Suththi - Mani Sharma	Commuting	Pop	No	4	3	3	5	4	Late Evening	Mostly completed	As expected	Anxious	Calm	Very familiar
 Sneegha	Watermelon Sugar - Harry Styles	Chores	Pop	No	2	3	4	3	4	Early Afternoon	Partially completed	Slightly harder than expected	Neutral	More alert	Very familiar
 Sneegha	Pakkam Vanthu - Anirudh Ravichander	Socializing	Romantic	No	3	3	3	5	5	Early Afternoon	Mostly completed	As expected	Happy	More relaxed	Very familiar
-Sneegha	Don't Look Down - Martin Garrix, Usher	Exercising	Electronic	No	4	5	3	5	5	Early Evening	Mostly completed	As expected	Tired	Neutral	Slightly familiar
+Sneegha	Don't Look Down - Martin Garrix, Usher	Exercising	Electronic	No	4	5	3	5	5	Early Evening	Mostly completed	As expected	Tired	More alert	Slightly familiar
 Sneegha	Aathi - Anirudh Ravichander	Relaxing or hobbies	Romantic	No	2	3	1	5	4	Late Evening	Mostly completed	Slightly easier than expected	Neutral	Happy	Extremely familiar
 Sneegha	Thunderstruck - AC/DC	Exercising	Rock	No	5	5	3	4	4	Late Evening	Mostly completed	As expected	Tired	Neutral	Very familiar
 Sneegha	Butter - BTS	Commuting	Pop	No	3	3	4	4	4	Late Evening	Completed as planned	Slightly easier than expected	Anxious	Calm	Very familiar
@@ -779,256 +779,6 @@ Ishika	Guillaume Tell Overture: IV. March of the Swiss Soldiers – Gioachino Ro
 Ishika	Romeo and Juliet, Op. 75: No. 4, Masks – Sergei Prokofiev	Relaxing or hobbies	R&B/Soul	No	3	2	3	3	3	Late Evening	Completed as planned	As expected	Tired	Calm	Slightly familiar
 Ishika	The Nutcracker – Dance of the Sugar Plum Fairy (Piano) – Pyotr Ilyich Tchaikovsky	Other	Romantic	No	2	4	4	4	4	Late Morning	Completed as planned	As expected	Neutral	Stressed	Heard once or twice
 Ishika	Minute Waltz, Op. 64, No. 1 – Frédéric Chopin	Studying	Romantic	No	3	2	5	5	5	Late Morning	Stopped midway	Much harder than expected	Anxious	Happy	Somewhat familiar
-Tausif	Best Time - Brent Faiyaz	Studying	R&B/Soul	Yes	3	1	5	2	1	Late Evening	Stopped midway	Slightly harder than expected	Tired	More distracted	Very familiar
-Tausif	On This Side (feat. A$AP Ant & CruddyMurda) - Brent Faiyaz	Commuting	R&B/Soul	Yes	4	4	1	5	3	Late Afternoon	Completed as planned	Slightly harder than expected	Tired	Neutral	Extremely familiar
-Tausif	No Friends In The Industry - Drake	Exercising	Hip-hop/Rap	Yes	5	5	4	5	5	Early Evening	Completed as planned	Much easier than expected	Tired	Happy	First time listening
-Tausif	Moment Of Your Life (feat. Coco Jones) - Brent Faiyaz	Other	R&B/Soul	Yes	3	2	4	4	4	Early Evening	Completed as planned	Slightly easier than expected	Tired	Happy	Very familiar
-Tausif	Falling - Harry Styles	Relaxing or hobbies	Pop	Yes	2	2	1	5	3	Late Evening	Mostly completed	As expected	Tired	Neutral	Slightly familiar
-Tausif	Starboy - The Weeknd, Daft Punk	Exercising	Pop	Yes	5	5	4	5	4	Late Afternoon	Completed as planned	Slightly harder than expected	Motivated	More alert	Somewhat familiar
-Tausif	Die For You - The Weeknd	Other	R&B/Soul	Yes	2	2	3	4	4	Early Evening	Mostly completed	Slightly easier than expected	Neutral	More relaxed	Heard once or twice
-Tausif	Praise The Lord (Da Shine) - A$AP Rocky, Skepta	Exercising	Hip-hop/Rap	Yes	4	5	4	4	4	Early Afternoon	Completed as planned	Slightly easier than expected	Tired	More motivated	Somewhat familiar
-Tausif	Wherever I Go - Brent Faiyaz	Commuting	R&B/Soul	Yes	3	4	1	3	3	Early Afternoon	Completed as planned	As expected	Calm	More relaxed	Extremely familiar
-Tausif	Best Part (feat. H.E.R.) - Daniel Caesar, H.E.R.	Chores	R&B/Soul	Yes	2	2	2	5	4	Late Morning	Mostly completed	Slightly easier than expected	Stressed	Neutral	Very familiar
-Tausif	Blinding Lights - The Weeknd	Studying	Pop	Yes	5	1	5	1	1	Late Evening	Mostly completed	Slightly easier than expected	Neutral	More distracted	Heard once or twice
-Tausif	Moment Of Your Life (feat. Coco Jones) - Brent Faiyaz	Commuting	R&B/Soul	Yes	3	4	1	4	3	Late Afternoon	Mostly completed	As expected	Neutral	Neutral	Somewhat familiar
-Tausif	SLOW DANCING IN THE DARK - Joji	Relaxing or hobbies	R&B/Soul	Yes	2	2	1	5	4	Late Evening	Mostly completed	Slightly easier than expected	Calm	More relaxed	Somewhat familiar
-Tausif	Reminder - The Weeknd	Commuting	R&B/Soul	Yes	3	4	2	4	3	Early Afternoon	Completed as planned	As expected	Calm	More alert	Very familiar
-Tausif	Save Your Tears - The Weeknd	Commuting	Pop	Yes	4	4	1	5	3	Early Evening	Completed as planned	Much easier than expected	Neutral	Neutral	Very familiar
-Tausif	Timeless - The Weeknd, Playboi Carti	Exercising	R&B/Soul	Yes	5	5	4	5	5	Late Afternoon	Mostly completed	Slightly easier than expected	Neutral	More motivated	Extremely familiar
-Tausif	Low Life - Future, The Weeknd	Exercising	Hip-hop/Rap	Yes	4	5	4	4	4	Late Evening	Mostly completed	As expected	Tired	More alert	Somewhat familiar
-Tausif	Glimpse of Us - Joji	Relaxing or hobbies	R&B/Soul	Yes	1	2	1	4	3	Late Evening	Partially completed	As expected	Tired	Neutral	Very familiar
-Tausif	Get You (feat. Kali Uchis) - Daniel Caesar, Kali Uchis	Chores	R&B/Soul	Yes	2	2	2	5	4	Late Afternoon	Completed as planned	Slightly easier than expected	Calm	More relaxed	Extremely familiar
-Tausif	HIGHEST IN THE ROOM - Travis Scott	Exercising	Hip-hop/Rap	Yes	4	5	4	3	3	Early Evening	Completed as planned	Slightly harder than expected	Motivated	More motivated	Somewhat familiar
-Tausif	I Need You - RIDON	Relaxing or hobbies	R&B/Soul	Yes	3	2	1	3	3	Late Evening	Completed as planned	Slightly easier than expected	Calm	More relaxed	Somewhat familiar
-Tausif	Nonstop - Drake	Exercising	Hip-hop/Rap	Yes	5	5	4	5	5	Early Afternoon	Completed as planned	As expected	Tired	Neutral	Somewhat familiar
-Tausif	Upset (feat. Tommy Richman & FELIX!) - Brent Faiyaz	Commuting	R&B/Soul	Yes	4	4	1	4	3	Late Morning	Partially completed	As expected	Tired	Happy	Somewhat familiar
-Tausif	FE!N - Travis Scott, Playboi Carti	Exercising	Hip-hop/Rap	Yes	5	5	4	4	4	Early Evening	Completed as planned	Slightly easier than expected	Stressed	More fatigued	Somewhat familiar
-Tausif	Superpowers - Daniel Caesar	Relaxing or hobbies	R&B/Soul	Yes	2	2	1	5	3	Late Evening	Completed as planned	As expected	Tired	Calm	Very familiar
-Tausif	Trance - Metro Boomin, Travis Scott, Young Thug	Exercising	Hip-hop/Rap	Yes	4	5	4	4	4	Late Afternoon	Completed as planned	As expected	Tired	More fatigued	Somewhat familiar
-Tausif	Die For You - The Weeknd	Commuting	R&B/Soul	Yes	2	4	1	3	3	Late Afternoon	Stopped midway	Slightly easier than expected	Happy	Neutral	Heard once or twice
-Tausif	Always - Daniel Caesar	Relaxing or hobbies	R&B/Soul	Yes	2	2	1	5	2	Early Evening	Completed as planned	Slightly harder than expected	Tired	More relaxed	Extremely familiar
-Tausif	Best Time - Brent Faiyaz	Commuting	R&B/Soul	Yes	3	4	1	3	4	Early Afternoon	Mostly completed	Slightly easier than expected	Calm	More motivated	Very familiar
-Tausif	The Night We Met - Lord Huron	Relaxing or hobbies	Other	Yes	1	2	1	4	3	Late Evening	Mostly completed	As expected	Neutral	More relaxed	Very familiar
-Tausif	Last One Left (feat. Missy Elliott & Lil Gray) - Brent Faiyaz	Commuting	R&B/Soul	Yes	4	4	2	4	4	Early Evening	Partially completed	Slightly easier than expected	Neutral	Neutral	Very familiar
-Tausif	Weightless - Marconi Union	Other	Other	No	1	1	1	5	3	Late Evening	Partially completed	Slightly harder than expected	Stressed	More motivated	Slightly familiar
-Tausif	Heartless - The Weeknd	Exercising	R&B/Soul	Yes	5	5	4	5	5	Late Evening	Completed as planned	Much easier than expected	Tired	More fatigued	Very familiar
-Tausif	Too Many Nights - Metro Boomin, Don Toliver, Future	Exercising	Hip-hop/Rap	Yes	4	5	4	4	4	Early Afternoon	Mostly completed	As expected	Motivated	More motivated	Heard once or twice
-Tausif	Best Part (feat. H.E.R.) - Daniel Caesar, H.E.R.	Relaxing or hobbies	R&B/Soul	Yes	2	2	1	5	3	Early Evening	Completed as planned	Slightly easier than expected	Stressed	Sad	Extremely familiar
-Tausif	Belong To You (feat. Babyface Ray) - Brent Faiyaz	Commuting	R&B/Soul	Yes	3	4	1	4	3	Late Morning	Completed as planned	As expected	Tired	Neutral	Extremely familiar
-Tausif	Always - Daniel Caesar	Chores	R&B/Soul	Yes	2	2	2	5	4	Early Afternoon	Mostly completed	As expected	Stressed	Happy	Extremely familiar
-Tausif	SICKO MODE - Travis Scott	Exercising	Hip-hop/Rap	Yes	5	5	4	5	5	Early Evening	Mostly completed	Slightly easier than expected	Tired	Happy	Very familiar
-Tausif	Pink Matter - Frank Ocean, André 3000	Relaxing or hobbies	R&B/Soul	Yes	2	2	1	4	3	Late Evening	Completed as planned	As expected	Stressed	More relaxed	Somewhat familiar
-Tausif	Over-the-Ocean Call (Andrew) - Lizzy McAlpine	Relaxing or hobbies	Pop	Yes	2	2	1	4	3	Early Afternoon	Mostly completed	Slightly easier than expected	Stressed	Neutral	First time listening
-Tausif	Pistachios - Brent Faiyaz	Commuting	R&B/Soul	Yes	4	4	1	5	4	Early Evening	Mostly completed	As expected	Neutral	Happy	Extremely familiar
-Tausif	Get You (feat. Kali Uchis) - Daniel Caesar, Kali Uchis	Relaxing or hobbies	R&B/Soul	Yes	2	2	1	5	4	Late Evening	Completed as planned	Slightly easier than expected	Stressed	Calm	Somewhat familiar
-Tausif	Blinding Lights - The Weeknd	Commuting	Pop	Yes	5	4	1	5	4	Late Afternoon	Completed as planned	Slightly easier than expected	Neutral	More relaxed	Heard once or twice
-Tausif	WY@ - Brent Faiyaz	Commuting	R&B/Soul	Yes	4	4	1	5	3	Late Morning	Completed as planned	As expected	Neutral	Happy	Extremely familiar
-Tausif	An Ending (Ascent) - Brian Eno	Other	Other	No	1	1	1	5	3	Late Evening	Mostly completed	As expected	Tired	Happy	Very familiar
-Tausif	Outside All Night (feat. A$AP Rocky & N3WYRKLA) - Brent Faiyaz	Commuting	R&B/Soul	Yes	4	4	2	4	4	Early Evening	Mostly completed	Slightly easier than expected	Happy	Happy	Extremely familiar
-Tausif	Who Knows - Daniel Caesar	Relaxing or hobbies	R&B/Soul	Yes	2	2	1	5	3	Late Evening	Partially completed	As expected	Tired	Happy	Extremely familiar
-Tausif	Forever Yours - Brent Faiyaz	Commuting	R&B/Soul	Yes	3	4	1	4	3	Early Afternoon	Stopped midway	As expected	Calm	Happy	Very familiar
-Tausif	A Walk - Tycho	Other	Electronic	No	2	1	1	3	4	Late Evening	Mostly completed	Much easier than expected	Neutral	Happy	Extremely familiar
-Tausif	POWER - Kanye West	Exercising	Hip-hop/Rap	Yes	5	5	4	5	5	Early Evening	Completed as planned	Slightly easier than expected	Stressed	More alert	Extremely familiar
-Tausif	Superpowers - Daniel Caesar	Chores	R&B/Soul	Yes	2	2	2	4	4	Late Evening	Partially completed	Slightly harder than expected	Tired	More motivated	Extremely familiar
-Tausif	Moment Of Your Life (feat. Coco Jones) - Brent Faiyaz	Relaxing or hobbies	R&B/Soul	Yes	3	1	1	2	3	Early Evening	Completed as planned	As expected	Neutral	More relaxed	Extremely familiar
-Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Exercising	R&B/Soul	Yes	5	5	4	5	5	Early Evening	Completed as planned	Much easier than expected	Tired	More motivated	Heard once or twice
-Tausif	Best Time - Brent Faiyaz	Studying	R&B/Soul	Yes	3	1	5	3	3	Early Morning	Completed as planned	As expected	Neutral	More alert	Extremely familiar
-Tausif	Weightless - Marconi Union	Sleeping	Other	No	1	1	1	3	2	Early Morning	Stopped midway	Much harder than expected	Stressed	Sad	Slightly familiar
-Tausif	Wow. - Post Malone	Exercising	Hip-hop/Rap	Yes	4	5	5	3	2	Early Evening	Stopped midway	Slightly harder than expected	Motivated	More motivated	Heard once or twice
-Tausif	Timeless - The Weeknd, Playboi Carti	Exercising	R&B/Soul	Yes	5	5	4	5	5	Late Afternoon	Completed as planned	Slightly harder than expected	Tired	More motivated	Very familiar
-Tausif	No Friends In The Industry - Drake	Exercising	Hip-hop/Rap	Yes	4	5	4	3	3	Late Evening	Completed as planned	As expected	Neutral	More motivated	Slightly familiar
-Tausif	Best Time - Brent Faiyaz	Relaxing or hobbies	R&B/Soul	Yes	3	2	1	4	5	Late Evening	Mostly completed	As expected	Stressed	Calm	Very familiar
-Tausif	Reminder - The Weeknd	Commuting	R&B/Soul	Yes	3	4	1	4	5	Early Morning	Completed as planned	As expected	Calm	Happy	Very familiar
-Tausif	No Friends In The Industry - Drake	Exercising	Hip-hop/Rap	Yes	5	5	4	5	5	Early Evening	Completed as planned	Slightly easier than expected	Tired	More alert	Extremely familiar
-Tausif	Secondhand (feat. Rema) - Don Toliver, Rema	Exercising	Hip-hop/Rap	Yes	4	5	5	4	4	Early Evening	Completed as planned	Much easier than expected	Neutral	More motivated	Very familiar
-Tausif	DEVIL IS A LIE - Tommy Richman	Socializing	Hip-hop/Rap	Yes	3	4	2	4	3	Late Evening	Completed as planned	Slightly easier than expected	Happy	Happy	Somewhat familiar
-Tausif	DEVIL IS A LIE - Tommy Richman	Exercising	Hip-hop/Rap	Yes	5	5	4	5	4	Early Evening	Completed as planned	Slightly harder than expected	Stressed	More alert	Very familiar
-Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Exercising	R&B/Soul	Yes	4	5	5	2	4	Late Afternoon	Completed as planned	Slightly easier than expected	Tired	More motivated	Extremely familiar
-Tausif	Wow. - Post Malone	Exercising	Hip-hop/Rap	Yes	4	5	4	3	4	Early Evening	Completed as planned	Much easier than expected	Tired	More motivated	Slightly familiar
-Tausif	Type Shit - Future, Metro Boomin, Travis Scott, Playboi Carti	Exercising	Hip-hop/Rap	Yes	5	5	5	5	5	Early Evening	Completed as planned	As expected	Motivated	More alert	Slightly familiar
-Tausif	Don't play - Ty Elliot	Chores	R&B/Soul	Yes	4	4	2	5	5	Late Evening	Completed as planned	Slightly easier than expected	Neutral	Neutral	Very familiar
-Tausif	Give Me A Minute - Lizzy McAlpine	Sleeping	Pop	Yes	1	1	1	4	3	Early Morning	Completed as planned	As expected	Stressed	Neutral	Very familiar
-Tausif	Wow. - Post Malone	Relaxing or hobbies	Hip-hop/Rap	Yes	3	3	2	5	4	Early Evening	Mostly completed	Slightly easier than expected	Sad	Calm	First time listening
-Tausif	Timeless - The Weeknd, Playboi Carti	Socializing	R&B/Soul	Yes	5	4	1	4	3	Late Evening	Completed as planned	As expected	Calm	Happy	Extremely familiar
-Tausif	Can't Love - 12AM	Relaxing or hobbies	R&B/Soul	Yes	2	2	1	5	4	Early Evening	Completed as planned	Much easier than expected	Calm	More relaxed	Heard once or twice
-Tausif	Strangers - Kenya Grace	Commuting	Electronic	Yes	4	5	1	3	3	Early Evening	Mostly completed	Slightly harder than expected	Neutral	More alert	Extremely familiar
-Tausif	Show Me Love - WizTheMc, bees & honey	Commuting	Pop	Yes	4	4	1	4	3	Late Evening	Completed as planned	As expected	Tired	More alert	Slightly familiar
-Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Commuting	R&B/Soul	Yes	4	4	1	5	3	Early Evening	Completed as planned	As expected	Neutral	Happy	Somewhat familiar
-Tausif	RATHER LIE (with The Weeknd) - Playboi Carti, The Weeknd	Exercising	Hip-hop/Rap	Yes	4	5	4	3	3	Late Afternoon	Mostly completed	As expected	Tired	More motivated	Somewhat familiar
-Tausif	Superpowers - Daniel Caesar	Sleeping	R&B/Soul	Yes	3	1	1	3	4	Early Morning	Mostly completed	As expected	Tired	More relaxed	Very familiar
-Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Commuting	R&B/Soul	Yes	4	3	2	4	3	Early Morning	Completed as planned	As expected	Neutral	More relaxed	Very familiar
-Tausif	Wow. - Post Malone	Commuting	Hip-hop/Rap	Yes	4	4	1	5	5	Early Evening	Mostly completed	Slightly easier than expected	Neutral	Neutral	Extremely familiar
-Tausif	I'm God - Clams Casino, Imogen Heap	Relaxing or hobbies	Electronic	Yes	3	3	1	3	3	Late Evening	Mostly completed	Slightly easier than expected	Stressed	Happy	Extremely familiar
-Tausif	At Ease - Sevendays	Chores	R&B/Soul	Yes	1	4	2	2	4	Late Evening	Completed as planned	Slightly easier than expected	Neutral	Neutral	Somewhat familiar
-Tausif	Drugs - 12AM	Commuting	R&B/Soul	Yes	3	5	1	3	4	Late Evening	Completed as planned	Slightly easier than expected	Happy	More alert	Somewhat familiar
-Tausif	3 am walk - daniel.mp3	Studying	Other	Unsure	1	2	5	3	4	Late Evening	Completed as planned	Slightly easier than expected	Tired	Calm	Very familiar
-Tausif	BAD4U - H33RA	Commuting	R&B/Soul	Yes	3	4	1	5	3	Early Morning	Completed as planned	As expected	Neutral	Happy	Heard once or twice
-Tausif	Superpowers - Daniel Caesar	Relaxing or hobbies	R&B/Soul	Yes	2	3	1	5	3	Late Evening	Mostly completed	As expected	Stressed	More relaxed	Very familiar
-Tausif	Make Your Move - H33RA	Commuting	R&B/Soul	Yes	3	5	1	4	3	Early Morning	Mostly completed	As expected	Tired	Neutral	Heard once or twice
-Tausif	Papaoutai - Afro Soul - mikeeysmind, Chill77, Unjaps	Socializing	Other	Yes	3	4	2	3	4	Late Evening	Completed as planned	Slightly easier than expected	Happy	More relaxed	Very familiar
-Tausif	Nonstop - Drake	Exercising	Hip-hop/Rap	Yes	5	5	4	5	4	Early Evening	Partially completed	Much easier than expected	Tired	More alert	Extremely familiar
-Tausif	Timeless - The Weeknd, Playboi Carti	Socializing	R&B/Soul	Yes	4	3	2	4	4	Late Evening	Completed as planned	Slightly easier than expected	Anxious	More relaxed	Extremely familiar
-Tausif	Upset (feat. Tommy Richman & FELIX!) - Brent Faiyaz	Chores	R&B/Soul	Yes	4	4	2	4	4	Late Evening	Mostly completed	As expected	Neutral	Happy	Very familiar
-Tausif	Timeless - The Weeknd, Playboi Carti	Relaxing or hobbies	R&B/Soul	Yes	5	2	1	2	4	Early Evening	Mostly completed	As expected	Tired	Calm	Very familiar
-Tausif	Jhol - Maanu, Annural Khalid	Commuting	Pop	Yes	3	4	1	5	3	Early Morning	Stopped midway	Slightly easier than expected	Tired	More alert	Extremely familiar
-Tausif	At Ease - Sevendays	Relaxing or hobbies	R&B/Soul	Yes	2	2	1	5	4	Late Evening	Mostly completed	Slightly easier than expected	Tired	Happy	First time listening
-Tausif	RATHER LIE (with The Weeknd) - Playboi Carti, The Weeknd	Exercising	Hip-hop/Rap	Yes	4	5	4	4	4	Late Afternoon	Completed as planned	Slightly harder than expected	Tired	More motivated	Heard once or twice
-Tausif	Forever Yours - Brent Faiyaz	Relaxing or hobbies	R&B/Soul	Yes	3	2	1	4	4	Late Evening	Mostly completed	Slightly easier than expected	Calm	Calm	Very familiar
-Tausif	Timeless - The Weeknd, Playboi Carti	Commuting	R&B/Soul	Yes	5	5	1	5	4	Early Morning	Completed as planned	Much easier than expected	Tired	Happy	Extremely familiar
-Tausif	Best Part (feat. H.E.R.) - Daniel Caesar, H.E.R.	Chores	R&B/Soul	Yes	2	3	2	4	4	Late Evening	Partially completed	As expected	Neutral	Happy	Somewhat familiar
-Tausif	Always - Daniel Caesar	Sleeping	R&B/Soul	Yes	2	1	1	4	3	Early Morning	Mostly completed	As expected	Tired	Neutral	Very familiar
-Tausif	Wherever I Go - Brent Faiyaz	Relaxing or hobbies	R&B/Soul	Yes	3	1	1	2	3	Late Evening	Mostly completed	Slightly harder than expected	Stressed	Sad	Heard once or twice
-Tausif	Weightless - Marconi Union	Studying	Other	No	1	1	5	5	4	Late Evening	Mostly completed	As expected	Anxious	Stressed	Very familiar
-Tausif	OTW - Khalid, 6LACK, Ty Dolla $ign	Relaxing or hobbies	R&B/Soul	Yes	3	2	1	5	5	Late Evening	Completed as planned	Slightly easier than expected	Stressed	More relaxed	Very familiar
-Tausif	Weightless - Marconi Union	Sleeping	Other	No	1	1	2	5	3	Early Morning	Stopped midway	As expected	Tired	Neutral	Very familiar
-Tausif	Strangers - Kenya Grace	Commuting	Electronic	Yes	3	4	2	4	3	Late Evening	Mostly completed	As expected	Neutral	Neutral	Heard once or twice
-Tausif	Wow. - Post Malone	Commuting	Hip-hop/Rap	Yes	4	3	1	4	4	Late Evening	Completed as planned	Much easier than expected	Neutral	More relaxed	Slightly familiar
-Tausif	Low Life - Future, The Weeknd	Exercising	Hip-hop/Rap	Yes	3	4	4	4	4	Early Evening	Partially completed	Slightly easier than expected	Motivated	More alert	Very familiar
-Tausif	come over - 12AM	Relaxing or hobbies	R&B/Soul	Yes	3	2	2	3	3	Late Evening	Completed as planned	Slightly easier than expected	Tired	More relaxed	Slightly familiar
-Tausif	Praise The Lord (Da Shine) - A$AP Rocky, Skepta	Exercising	Hip-hop/Rap	Yes	4	5	4	2	2	Late Afternoon	Mostly completed	Slightly harder than expected	Tired	More motivated	Very familiar
-Tausif	SHOOK - H33RA	Chores	R&B/Soul	Yes	3	3	1	5	5	Late Evening	Mostly completed	Slightly easier than expected	Neutral	Happy	Heard once or twice
-Tausif	Always - Daniel Caesar	Relaxing or hobbies	R&B/Soul	Yes	2	2	1	4	2	Early Evening	Mostly completed	Slightly harder than expected	Calm	More relaxed	Somewhat familiar
-Tausif	Timeless - The Weeknd, Playboi Carti	Commuting	R&B/Soul	Yes	4	5	2	3	4	Early Morning	Completed as planned	Much easier than expected	Happy	Happy	Extremely familiar
-Tausif	Superpowers - Daniel Caesar	Relaxing or hobbies	R&B/Soul	Yes	2	3	1	2	4	Early Evening	Mostly completed	As expected	Neutral	Calm	Somewhat familiar
-Tausif	OTW - Khalid, 6LACK, Ty Dolla $ign	Relaxing or hobbies	R&B/Soul	Yes	2	2	1	4	3	Late Evening	Completed as planned	As expected	Calm	Neutral	Very familiar
-Tausif	Weightless - Marconi Union	Studying	Other	No	1	1	5	4	4	Early Morning	Completed as planned	Slightly easier than expected	Stressed	Calm	Heard once or twice
-Tausif	Timeless - The Weeknd, Playboi Carti	Relaxing or hobbies	R&B/Soul	Yes	5	1	1	1	4	Late Evening	Completed as planned	Much easier than expected	Stressed	Calm	Somewhat familiar
-Tausif	Gimme More - Slowed + Reverb - draken	Exercising	Electronic	Yes	4	5	4	4	2	Late Afternoon	Completed as planned	Slightly harder than expected	Motivated	Happy	Somewhat familiar
-Tausif	Drugs - 12AM	Relaxing or hobbies	R&B/Soul	Yes	4	2	1	3	5	Late Evening	Completed as planned	Slightly easier than expected	Tired	More relaxed	Heard once or twice
-Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Commuting	R&B/Soul	Yes	4	4	1	5	5	Early Morning	Completed as planned	As expected	Tired	More relaxed	Somewhat familiar
-Tausif	Forever Yours - Brent Faiyaz	Commuting	R&B/Soul	Yes	3	3	1	5	3	Early Evening	Partially completed	As expected	Calm	Happy	Very familiar
-Tausif	Timeless - The Weeknd, Playboi Carti	Commuting	R&B/Soul	Yes	5	5	2	5	3	Late Evening	Completed as planned	As expected	Happy	Neutral	Extremely familiar
-Tausif	OTW - Khalid, 6LACK, Ty Dolla $ign	Relaxing or hobbies	R&B/Soul	Yes	3	2	1	3	5	Early Evening	Completed as planned	Slightly easier than expected	Tired	Neutral	Very familiar
-Tausif	The Nights - Avicii	Exercising	Electronic	Yes	5	4	5	4	4	Late Evening	Completed as planned	Much easier than expected	Tired	Happy	Heard once or twice
-Tausif	Grey - Yung Filly	Commuting	Pop	Yes	4	4	1	5	4	Late Evening	Mostly completed	Slightly easier than expected	Calm	Neutral	Slightly familiar
-Tausif	SHOOK - H33RA	Chores	R&B/Soul	Yes	3	3	2	5	5	Late Evening	Completed as planned	As expected	Tired	Happy	Slightly familiar
-Tausif	Blinding Lights - The Weeknd	Socializing	Pop	Yes	5	3	2	2	5	Late Evening	Completed as planned	As expected	Happy	Happy	Extremely familiar
-Tausif	So Scandalous - Chikoruss	Commuting	R&B/Soul	Yes	3	4	1	4	4	Early Morning	Mostly completed	As expected	Tired	Happy	Slightly familiar
-Tausif	Secondhand (feat. Rema) - Don Toliver, Rema	Socializing	Hip-hop/Rap	Yes	4	5	3	3	1	Late Evening	Completed as planned	Slightly harder than expected	Neutral	More distracted	Very familiar
-Tausif	Superpowers - Daniel Caesar	Sleeping	R&B/Soul	Yes	2	1	2	4	5	Early Morning	Completed as planned	Much easier than expected	Neutral	More relaxed	Extremely familiar
-Tausif	Heartless - The Weeknd	Exercising	R&B/Soul	Yes	5	5	4	5	3	Early Evening	Completed as planned	As expected	Tired	Happy	Very familiar
-Tausif	Who Knows - Daniel Caesar	Chores	R&B/Soul	Yes	2	3	2	4	4	Late Evening	Completed as planned	Slightly easier than expected	Stressed	Happy	Extremely familiar
-Tausif	Pal Pal - Afusic, AliSoomroMusic	Commuting	Pop	Yes	2	5	1	3	3	Early Morning	Completed as planned	As expected	Neutral	Neutral	Heard once or twice
-Tausif	Best Part (feat. H.E.R.) - Daniel Caesar, H.E.R.	Relaxing or hobbies	R&B/Soul	Yes	2	2	1	4	4	Late Evening	Mostly completed	Slightly easier than expected	Calm	Sad	Extremely familiar
-Tausif	Needed Space - REGI FLIH	Relaxing or hobbies	R&B/Soul	Yes	3	2	2	4	3	Late Evening	Mostly completed	As expected	Stressed	Happy	Heard once or twice
-Tausif	Nonstop - Drake	Exercising	Hip-hop/Rap	Yes	5	5	5	5	5	Late Evening	Completed as planned	As expected	Tired	More alert	Very familiar
-Tausif	Show Me Love - WizTheMc, bees & honey	Commuting	Pop	Yes	4	4	1	5	3	Late Evening	Partially completed	As expected	Tired	Happy	Very familiar
-Tausif	Wow. - Post Malone	Commuting	Hip-hop/Rap	Yes	4	4	1	5	5	Late Evening	Mostly completed	As expected	Tired	Happy	Very familiar
-Tausif	Wow. - Post Malone	Commuting	Hip-hop/Rap	Yes	4	4	1	5	3	Early Evening	Completed as planned	As expected	Neutral	More motivated	Heard once or twice
-Tausif	Best Time - Brent Faiyaz	Relaxing or hobbies	R&B/Soul	Yes	3	2	1	4	3	Late Evening	Mostly completed	Slightly harder than expected	Stressed	Sad	Very familiar
-Tausif	So Scandalous - Chikoruss	Chores	R&B/Soul	Yes	3	3	2	4	2	Late Evening	Partially completed	Much harder than expected	Tired	Happy	Very familiar
-Tausif	WY@ - Brent Faiyaz	Commuting	R&B/Soul	Yes	4	4	1	3	3	Late Evening	Completed as planned	Slightly harder than expected	Calm	More alert	Extremely familiar
-Tausif	Best Time - Brent Faiyaz	Commuting	R&B/Soul	Yes	3	4	2	3	5	Early Evening	Mostly completed	As expected	Neutral	More alert	Heard once or twice
-Tausif	Type Shit - Future, Metro Boomin, Travis Scott, Playboi Carti	Exercising	Hip-hop/Rap	Yes	5	5	4	5	4	Late Afternoon	Partially completed	Much easier than expected	Motivated	Neutral	Very familiar
-Tausif	The Nights - Avicii	Commuting	Electronic	Yes	5	3	1	2	4	Early Evening	Partially completed	Slightly easier than expected	Neutral	More motivated	Heard once or twice
-Tausif	Timeless - The Weeknd, Playboi Carti	Commuting	R&B/Soul	Yes	5	5	1	4	5	Early Evening	Completed as planned	Slightly easier than expected	Calm	More alert	Slightly familiar
-Tausif	prove it - 21 Savage, Summer Walker	Commuting	Hip-hop/Rap	Yes	3	4	1	4	3	Early Evening	Completed as planned	As expected	Neutral	Happy	Very familiar
-Tausif	Pistachios - Brent Faiyaz	Chores	R&B/Soul	Yes	4	2	3	3	3	Late Evening	Completed as planned	As expected	Neutral	Neutral	Somewhat familiar
-Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Socializing	R&B/Soul	Yes	4	4	1	4	1	Late Evening	Partially completed	As expected	Happy	Happy	Slightly familiar
-Tausif	Who Knows - Daniel Caesar	Relaxing or hobbies	R&B/Soul	Yes	2	3	1	4	4	Early Evening	Completed as planned	Much easier than expected	Sad	Neutral	Extremely familiar
-Tausif	Moment Of Your Life (feat. Coco Jones) - Brent Faiyaz	Chores	R&B/Soul	Yes	3	2	2	2	2	Late Evening	Completed as planned	Much harder than expected	Calm	Happy	Extremely familiar
-Tausif	Always - Daniel Caesar	Sleeping	R&B/Soul	Yes	2	1	1	3	3	Early Morning	Completed as planned	Slightly harder than expected	Calm	Neutral	Extremely familiar
-Tausif	She got me - Ty Elliot	Chores	R&B/Soul	Yes	3	3	2	4	4	Late Evening	Mostly completed	Slightly easier than expected	Neutral	More alert	Somewhat familiar
-Tausif	Superpowers - Daniel Caesar	Relaxing or hobbies	R&B/Soul	Yes	1	1	1	4	3	Late Evening	Completed as planned	Slightly easier than expected	Stressed	Happy	Extremely familiar
-Tausif	worry - Slowed - LONOWN, riserayss	Sleeping	Other	Unsure	1	1	1	5	3	Early Morning	Partially completed	As expected	Neutral	Sad	Somewhat familiar
-Tausif	Timeless - The Weeknd, Playboi Carti	Exercising	R&B/Soul	Yes	5	5	3	5	3	Late Evening	Completed as planned	Slightly harder than expected	Motivated	Neutral	Extremely familiar
-Tausif	Est-ce que tu m'aimes ? - Pilule bleue - GIMS	Commuting	Pop	Yes	3	3	1	5	3	Late Evening	Completed as planned	Much easier than expected	Neutral	More relaxed	Very familiar
-Tausif	OTW - Khalid, 6LACK, Ty Dolla $ign	Relaxing or hobbies	R&B/Soul	Yes	2	1	1	2	5	Early Evening	Completed as planned	Slightly easier than expected	Calm	More relaxed	Slightly familiar
-Tausif	Low Life - Future, The Weeknd	Exercising	Hip-hop/Rap	Yes	4	5	5	4	4	Late Afternoon	Completed as planned	As expected	Tired	Happy	Very familiar
-Tausif	WY@ - Brent Faiyaz	Commuting	R&B/Soul	Yes	4	4	2	4	3	Early Morning	Mostly completed	Slightly harder than expected	Neutral	Happy	Somewhat familiar
-Tausif	Timeless - The Weeknd, Playboi Carti	Chores	R&B/Soul	Yes	4	3	2	4	4	Late Evening	Completed as planned	Slightly easier than expected	Tired	Neutral	Very familiar
-Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Exercising	R&B/Soul	Yes	4	5	5	5	4	Late Afternoon	Completed as planned	Slightly easier than expected	Tired	Happy	Very familiar
-Tausif	SICKO MODE - Travis Scott	Exercising	Hip-hop/Rap	Yes	5	5	4	5	4	Late Evening	Completed as planned	As expected	Neutral	More alert	Heard once or twice
-Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Socializing	R&B/Soul	Yes	4	3	3	4	3	Late Evening	Completed as planned	Slightly harder than expected	Neutral	Happy	Slightly familiar
-Tausif	An Ending (Ascent) - Brian Eno	Studying	Other	No	1	1	5	3	4	Late Evening	Completed as planned	Slightly easier than expected	Neutral	More alert	Slightly familiar
-Tausif	Blinding Lights - The Weeknd	Exercising	Pop	Yes	5	5	5	4	4	Early Evening	Completed as planned	Slightly easier than expected	Tired	More motivated	Slightly familiar
-Tausif	Low Life - Future, The Weeknd	Exercising	Hip-hop/Rap	Yes	4	5	4	4	4	Late Afternoon	Completed as planned	As expected	Tired	More alert	Very familiar
-Tausif	DEVIL IS A LIE - Tommy Richman	Exercising	Hip-hop/Rap	Yes	5	4	5	4	4	Late Evening	Completed as planned	Slightly easier than expected	Tired	More motivated	Extremely familiar
-Tausif	The Feeling (feat. Razah) - Simon Blaze, Razah	Relaxing or hobbies	R&B/Soul	Yes	3	3	1	4	4	Late Evening	Mostly completed	As expected	Tired	More relaxed	Somewhat familiar
-Tausif	Secondhand (feat. Rema) - Don Toliver, Rema	Exercising	Hip-hop/Rap	Yes	4	5	5	5	5	Early Evening	Mostly completed	Slightly easier than expected	Tired	More alert	Very familiar
-Tausif	Strangers - Kenya Grace	Commuting	Electronic	Yes	4	4	1	5	4	Early Evening	Completed as planned	As expected	Neutral	More relaxed	Extremely familiar
-Tausif	Best Time - Brent Faiyaz	Relaxing or hobbies	R&B/Soul	Yes	3	2	1	4	4	Late Evening	Mostly completed	Slightly easier than expected	Calm	Sad	Somewhat familiar
-Tausif	At Ease - Sevendays	Relaxing or hobbies	R&B/Soul	Yes	2	2	1	5	3	Early Evening	Completed as planned	Slightly harder than expected	Stressed	Happy	Very familiar
-Tausif	A Walk - Tycho	Studying	Electronic	No	2	1	5	5	3	Late Evening	Completed as planned	Slightly harder than expected	Tired	Neutral	Very familiar
-Tausif	An Ending (Ascent) - Brian Eno	Studying	Other	No	1	1	5	5	4	Early Morning	Completed as planned	As expected	Stressed	Stressed	Somewhat familiar
-Tausif	Pistachios - Brent Faiyaz	Commuting	R&B/Soul	Yes	4	4	1	4	4	Early Evening	Completed as planned	As expected	Neutral	More relaxed	Extremely familiar
-Tausif	Timeless - The Weeknd, Playboi Carti	Exercising	R&B/Soul	Yes	4	5	4	4	4	Late Afternoon	Completed as planned	As expected	Motivated	Neutral	Slightly familiar
-Tausif	Timeless - The Weeknd, Playboi Carti	Studying	R&B/Soul	Yes	5	1	4	1	2	Early Morning	Partially completed	Slightly harder than expected	Tired	More distracted	Somewhat familiar
-Tausif	An Ending (Ascent) - Brian Eno	Sleeping	Other	No	1	1	1	4	4	Early Morning	Completed as planned	Slightly easier than expected	Tired	More relaxed	Very familiar
-Tausif	Drugs - 12AM	Commuting	R&B/Soul	Yes	3	4	1	4	4	Early Evening	Mostly completed	Much easier than expected	Tired	Neutral	Slightly familiar
-Tausif	I KNOW ? - Travis Scott	Exercising	Hip-hop/Rap	Yes	4	5	5	4	4	Late Evening	Mostly completed	Slightly easier than expected	Motivated	More motivated	Somewhat familiar
-Tausif	Timeless - The Weeknd, Playboi Carti	Exercising	R&B/Soul	Yes	5	5	4	4	4	Late Afternoon	Mostly completed	Much easier than expected	Tired	More fatigued	Extremely familiar
-Tausif	OTW - Khalid, 6LACK, Ty Dolla $ign	Chores	R&B/Soul	Yes	4	3	2	4	4	Late Evening	Completed as planned	As expected	Tired	Neutral	First time listening
-Tausif	MILLION DOLLAR BABY - Tommy Richman	Exercising	Pop	Yes	4	5	3	3	4	Early Evening	Mostly completed	Slightly harder than expected	Neutral	More alert	Slightly familiar
-Tausif	Back It Up #synthclub - Slowed - Fat Papi, prodshushy, prodvalen	Exercising	Electronic	Yes	5	5	4	4	4	Late Afternoon	Completed as planned	Slightly easier than expected	Neutral	More alert	Somewhat familiar
-Tausif	At Ease - Sevendays	Chores	R&B/Soul	Yes	2	2	3	3	3	Late Evening	Completed as planned	Slightly easier than expected	Calm	More relaxed	Somewhat familiar
-Tausif	Taash - Abhijay Sharma	Commuting	Other	Yes	4	4	1	5	3	Early Morning	Completed as planned	Slightly easier than expected	Neutral	More relaxed	Somewhat familiar
-Tausif	Too Many Nights - Metro Boomin, Don Toliver, Future	Commuting	Hip-hop/Rap	Yes	4	4	1	4	3	Early Evening	Completed as planned	As expected	Tired	Neutral	Very familiar
-Tausif	Die For You - The Weeknd	Commuting	R&B/Soul	Yes	2	4	1	4	4	Early Morning	Mostly completed	Slightly easier than expected	Calm	Happy	Slightly familiar
-Tausif	Faster n Harder - Slowed & Reverbed - Sassy Scene, 6arelyhuman	Exercising	Electronic	Yes	5	5	4	5	4	Late Evening	Mostly completed	Slightly easier than expected	Tired	More motivated	Slightly familiar
-Tausif	I'm God - Clams Casino, Imogen Heap	Relaxing or hobbies	Electronic	Yes	2	1	1	4	4	Late Evening	Completed as planned	Slightly easier than expected	Sad	More relaxed	Very familiar
-Tausif	Wow. - Post Malone	Exercising	Hip-hop/Rap	Yes	4	5	5	4	4	Late Afternoon	Mostly completed	As expected	Tired	More motivated	Very familiar
-Tausif	RATHER LIE (with The Weeknd) - Playboi Carti, The Weeknd	Socializing	Hip-hop/Rap	Yes	3	4	3	4	3	Late Evening	Completed as planned	Slightly easier than expected	Happy	More relaxed	Heard once or twice
-Tausif	Timeless - The Weeknd, Playboi Carti	Exercising	R&B/Soul	Yes	4	5	4	4	4	Late Afternoon	Mostly completed	Slightly easier than expected	Stressed	Happy	Somewhat familiar
-Tausif	FREAKED OUT - Fat Papi, prodshushy	Exercising	Electronic	Yes	4	5	4	5	4	Late Afternoon	Mostly completed	Slightly easier than expected	Tired	More alert	Very familiar
-Tausif	OTW - Khalid, 6LACK, Ty Dolla $ign	Chores	R&B/Soul	Yes	3	2	2	4	4	Late Evening	Mostly completed	Slightly easier than expected	Tired	More relaxed	Slightly familiar
-Tausif	MILLION DOLLAR BABY - Tommy Richman	Socializing	Pop	Yes	4	5	2	4	3	Late Evening	Completed as planned	Much easier than expected	Anxious	More relaxed	Heard once or twice
-Tausif	OTW - Khalid, 6LACK, Ty Dolla $ign	Commuting	R&B/Soul	Yes	3	4	1	2	3	Early Morning	Mostly completed	As expected	Neutral	Neutral	Slightly familiar
-Tausif	Drugs - 12AM	Chores	R&B/Soul	Yes	3	2	2	5	4	Late Evening	Completed as planned	As expected	Calm	Happy	Very familiar
-Tausif	Don't play - Ty Elliot	Chores	R&B/Soul	Yes	3	3	2	5	4	Late Evening	Completed as planned	Slightly easier than expected	Calm	Happy	Somewhat familiar
-Tausif	Die For You - The Weeknd	Commuting	R&B/Soul	Yes	2	4	1	3	3	Late Evening	Completed as planned	Slightly harder than expected	Neutral	More relaxed	Very familiar
-Tausif	No Friends In The Industry - Drake	Exercising	Hip-hop/Rap	Yes	5	5	5	5	5	Early Evening	Mostly completed	As expected	Stressed	More motivated	Very familiar
-Tausif	Moment Of Your Life (feat. Coco Jones) - Brent Faiyaz	Relaxing or hobbies	R&B/Soul	Yes	3	2	1	3	3	Early Evening	Partially completed	Much easier than expected	Stressed	Neutral	Extremely familiar
-Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Commuting	R&B/Soul	Yes	3	4	1	2	3	Early Morning	Completed as planned	As expected	Neutral	More motivated	First time listening
-Tausif	Blinding Lights - The Weeknd	Exercising	Pop	Yes	5	5	4	3	3	Late Afternoon	Completed as planned	Slightly easier than expected	Tired	Happy	Slightly familiar
-Tausif	POWER - Kanye West	Exercising	Hip-hop/Rap	Yes	5	5	4	5	5	Early Evening	Completed as planned	As expected	Stressed	More motivated	Very familiar
-Tausif	Secondhand (feat. Rema) - Don Toliver, Rema	Exercising	Hip-hop/Rap	Yes	4	5	4	3	4	Late Evening	Completed as planned	Much easier than expected	Motivated	More motivated	Heard once or twice
-Tausif	Best Time - Brent Faiyaz	Commuting	R&B/Soul	Yes	3	4	2	4	4	Early Evening	Mostly completed	Much easier than expected	Neutral	Happy	Somewhat familiar
-Tausif	OTW - Khalid, 6LACK, Ty Dolla $ign	Relaxing or hobbies	R&B/Soul	Yes	3	3	1	5	3	Early Evening	Mostly completed	As expected	Stressed	Calm	Very familiar
-Tausif	Wow. - Post Malone	Relaxing or hobbies	Hip-hop/Rap	Yes	4	2	1	3	3	Early Evening	Completed as planned	Slightly easier than expected	Tired	Neutral	Very familiar
-Tausif	Wow. - Post Malone	Exercising	Hip-hop/Rap	Yes	3	5	4	2	4	Late Evening	Completed as planned	Slightly easier than expected	Motivated	More motivated	Very familiar
-Tausif	Better - Khalid	Relaxing or hobbies	R&B/Soul	Yes	3	3	1	4	4	Late Evening	Completed as planned	Slightly easier than expected	Stressed	Calm	Slightly familiar
-Tausif	Drugs - 12AM	Commuting	R&B/Soul	Yes	3	3	2	5	4	Early Morning	Mostly completed	Slightly easier than expected	Calm	Happy	Very familiar
-Tausif	Best Time - Brent Faiyaz	Commuting	R&B/Soul	Yes	3	3	1	5	3	Late Evening	Completed as planned	As expected	Tired	More alert	Heard once or twice
-Tausif	Drugs - 12AM	Chores	R&B/Soul	Yes	3	3	2	5	5	Late Evening	Partially completed	Slightly harder than expected	Neutral	More alert	Somewhat familiar
-Tausif	Est-ce que tu m'aimes ? - Pilule bleue - GIMS	Socializing	Pop	Yes	3	4	2	4	4	Late Evening	Completed as planned	As expected	Anxious	Happy	Slightly familiar
-Tausif	Type Shit - Future, Metro Boomin, Travis Scott, Playboi Carti	Exercising	Hip-hop/Rap	Yes	5	5	4	5	3	Early Evening	Completed as planned	As expected	Tired	More alert	Very familiar
-Tausif	A Walk - Tycho	Sleeping	Electronic	No	2	2	1	4	3	Early Morning	Mostly completed	As expected	Stressed	More relaxed	Extremely familiar
-Tausif	Like Him (feat. Lola Young) - Tyler, The Creator, Lola Young	Relaxing or hobbies	Hip-hop/Rap	Yes	3	2	2	4	2	Late Evening	Partially completed	As expected	Stressed	Calm	Heard once or twice
-Tausif	Drugs - 12AM	Chores	R&B/Soul	Yes	3	2	2	3	3	Late Evening	Completed as planned	As expected	Neutral	More relaxed	Somewhat familiar
-Tausif	Timeless - The Weeknd, Playboi Carti	Commuting	R&B/Soul	Yes	5	4	1	3	2	Late Evening	Not completed	Slightly harder than expected	Tired	Neutral	Very familiar
-Tausif	Wow. - Post Malone	Exercising	Hip-hop/Rap	Yes	4	5	4	4	4	Late Evening	Completed as planned	Slightly easier than expected	Motivated	Neutral	Heard once or twice
-Tausif	Moment Of Your Life (feat. Coco Jones) - Brent Faiyaz	Relaxing or hobbies	R&B/Soul	Yes	3	2	1	4	3	Late Evening	Mostly completed	As expected	Calm	More relaxed	Very familiar
-Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Socializing	R&B/Soul	Yes	4	5	2	3	1	Late Evening	Mostly completed	Much harder than expected	Happy	Neutral	Slightly familiar
-Tausif	worry - Slowed - LONOWN, riserayss	Relaxing or hobbies	Other	Unsure	1	2	2	5	5	Late Evening	Completed as planned	As expected	Calm	Calm	Slightly familiar
-Tausif	Last One Left (feat. Missy Elliott & Lil Gray) - Brent Faiyaz	Commuting	R&B/Soul	Yes	4	4	1	4	5	Early Morning	Completed as planned	Slightly easier than expected	Happy	More motivated	Very familiar
-Tausif	Best Time - Brent Faiyaz	Studying	R&B/Soul	Yes	3	1	5	2	3	Late Evening	Mostly completed	As expected	Neutral	Calm	Somewhat familiar
-Tausif	Wow. - Post Malone	Exercising	Hip-hop/Rap	Yes	4	5	4	3	4	Late Afternoon	Completed as planned	Much easier than expected	Motivated	Happy	Extremely familiar
-Tausif	ANTIDOTE - RJ Pasin, SAHXL	Exercising	R&B/Soul	Yes	4	5	4	3	4	Late Afternoon	Completed as planned	Much easier than expected	Tired	More alert	Very familiar
-Tausif	Always - Daniel Caesar	Relaxing or hobbies	R&B/Soul	Yes	2	2	1	4	3	Late Evening	Mostly completed	As expected	Stressed	More relaxed	Extremely familiar
-Tausif	BAD4U - H33RA	Commuting	R&B/Soul	Yes	3	4	2	4	3	Late Evening	Completed as planned	As expected	Tired	More motivated	Very familiar
-Tausif	Upset (feat. Tommy Richman & FELIX!) - Brent Faiyaz	Commuting	R&B/Soul	Yes	4	4	2	5	3	Early Morning	Completed as planned	As expected	Neutral	Happy	Very familiar
-Tausif	Best Time - Brent Faiyaz	Relaxing or hobbies	R&B/Soul	Yes	2	2	1	4	5	Early Evening	Completed as planned	Much easier than expected	Tired	Sad	Somewhat familiar
-Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Exercising	R&B/Soul	Yes	3	5	4	3	4	Early Evening	Completed as planned	Much easier than expected	Tired	More alert	Extremely familiar
-Tausif	undressed - sombr	Relaxing or hobbies	Pop	Yes	3	2	1	2	4	Late Evening	Mostly completed	Much easier than expected	Neutral	More relaxed	Extremely familiar
-Tausif	Weightless - Marconi Union	Sleeping	Other	No	1	1	1	5	2	Early Morning	Mostly completed	Much harder than expected	Tired	More relaxed	Slightly familiar
-Tausif	OTW - Khalid, 6LACK, Ty Dolla $ign	Commuting	R&B/Soul	Yes	3	3	1	5	3	Early Morning	Completed as planned	Slightly easier than expected	Neutral	Neutral	Very familiar
-Tausif	Pink Matter - Frank Ocean, André 3000	Relaxing or hobbies	R&B/Soul	Yes	2	2	1	5	3	Early Evening	Mostly completed	As expected	Tired	Neutral	Very familiar
-Tausif	Boulevard of Broken Dreams - Green Day	Socializing	Rock	Yes	5	3	2	3	4	Late Evening	Mostly completed	Slightly easier than expected	Anxious	Happy	Slightly familiar
-Tausif	3 am walk - daniel.mp3	Sleeping	Other	Unsure	1	2	2	4	2	Early Morning	Partially completed	Much harder than expected	Stressed	Happy	Very familiar
-Tausif	Jhol - Maanu, Annural Khalid	Relaxing or hobbies	Pop	Yes	2	2	2	5	4	Late Evening	Completed as planned	Slightly easier than expected	Stressed	Calm	Somewhat familiar
-Tausif	Timeless - The Weeknd, Playboi Carti	Exercising	R&B/Soul	Yes	5	5	4	5	3	Late Evening	Completed as planned	Slightly harder than expected	Neutral	More motivated	Very familiar
-Tausif	Drugs - 12AM	Relaxing or hobbies	R&B/Soul	Yes	3	2	1	3	3	Early Evening	Mostly completed	As expected	Tired	Calm	Very familiar
-Tausif	Back It Up #synthclub - Slowed - Fat Papi, prodshushy, prodvalen	Exercising	Electronic	Yes	5	4	4	4	4	Early Evening	Completed as planned	As expected	Motivated	More motivated	Heard once or twice
-Tausif	Don't play - Ty Elliot	Commuting	R&B/Soul	Yes	3	4	2	2	4	Late Evening	Completed as planned	As expected	Neutral	Neutral	Slightly familiar
-Tausif	MILLION DOLLAR BABY - Tommy Richman	Socializing	Pop	Yes	4	5	3	4	2	Late Evening	Partially completed	Slightly easier than expected	Calm	More distracted	Slightly familiar
-Tausif	Best Time - Brent Faiyaz	Chores	R&B/Soul	Yes	2	3	3	3	4	Late Evening	Completed as planned	Slightly easier than expected	Tired	Happy	Extremely familiar
-Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Exercising	R&B/Soul	Yes	4	5	4	4	4	Late Evening	Completed as planned	Slightly easier than expected	Neutral	Neutral	First time listening
-Tausif	Daddy Issues - The Neighbourhood	Relaxing or hobbies	Rock	Yes	2	3	1	5	4	Late Evening	Mostly completed	As expected	Stressed	Calm	Somewhat familiar
-Tausif	Best Time - Brent Faiyaz	Studying	R&B/Soul	Yes	3	2	5	3	2	Late Evening	Mostly completed	Slightly harder than expected	Neutral	More distracted	Very familiar
-Tausif	Timeless - The Weeknd, Playboi Carti	Commuting	R&B/Soul	Yes	5	5	1	5	4	Early Evening	Completed as planned	Much easier than expected	Neutral	Happy	Very familiar
-Tausif	Superpowers - Daniel Caesar	Chores	R&B/Soul	Yes	2	3	2	3	4	Late Evening	Mostly completed	Much easier than expected	Neutral	Neutral	Somewhat familiar
-Tausif	WY@ - Brent Faiyaz	Commuting	R&B/Soul	Yes	4	4	1	4	3	Early Evening	Completed as planned	As expected	Neutral	Neutral	Extremely familiar
 Manavpreet	Tum Hi Ho - Arijit Singh	Other	Other	Yes	3	5	2	3	3	Early Evening	Completed as planned	As expected	Stressed	Happy	Somewhat familiar
 Manavpreet	Channa Mereya - Arijit Singh	Studying	Other	Yes	3	2	5	4	3	Late Morning	Completed as planned	As expected	Happy	More relaxed	First time listening
 Manavpreet	Kesariya - Arijit Singh	Exercising	Other	Yes	3	5	2	3	3	Early Evening	Completed as planned	Much easier than expected	Calm	Neutral	First time listening
@@ -1230,3 +980,303 @@ Manavpreet	Good 4 U - Olivia Rodrigo	Studying	Rock	Yes	5	2	5	2	3	Late Morning	Mo
 Manavpreet	Flowers - Miley Cyrus	Commuting	Pop	Yes	3	4	2	4	4	Late Afternoon	Mostly completed	Slightly harder than expected	Tired	Sad	Very familiar
 Manavpreet	Party in the U.S.A. - Miley Cyrus	Chores	Pop	Yes	3	4	2	4	4	Late Afternoon	Completed as planned	As expected	Sad	More relaxed	Somewhat familiar
 Manavpreet	Bones - Imagine Dragons	Studying	Rock	Yes	5	2	5	2	3	Late Morning	Completed as planned	As expected	Neutral	Happy	Slightly familiar
+Tausif	Best Time - Brent Faiyaz	Studying	R&B/Soul	Yes	3	1	5	2	1	Late Evening	Stopped midway	Slightly harder than expected	Tired	More distracted	Very familiar
+Tausif	On This Side (feat. A$AP Ant & CruddyMurda) - Brent Faiyaz	Commuting	R&B/Soul	Yes	4	4	1	5	3	Late Afternoon	Completed as planned	Slightly harder than expected	Tired	Neutral	Extremely familiar
+Tausif	No Friends In The Industry - Drake	Exercising	Hip-hop/Rap	Yes	5	5	4	5	5	Early Evening	Completed as planned	Much easier than expected	Tired	Happy	First time listening
+Tausif	Moment Of Your Life (feat. Coco Jones) - Brent Faiyaz	Other	R&B/Soul	Yes	3	2	4	4	4	Early Evening	Completed as planned	Slightly easier than expected	Tired	Happy	Very familiar
+Tausif	Timeless - The Weeknd, Playboi Carti	Studying	R&B/Soul	Yes	5	1	4	1	2	Early Morning	Partially completed	Slightly harder than expected	Tired	More distracted	Somewhat familiar
+Tausif	Starboy - The Weeknd, Daft Punk	Exercising	Pop	Yes	5	5	4	5	4	Late Afternoon	Completed as planned	Slightly harder than expected	Motivated	More alert	Somewhat familiar
+Tausif	Die For You - The Weeknd	Other	R&B/Soul	Yes	2	2	3	4	4	Early Evening	Mostly completed	Slightly easier than expected	Neutral	More relaxed	Heard once or twice
+Tausif	Praise The Lord (Da Shine) - A$AP Rocky, Skepta	Exercising	Hip-hop/Rap	Yes	4	5	4	4	4	Early Afternoon	Completed as planned	Slightly easier than expected	Tired	More motivated	Somewhat familiar
+Tausif	Wherever I Go - Brent Faiyaz	Commuting	R&B/Soul	Yes	3	4	1	3	3	Early Afternoon	Completed as planned	As expected	Calm	More relaxed	Extremely familiar
+Tausif	Best Part (feat. H.E.R.) - Daniel Caesar, H.E.R.	Chores	R&B/Soul	Yes	2	2	2	5	4	Late Morning	Mostly completed	Slightly easier than expected	Stressed	Neutral	Very familiar
+Tausif	Blinding Lights - The Weeknd	Studying	Pop	Yes	5	1	5	1	1	Late Evening	Mostly completed	Slightly easier than expected	Neutral	More distracted	Heard once or twice
+Tausif	Moment Of Your Life (feat. Coco Jones) - Brent Faiyaz	Commuting	R&B/Soul	Yes	3	4	1	4	3	Late Afternoon	Mostly completed	As expected	Neutral	Neutral	Somewhat familiar
+Tausif	Superpowers - Daniel Caesar	Chores	R&B/Soul	Yes	2	2	2	4	4	Late Evening	Partially completed	Slightly harder than expected	Tired	More motivated	Extremely familiar
+Tausif	Reminder - The Weeknd	Commuting	R&B/Soul	Yes	3	4	2	4	3	Early Afternoon	Completed as planned	As expected	Calm	More alert	Very familiar
+Tausif	Save Your Tears - The Weeknd	Commuting	Pop	Yes	4	4	1	5	3	Early Evening	Completed as planned	Much easier than expected	Neutral	Neutral	Very familiar
+Tausif	Timeless - The Weeknd, Playboi Carti	Exercising	R&B/Soul	Yes	5	5	4	5	5	Late Afternoon	Mostly completed	Slightly easier than expected	Neutral	More motivated	Extremely familiar
+Tausif	Low Life - Future, The Weeknd	Exercising	Hip-hop/Rap	Yes	4	5	4	4	4	Late Evening	Mostly completed	As expected	Tired	More alert	Somewhat familiar
+Tausif	Moment Of Your Life (feat. Coco Jones) - Brent Faiyaz	Studying	R&B/Soul	Yes	3	2	4	5	4	Late Evening	Completed as planned	Slightly easier than expected	Tired	Neutral	Very familiar
+Tausif	Get You (feat. Kali Uchis) - Daniel Caesar, Kali Uchis	Chores	R&B/Soul	Yes	2	2	2	5	4	Late Afternoon	Completed as planned	Slightly easier than expected	Calm	More relaxed	Extremely familiar
+Tausif	HIGHEST IN THE ROOM - Travis Scott	Exercising	Hip-hop/Rap	Yes	4	5	4	3	3	Early Evening	Completed as planned	Slightly harder than expected	Motivated	More motivated	Somewhat familiar
+Tausif	Wow. - Post Malone	Commuting	Hip-hop/Rap	Yes	4	4	1	5	5	Early Evening	Mostly completed	Slightly easier than expected	Neutral	Neutral	Extremely familiar
+Tausif	Nonstop - Drake	Exercising	Hip-hop/Rap	Yes	5	5	4	5	5	Early Afternoon	Completed as planned	As expected	Tired	Neutral	Somewhat familiar
+Tausif	Upset (feat. Tommy Richman & FELIX!) - Brent Faiyaz	Commuting	R&B/Soul	Yes	4	4	1	4	3	Late Morning	Partially completed	As expected	Tired	Happy	Somewhat familiar
+Tausif	FE!N - Travis Scott, Playboi Carti	Exercising	Hip-hop/Rap	Yes	5	5	4	4	4	Early Evening	Completed as planned	Slightly easier than expected	Stressed	More fatigued	Somewhat familiar
+Tausif	Weightless - Marconi Union	Studying	Other	No	1	1	5	5	4	Late Evening	Mostly completed	As expected	Anxious	Stressed	Very familiar
+Tausif	Trance - Metro Boomin, Travis Scott, Young Thug	Exercising	Hip-hop/Rap	Yes	4	5	4	4	4	Late Afternoon	Completed as planned	As expected	Tired	More fatigued	Somewhat familiar
+Tausif	Die For You - The Weeknd	Commuting	R&B/Soul	Yes	2	4	1	3	3	Late Afternoon	Stopped midway	Slightly easier than expected	Happy	Neutral	Heard once or twice
+Tausif	Pink Matter - Frank Ocean, André 3000	Studying	R&B/Soul	Yes	2	1	5	3	4	Late Evening	Mostly completed	Slightly easier than expected	Calm	More alert	Very familiar
+Tausif	Best Time - Brent Faiyaz	Commuting	R&B/Soul	Yes	3	4	1	3	4	Early Afternoon	Mostly completed	Slightly easier than expected	Calm	More motivated	Very familiar
+Tausif	OTW - Khalid, 6LACK, Ty Dolla $ign	Chores	R&B/Soul	Yes	3	2	2	4	4	Late Evening	Mostly completed	Slightly easier than expected	Tired	More relaxed	Slightly familiar
+Tausif	Last One Left (feat. Missy Elliott & Lil Gray) - Brent Faiyaz	Commuting	R&B/Soul	Yes	4	4	2	4	4	Early Evening	Partially completed	Slightly easier than expected	Neutral	Neutral	Very familiar
+Tausif	Weightless - Marconi Union	Other	Other	No	1	1	1	5	3	Late Evening	Partially completed	Slightly harder than expected	Stressed	More motivated	Slightly familiar
+Tausif	Heartless - The Weeknd	Exercising	R&B/Soul	Yes	5	5	4	5	5	Late Evening	Completed as planned	Much easier than expected	Tired	More fatigued	Very familiar
+Tausif	Too Many Nights - Metro Boomin, Don Toliver, Future	Exercising	Hip-hop/Rap	Yes	4	5	4	4	4	Early Afternoon	Mostly completed	As expected	Motivated	More motivated	Heard once or twice
+Tausif	Best Part (feat. H.E.R.) - Daniel Caesar, H.E.R.	Relaxing or hobbies	R&B/Soul	Yes	2	2	1	5	3	Early Evening	Completed as planned	Slightly easier than expected	Stressed	Sad	Extremely familiar
+Tausif	Belong To You (feat. Babyface Ray) - Brent Faiyaz	Commuting	R&B/Soul	Yes	3	4	1	4	3	Late Morning	Completed as planned	As expected	Tired	Neutral	Extremely familiar
+Tausif	Always - Daniel Caesar	Chores	R&B/Soul	Yes	2	2	2	5	4	Early Afternoon	Mostly completed	As expected	Stressed	Happy	Extremely familiar
+Tausif	SICKO MODE - Travis Scott	Exercising	Hip-hop/Rap	Yes	5	5	4	5	5	Early Evening	Mostly completed	Slightly easier than expected	Tired	Happy	Very familiar
+Tausif	Pink Matter - Frank Ocean, André 3000	Relaxing or hobbies	R&B/Soul	Yes	2	2	1	4	3	Late Evening	Completed as planned	As expected	Stressed	More relaxed	Somewhat familiar
+Tausif	Over-the-Ocean Call (Andrew) - Lizzy McAlpine	Relaxing or hobbies	Pop	Yes	2	2	1	4	3	Early Afternoon	Mostly completed	Slightly easier than expected	Stressed	Neutral	First time listening
+Tausif	Pistachios - Brent Faiyaz	Commuting	R&B/Soul	Yes	4	4	1	5	4	Early Evening	Mostly completed	As expected	Neutral	Happy	Extremely familiar
+Tausif	Get You (feat. Kali Uchis) - Daniel Caesar, Kali Uchis	Relaxing or hobbies	R&B/Soul	Yes	2	2	1	5	4	Late Evening	Completed as planned	Slightly easier than expected	Stressed	Calm	Somewhat familiar
+Tausif	Blinding Lights - The Weeknd	Commuting	Pop	Yes	5	4	1	5	4	Late Afternoon	Completed as planned	Slightly easier than expected	Neutral	More relaxed	Heard once or twice
+Tausif	WY@ - Brent Faiyaz	Commuting	R&B/Soul	Yes	4	4	1	5	3	Late Morning	Completed as planned	As expected	Neutral	Happy	Extremely familiar
+Tausif	An Ending (Ascent) - Brian Eno	Other	Other	No	1	1	1	5	3	Late Evening	Mostly completed	As expected	Tired	Happy	Very familiar
+Tausif	Outside All Night (feat. A$AP Rocky & N3WYRKLA) - Brent Faiyaz	Commuting	R&B/Soul	Yes	4	4	2	4	4	Early Evening	Mostly completed	Slightly easier than expected	Happy	Happy	Extremely familiar
+Tausif	Who Knows - Daniel Caesar	Relaxing or hobbies	R&B/Soul	Yes	2	2	1	5	3	Late Evening	Partially completed	As expected	Tired	Happy	Extremely familiar
+Tausif	Forever Yours - Brent Faiyaz	Commuting	R&B/Soul	Yes	3	4	1	4	3	Early Afternoon	Stopped midway	As expected	Calm	Happy	Very familiar
+Tausif	A Walk - Tycho	Other	Electronic	No	2	1	1	3	4	Late Evening	Mostly completed	Much easier than expected	Neutral	Happy	Extremely familiar
+Tausif	POWER - Kanye West	Exercising	Hip-hop/Rap	Yes	5	5	4	5	5	Early Evening	Completed as planned	Slightly easier than expected	Stressed	More alert	Extremely familiar
+Tausif	Superpowers - Daniel Caesar	Chores	R&B/Soul	Yes	2	2	2	4	4	Late Evening	Partially completed	Slightly harder than expected	Tired	More motivated	Extremely familiar
+Tausif	Timeless - The Weeknd, Playboi Carti	Studying	R&B/Soul	Yes	5	1	4	1	2	Late Evening	Partially completed	As expected	Tired	More fatigued	Extremely familiar
+Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Exercising	R&B/Soul	Yes	5	5	4	5	5	Early Evening	Completed as planned	Much easier than expected	Tired	More motivated	Heard once or twice
+Tausif	Best Time - Brent Faiyaz	Studying	R&B/Soul	Yes	3	1	5	3	3	Early Morning	Completed as planned	As expected	Neutral	More alert	Extremely familiar
+Tausif	An Ending (Ascent) - Brian Eno	Studying	Other	No	1	1	5	3	4	Late Evening	Completed as planned	Slightly easier than expected	Neutral	More alert	Slightly familiar
+Tausif	Wow. - Post Malone	Exercising	Hip-hop/Rap	Yes	4	5	5	3	2	Early Evening	Stopped midway	Slightly harder than expected	Motivated	More motivated	Heard once or twice
+Tausif	Timeless - The Weeknd, Playboi Carti	Exercising	R&B/Soul	Yes	5	5	4	5	5	Late Afternoon	Completed as planned	Slightly harder than expected	Tired	More motivated	Very familiar
+Tausif	No Friends In The Industry - Drake	Exercising	Hip-hop/Rap	Yes	4	5	4	3	3	Late Evening	Completed as planned	As expected	Neutral	More motivated	Slightly familiar
+Tausif	Timeless - The Weeknd, Playboi Carti	Studying	R&B/Soul	Yes	5	1	4	1	2	Late Evening	Partially completed	As expected	Tired	More fatigued	Extremely familiar
+Tausif	Reminder - The Weeknd	Commuting	R&B/Soul	Yes	3	4	1	4	5	Early Morning	Completed as planned	As expected	Calm	Happy	Very familiar
+Tausif	No Friends In The Industry - Drake	Exercising	Hip-hop/Rap	Yes	5	5	4	5	5	Early Evening	Completed as planned	Slightly easier than expected	Tired	More alert	Extremely familiar
+Tausif	Secondhand (feat. Rema) - Don Toliver, Rema	Exercising	Hip-hop/Rap	Yes	4	5	5	4	4	Early Evening	Completed as planned	Much easier than expected	Neutral	More motivated	Very familiar
+Tausif	Better - Khalid	Studying	R&B/Soul	Yes	3	2	5	3	2	Early Evening	Stopped midway	Much harder than expected	Calm	Neutral	Slightly familiar
+Tausif	DEVIL IS A LIE - Tommy Richman	Exercising	Hip-hop/Rap	Yes	5	5	4	5	4	Early Evening	Completed as planned	Slightly harder than expected	Stressed	More alert	Very familiar
+Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Exercising	R&B/Soul	Yes	4	5	5	2	4	Late Afternoon	Completed as planned	Slightly easier than expected	Tired	More motivated	Extremely familiar
+Tausif	Wow. - Post Malone	Exercising	Hip-hop/Rap	Yes	4	5	4	3	4	Early Evening	Completed as planned	Much easier than expected	Tired	More motivated	Slightly familiar
+Tausif	Type Shit - Future, Metro Boomin, Travis Scott, Playboi Carti	Exercising	Hip-hop/Rap	Yes	5	5	5	5	5	Early Evening	Completed as planned	As expected	Motivated	More alert	Slightly familiar
+Tausif	Don't play - Ty Elliot	Chores	R&B/Soul	Yes	4	4	2	5	5	Late Evening	Completed as planned	Slightly easier than expected	Neutral	Neutral	Very familiar
+Tausif	Best Time - Brent Faiyaz	Studying	R&B/Soul	Yes	3	2	5	3	2	Late Evening	Mostly completed	Slightly harder than expected	Neutral	More distracted	Very familiar
+Tausif	Best Time - Brent Faiyaz	Studying	R&B/Soul	Yes	3	1	5	3	3	Early Morning	Completed as planned	As expected	Neutral	More alert	Extremely familiar
+Tausif	Best Time - Brent Faiyaz	Studying	R&B/Soul	Yes	3	2	5	3	2	Late Evening	Mostly completed	Slightly harder than expected	Neutral	More distracted	Very familiar
+Tausif	Drugs - 12AM	Chores	R&B/Soul	Yes	3	3	2	5	5	Late Evening	Partially completed	Slightly harder than expected	Neutral	More alert	Somewhat familiar
+Tausif	Strangers - Kenya Grace	Commuting	Electronic	Yes	4	5	1	3	3	Early Evening	Mostly completed	Slightly harder than expected	Neutral	More alert	Extremely familiar
+Tausif	Show Me Love - WizTheMc, bees & honey	Commuting	Pop	Yes	4	4	1	4	3	Late Evening	Completed as planned	As expected	Tired	More alert	Slightly familiar
+Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Commuting	R&B/Soul	Yes	4	4	1	5	3	Early Evening	Completed as planned	As expected	Neutral	Happy	Somewhat familiar
+Tausif	RATHER LIE (with The Weeknd) - Playboi Carti, The Weeknd	Exercising	Hip-hop/Rap	Yes	4	5	4	3	3	Late Afternoon	Mostly completed	As expected	Tired	More motivated	Somewhat familiar
+Tausif	Timeless - The Weeknd, Playboi Carti	Commuting	R&B/Soul	Yes	5	5	1	5	4	Early Evening	Completed as planned	Much easier than expected	Neutral	Happy	Very familiar
+Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Commuting	R&B/Soul	Yes	4	3	2	4	3	Early Morning	Completed as planned	As expected	Neutral	More relaxed	Very familiar
+Tausif	Wow. - Post Malone	Commuting	Hip-hop/Rap	Yes	4	4	1	5	5	Early Evening	Mostly completed	Slightly easier than expected	Neutral	Neutral	Extremely familiar
+Tausif	Upset (feat. Tommy Richman & FELIX!) - Brent Faiyaz	Commuting	R&B/Soul	Yes	4	4	2	5	3	Early Morning	Completed as planned	As expected	Neutral	Happy	Very familiar
+Tausif	At Ease - Sevendays	Chores	R&B/Soul	Yes	1	4	2	2	4	Late Evening	Completed as planned	Slightly easier than expected	Neutral	Neutral	Somewhat familiar
+Tausif	Drugs - 12AM	Commuting	R&B/Soul	Yes	3	5	1	3	4	Late Evening	Completed as planned	Slightly easier than expected	Happy	More alert	Somewhat familiar
+Tausif	3 am walk - daniel.mp3	Studying	Other	No	1	2	5	3	4	Late Evening	Completed as planned	Slightly easier than expected	Tired	Calm	Very familiar
+Tausif	BAD4U - H33RA	Commuting	R&B/Soul	Yes	3	4	1	5	3	Early Morning	Completed as planned	As expected	Neutral	Happy	Heard once or twice
+Tausif	Superpowers - Daniel Caesar	Chores	R&B/Soul	Yes	2	2	2	4	4	Late Afternoon	Partially completed	Slightly harder than expected	Tired	More motivated	Extremely familiar
+Tausif	Make Your Move - H33RA	Commuting	R&B/Soul	Yes	3	5	1	4	3	Early Morning	Mostly completed	As expected	Tired	Neutral	Heard once or twice
+Tausif	Timeless - The Weeknd, Playboi Carti	Chores	R&B/Soul	Yes	4	3	2	4	4	Late Evening	Completed as planned	Slightly easier than expected	Tired	Neutral	Very familiar
+Tausif	Nonstop - Drake	Exercising	Hip-hop/Rap	Yes	5	5	4	5	4	Early Evening	Partially completed	Much easier than expected	Tired	More alert	Extremely familiar
+Tausif	Die For You - The Weeknd	Commuting	R&B/Soul	Yes	2	4	1	3	3	Late Evening	Completed as planned	Slightly harder than expected	Neutral	More relaxed	Very familiar
+Tausif	Upset (feat. Tommy Richman & FELIX!) - Brent Faiyaz	Chores	R&B/Soul	Yes	4	4	2	4	4	Late Evening	Mostly completed	As expected	Neutral	Happy	Very familiar
+Tausif	Best Time - Brent Faiyaz	Studying	R&B/Soul	Yes	3	1	5	2	3	Late Evening	Mostly completed	As expected	Neutral	Calm	Somewhat familiar
+Tausif	Jhol - Maanu, Annural Khalid	Commuting	Pop	Yes	3	4	1	5	3	Early Morning	Stopped midway	Slightly easier than expected	Tired	More alert	Extremely familiar
+Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Exercising	R&B/Soul	Yes	4	5	5	2	4	Late Afternoon	Completed as planned	Slightly easier than expected	Tired	More motivated	Extremely familiar
+Tausif	RATHER LIE (with The Weeknd) - Playboi Carti, The Weeknd	Exercising	Hip-hop/Rap	Yes	4	5	4	4	4	Late Afternoon	Completed as planned	Slightly harder than expected	Tired	More motivated	Heard once or twice
+Tausif	Timeless - The Weeknd, Playboi Carti	Exercising	R&B/Soul	Yes	5	5	4	5	5	Late Afternoon	Completed as planned	Slightly harder than expected	Tired	More motivated	Very familiar
+Tausif	Timeless - The Weeknd, Playboi Carti	Commuting	R&B/Soul	Yes	5	5	1	5	4	Early Morning	Completed as planned	Much easier than expected	Tired	Happy	Extremely familiar
+Tausif	Best Part (feat. H.E.R.) - Daniel Caesar, H.E.R.	Chores	R&B/Soul	Yes	2	3	2	4	4	Late Evening	Partially completed	As expected	Neutral	Happy	Somewhat familiar
+Tausif	Est-ce que tu m'aimes ? - Pilule bleue - GIMS	Commuting	Pop	Yes	3	3	1	5	3	Late Evening	Completed as planned	Much easier than expected	Neutral	More relaxed	Very familiar
+Tausif	Back It Up #synthclub - Slowed - Fat Papi, prodshushy, prodvalen	Exercising	Electronic	Yes	5	4	4	4	4	Early Evening	Completed as planned	As expected	Motivated	More motivated	Heard once or twice
+Tausif	Weightless - Marconi Union	Studying	Other	No	1	1	5	5	4	Late Evening	Mostly completed	As expected	Anxious	Stressed	Very familiar
+Tausif	The Nights - Avicii	Studying	Electronic	Yes	5	2	4	1	1	Early Evening	Partially completed	Much harder than expected	Tired	Neutral	Heard once or twice
+Tausif	Timeless - The Weeknd, Playboi Carti	Chores	R&B/Soul	Yes	4	3	2	4	4	Late Evening	Completed as planned	Slightly easier than expected	Tired	Neutral	Very familiar
+Tausif	Strangers - Kenya Grace	Commuting	Electronic	Yes	3	4	2	4	3	Late Evening	Mostly completed	As expected	Neutral	Neutral	Heard once or twice
+Tausif	Wow. - Post Malone	Commuting	Hip-hop/Rap	Yes	4	3	1	4	4	Late Evening	Completed as planned	Much easier than expected	Neutral	More relaxed	Slightly familiar
+Tausif	Low Life - Future, The Weeknd	Exercising	Hip-hop/Rap	Yes	3	4	4	4	4	Early Evening	Partially completed	Slightly easier than expected	Motivated	More alert	Very familiar
+Tausif	Forever Yours - Brent Faiyaz	Studying	R&B/Soul	Yes	3	2	5	1	2	Late Evening	Mostly completed	As expected	Calm	More fatigued	Very familiar
+Tausif	Praise The Lord (Da Shine) - A$AP Rocky, Skepta	Exercising	Hip-hop/Rap	Yes	4	5	4	2	2	Late Afternoon	Mostly completed	Slightly harder than expected	Tired	More motivated	Very familiar
+Tausif	SHOOK - H33RA	Chores	R&B/Soul	Yes	3	3	1	5	5	Late Evening	Mostly completed	Slightly easier than expected	Neutral	Happy	Heard once or twice
+Tausif	Timeless - The Weeknd, Playboi Carti	Studying	R&B/Soul	Yes	5	1	4	1	2	Early Morning	Partially completed	Slightly harder than expected	Tired	More distracted	Somewhat familiar
+Tausif	Timeless - The Weeknd, Playboi Carti	Commuting	R&B/Soul	Yes	4	5	2	3	4	Early Morning	Completed as planned	Much easier than expected	Happy	Happy	Extremely familiar
+Tausif	Drugs - 12AM	Commuting	R&B/Soul	Yes	3	4	1	4	4	Early Evening	Mostly completed	Much easier than expected	Tired	Neutral	Slightly familiar
+Tausif	Moment Of Your Life (feat. Coco Jones) - Brent Faiyaz	Chores	R&B/Soul	Yes	3	2	2	2	2	Early Morning	Completed as planned	Much harder than expected	Calm	Happy	Extremely familiar
+Tausif	Weightless - Marconi Union	Studying	Other	No	1	1	5	4	4	Early Morning	Completed as planned	Slightly easier than expected	Stressed	Calm	Heard once or twice
+Tausif	3 am walk - daniel.mp3	Studying	Other	No	1	2	5	3	4	Late Evening	Completed as planned	Slightly easier than expected	Tired	Calm	Very familiar
+Tausif	Gimme More - Slowed + Reverb - draken	Exercising	Electronic	Yes	4	5	4	4	2	Late Afternoon	Completed as planned	Slightly harder than expected	Motivated	Happy	Somewhat familiar
+Tausif	Drugs - 12AM	Chores	R&B/Soul	Yes	3	3	2	5	5	Late Evening	Partially completed	Slightly harder than expected	Neutral	More alert	Somewhat familiar
+Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Commuting	R&B/Soul	Yes	4	4	1	5	5	Early Morning	Completed as planned	As expected	Tired	More relaxed	Somewhat familiar
+Tausif	Forever Yours - Brent Faiyaz	Commuting	R&B/Soul	Yes	3	3	1	5	3	Early Evening	Partially completed	As expected	Calm	Happy	Very familiar
+Tausif	Timeless - The Weeknd, Playboi Carti	Commuting	R&B/Soul	Yes	5	5	2	5	3	Late Evening	Completed as planned	As expected	Happy	Neutral	Extremely familiar
+Tausif	Low Life - Future, The Weeknd	Exercising	Hip-hop/Rap	Yes	3	4	4	4	4	Early Evening	Partially completed	Slightly easier than expected	Motivated	More alert	Very familiar
+Tausif	The Nights - Avicii	Exercising	Electronic	Yes	5	4	5	4	4	Late Evening	Completed as planned	Much easier than expected	Tired	Happy	Heard once or twice
+Tausif	Grey - Yung Filly	Commuting	Pop	Yes	4	4	1	5	4	Late Evening	Mostly completed	Slightly easier than expected	Calm	Neutral	Slightly familiar
+Tausif	SHOOK - H33RA	Chores	R&B/Soul	Yes	3	3	2	5	5	Late Evening	Completed as planned	As expected	Tired	Happy	Slightly familiar
+Tausif	Timeless - The Weeknd, Playboi Carti	Studying	R&B/Soul	Yes	5	1	5	1	1	Late Evening	Mostly completed	Much harder than expected	Neutral	More distracted	Very familiar
+Tausif	So Scandalous - Chikoruss	Commuting	R&B/Soul	Yes	3	4	1	4	4	Early Morning	Mostly completed	As expected	Tired	Happy	Slightly familiar
+Tausif	Gimme More - Slowed + Reverb - draken	Exercising	Electronic	Yes	4	5	4	4	2	Early Evening	Completed as planned	Slightly harder than expected	Motivated	Happy	Somewhat familiar
+Tausif	OTW - Khalid, 6LACK, Ty Dolla $ign	Chores	R&B/Soul	Yes	3	2	2	4	4	Late Evening	Mostly completed	Slightly easier than expected	Tired	More relaxed	Slightly familiar
+Tausif	Heartless - The Weeknd	Exercising	R&B/Soul	Yes	5	5	4	5	3	Early Evening	Completed as planned	As expected	Tired	Happy	Very familiar
+Tausif	Who Knows - Daniel Caesar	Chores	R&B/Soul	Yes	2	3	2	4	4	Late Evening	Completed as planned	Slightly easier than expected	Stressed	Happy	Extremely familiar
+Tausif	Pal Pal - Afusic, AliSoomroMusic	Commuting	Pop	Yes	2	5	1	3	3	Early Morning	Completed as planned	As expected	Neutral	Neutral	Heard once or twice
+Tausif	Drugs - 12AM	Commuting	R&B/Soul	Yes	3	4	1	4	4	Early Evening	Mostly completed	Much easier than expected	Tired	Neutral	Slightly familiar
+Tausif	Drugs - 12AM	Chores	R&B/Soul	Yes	3	3	2	5	5	Late Evening	Partially completed	Slightly harder than expected	Neutral	More alert	Somewhat familiar
+Tausif	Nonstop - Drake	Exercising	Hip-hop/Rap	Yes	5	5	5	5	5	Late Evening	Completed as planned	As expected	Tired	More alert	Very familiar
+Tausif	Show Me Love - WizTheMc, bees & honey	Commuting	Pop	Yes	4	4	1	5	3	Late Evening	Partially completed	As expected	Tired	Happy	Very familiar
+Tausif	Wow. - Post Malone	Commuting	Hip-hop/Rap	Yes	4	4	1	5	5	Late Evening	Mostly completed	As expected	Tired	Happy	Very familiar
+Tausif	Wow. - Post Malone	Commuting	Hip-hop/Rap	Yes	4	4	1	5	3	Early Evening	Completed as planned	As expected	Neutral	More motivated	Heard once or twice
+Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Commuting	R&B/Soul	Yes	4	4	1	5	5	Early Morning	Completed as planned	As expected	Tired	More relaxed	Somewhat familiar
+Tausif	So Scandalous - Chikoruss	Chores	R&B/Soul	Yes	3	3	2	4	2	Late Evening	Partially completed	Much harder than expected	Tired	Happy	Very familiar
+Tausif	WY@ - Brent Faiyaz	Commuting	R&B/Soul	Yes	4	4	1	3	3	Late Evening	Completed as planned	Slightly harder than expected	Calm	More alert	Extremely familiar
+Tausif	Best Time - Brent Faiyaz	Commuting	R&B/Soul	Yes	3	4	2	3	5	Early Evening	Mostly completed	As expected	Neutral	More alert	Heard once or twice
+Tausif	Type Shit - Future, Metro Boomin, Travis Scott, Playboi Carti	Exercising	Hip-hop/Rap	Yes	5	5	4	5	4	Late Afternoon	Partially completed	Much easier than expected	Motivated	Neutral	Very familiar
+Tausif	The Nights - Avicii	Commuting	Electronic	Yes	5	3	1	2	4	Early Evening	Partially completed	Slightly easier than expected	Neutral	More motivated	Heard once or twice
+Tausif	Timeless - The Weeknd, Playboi Carti	Commuting	R&B/Soul	Yes	5	5	1	4	5	Early Evening	Completed as planned	Slightly easier than expected	Calm	More alert	Slightly familiar
+Tausif	prove it - 21 Savage, Summer Walker	Commuting	Hip-hop/Rap	Yes	3	4	1	4	3	Early Evening	Completed as planned	As expected	Neutral	Happy	Very familiar
+Tausif	Pistachios - Brent Faiyaz	Chores	R&B/Soul	Yes	4	2	3	3	3	Late Evening	Completed as planned	As expected	Neutral	Neutral	Somewhat familiar
+Tausif	Type Shit - Future, Metro Boomin, Travis Scott, Playboi Carti	Exercising	Hip-hop/Rap	Yes	5	5	4	5	3	Early Evening	Completed as planned	As expected	Tired	More alert	Very familiar
+Tausif	An Ending (Ascent) - Brian Eno	Studying	Other	No	1	1	5	3	4	Late Evening	Completed as planned	Slightly easier than expected	Neutral	More alert	Slightly familiar
+Tausif	Moment Of Your Life (feat. Coco Jones) - Brent Faiyaz	Chores	R&B/Soul	Yes	3	2	2	2	2	Late Evening	Completed as planned	Much harder than expected	Calm	Happy	Extremely familiar
+Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Studying	R&B/Soul	Yes	4	2	5	1	1	Early Evening	Mostly completed	As expected	Neutral	More distracted	Slightly familiar
+Tausif	She got me - Ty Elliot	Chores	R&B/Soul	Yes	3	3	2	4	4	Late Evening	Mostly completed	Slightly easier than expected	Neutral	More alert	Somewhat familiar
+Tausif	Timeless - The Weeknd, Playboi Carti	Chores	R&B/Soul	Yes	4	3	2	4	4	Late Evening	Completed as planned	Slightly easier than expected	Tired	Neutral	Very familiar
+Tausif	Superpowers - Daniel Caesar	Chores	R&B/Soul	Yes	2	2	2	4	4	Late Afternoon	Partially completed	Slightly harder than expected	Tired	More motivated	Extremely familiar
+Tausif	Timeless - The Weeknd, Playboi Carti	Exercising	R&B/Soul	Yes	5	5	3	5	3	Late Evening	Completed as planned	Slightly harder than expected	Motivated	Neutral	Extremely familiar
+Tausif	Est-ce que tu m'aimes ? - Pilule bleue - GIMS	Commuting	Pop	Yes	3	3	1	5	3	Late Evening	Completed as planned	Much easier than expected	Neutral	More relaxed	Very familiar
+Tausif	OTW - Khalid, 6LACK, Ty Dolla $ign	Chores	R&B/Soul	Yes	3	2	2	4	4	Late Evening	Mostly completed	Slightly easier than expected	Tired	More relaxed	Slightly familiar
+Tausif	Low Life - Future, The Weeknd	Exercising	Hip-hop/Rap	Yes	4	5	5	4	4	Late Afternoon	Completed as planned	As expected	Tired	Happy	Very familiar
+Tausif	WY@ - Brent Faiyaz	Commuting	R&B/Soul	Yes	4	4	2	4	3	Early Morning	Mostly completed	Slightly harder than expected	Neutral	Happy	Somewhat familiar
+Tausif	Timeless - The Weeknd, Playboi Carti	Chores	R&B/Soul	Yes	4	3	2	4	4	Late Evening	Completed as planned	Slightly easier than expected	Tired	Neutral	Very familiar
+Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Exercising	R&B/Soul	Yes	4	5	5	5	4	Late Afternoon	Completed as planned	Slightly easier than expected	Tired	Happy	Very familiar
+Tausif	SICKO MODE - Travis Scott	Exercising	Hip-hop/Rap	Yes	5	5	4	5	4	Late Evening	Completed as planned	As expected	Neutral	More alert	Heard once or twice
+Tausif	OTW - Khalid, 6LACK, Ty Dolla $ign	Chores	R&B/Soul	Yes	4	3	2	4	4	Late Evening	Completed as planned	As expected	Tired	Neutral	First time listening
+Tausif	An Ending (Ascent) - Brian Eno	Studying	Other	No	1	1	5	3	4	Late Evening	Completed as planned	Slightly easier than expected	Neutral	More alert	Slightly familiar
+Tausif	Blinding Lights - The Weeknd	Exercising	Pop	Yes	5	5	5	4	4	Early Evening	Completed as planned	Slightly easier than expected	Tired	More motivated	Slightly familiar
+Tausif	Low Life - Future, The Weeknd	Exercising	Hip-hop/Rap	Yes	4	5	4	4	4	Late Afternoon	Completed as planned	As expected	Tired	More alert	Very familiar
+Tausif	DEVIL IS A LIE - Tommy Richman	Exercising	Hip-hop/Rap	Yes	5	4	5	4	4	Late Evening	Completed as planned	Slightly easier than expected	Tired	More motivated	Extremely familiar
+Tausif	OTW - Khalid, 6LACK, Ty Dolla $ign	Chores	R&B/Soul	Yes	3	2	2	4	4	Late Evening	Mostly completed	Slightly easier than expected	Tired	More relaxed	Slightly familiar
+Tausif	Secondhand (feat. Rema) - Don Toliver, Rema	Exercising	Hip-hop/Rap	Yes	4	5	5	5	5	Early Evening	Mostly completed	Slightly easier than expected	Tired	More alert	Very familiar
+Tausif	Strangers - Kenya Grace	Commuting	Electronic	Yes	4	4	1	5	4	Early Evening	Completed as planned	As expected	Neutral	More relaxed	Extremely familiar
+Tausif	Drugs - 12AM	Chores	R&B/Soul	Yes	3	3	2	5	5	Late Evening	Partially completed	Slightly harder than expected	Neutral	More alert	Somewhat familiar
+Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Commuting	R&B/Soul	Yes	4	3	2	4	3	Early Morning	Completed as planned	As expected	Neutral	More relaxed	Very familiar
+Tausif	A Walk - Tycho	Studying	Electronic	No	2	1	5	5	3	Late Evening	Completed as planned	Slightly harder than expected	Tired	Neutral	Very familiar
+Tausif	An Ending (Ascent) - Brian Eno	Studying	Other	No	1	1	5	5	4	Early Morning	Completed as planned	As expected	Stressed	Stressed	Somewhat familiar
+Tausif	Pistachios - Brent Faiyaz	Commuting	R&B/Soul	Yes	4	4	1	4	4	Early Evening	Completed as planned	As expected	Neutral	More relaxed	Extremely familiar
+Tausif	Timeless - The Weeknd, Playboi Carti	Exercising	R&B/Soul	Yes	4	5	4	4	4	Late Afternoon	Completed as planned	As expected	Motivated	Neutral	Slightly familiar
+Tausif	Timeless - The Weeknd, Playboi Carti	Studying	R&B/Soul	Yes	5	1	4	1	2	Early Morning	Partially completed	Slightly harder than expected	Tired	More distracted	Somewhat familiar
+Tausif	At Ease - Sevendays	Chores	R&B/Soul	Yes	2	2	3	3	3	Late Evening	Completed as planned	Slightly easier than expected	Calm	More relaxed	Somewhat familiar
+Tausif	Drugs - 12AM	Commuting	R&B/Soul	Yes	3	4	1	4	4	Early Evening	Mostly completed	Much easier than expected	Tired	Neutral	Slightly familiar
+Tausif	I KNOW ? - Travis Scott	Exercising	Hip-hop/Rap	Yes	4	5	5	4	4	Late Evening	Mostly completed	Slightly easier than expected	Motivated	More motivated	Somewhat familiar
+Tausif	Timeless - The Weeknd, Playboi Carti	Exercising	R&B/Soul	Yes	5	5	4	4	4	Late Afternoon	Mostly completed	Much easier than expected	Tired	More fatigued	Extremely familiar
+Tausif	OTW - Khalid, 6LACK, Ty Dolla $ign	Chores	R&B/Soul	Yes	4	3	2	4	4	Late Evening	Completed as planned	As expected	Tired	Neutral	First time listening
+Tausif	MILLION DOLLAR BABY - Tommy Richman	Exercising	Pop	Yes	4	5	3	3	4	Early Evening	Mostly completed	Slightly harder than expected	Neutral	More alert	Slightly familiar
+Tausif	Back It Up #synthclub - Slowed - Fat Papi, prodshushy, prodvalen	Exercising	Electronic	Yes	5	5	4	4	4	Late Afternoon	Completed as planned	Slightly easier than expected	Neutral	More alert	Somewhat familiar
+Tausif	At Ease - Sevendays	Chores	R&B/Soul	Yes	2	2	3	3	3	Late Evening	Completed as planned	Slightly easier than expected	Calm	More relaxed	Somewhat familiar
+Tausif	Taash - Abhijay Sharma	Commuting	Other	Yes	4	4	1	5	3	Early Morning	Completed as planned	Slightly easier than expected	Neutral	More relaxed	Somewhat familiar
+Tausif	Too Many Nights - Metro Boomin, Don Toliver, Future	Commuting	Hip-hop/Rap	Yes	4	4	1	4	3	Early Evening	Completed as planned	As expected	Tired	Neutral	Very familiar
+Tausif	Die For You - The Weeknd	Commuting	R&B/Soul	Yes	2	4	1	4	4	Early Morning	Mostly completed	Slightly easier than expected	Calm	Happy	Slightly familiar
+Tausif	Faster n Harder - Slowed & Reverbed - Sassy Scene, 6arelyhuman	Exercising	Electronic	Yes	5	5	4	5	4	Late Evening	Mostly completed	Slightly easier than expected	Tired	More motivated	Slightly familiar
+Tausif	Forever Yours - Brent Faiyaz	Studying	R&B/Soul	Yes	3	2	5	1	2	Late Evening	Mostly completed	As expected	Calm	More fatigued	Very familiar
+Tausif	Wow. - Post Malone	Exercising	Hip-hop/Rap	Yes	4	5	5	4	4	Late Afternoon	Mostly completed	As expected	Tired	More motivated	Very familiar
+Tausif	Forever Yours - Brent Faiyaz	Studying	R&B/Soul	Yes	3	2	5	1	2	Late Evening	Mostly completed	As expected	Calm	More fatigued	Very familiar
+Tausif	Timeless - The Weeknd, Playboi Carti	Exercising	R&B/Soul	Yes	4	5	4	4	4	Late Afternoon	Mostly completed	Slightly easier than expected	Stressed	Happy	Somewhat familiar
+Tausif	FREAKED OUT - Fat Papi, prodshushy	Exercising	Electronic	Yes	4	5	4	5	4	Late Afternoon	Mostly completed	Slightly easier than expected	Tired	More alert	Very familiar
+Tausif	OTW - Khalid, 6LACK, Ty Dolla $ign	Chores	R&B/Soul	Yes	3	2	2	4	4	Late Evening	Mostly completed	Slightly easier than expected	Tired	More relaxed	Slightly familiar
+Tausif	Drugs - 12AM	Chores	R&B/Soul	Yes	3	2	2	5	4	Late Evening	Completed as planned	As expected	Calm	Happy	Very familiar
+Tausif	OTW - Khalid, 6LACK, Ty Dolla $ign	Commuting	R&B/Soul	Yes	3	4	1	2	3	Early Morning	Mostly completed	As expected	Neutral	Neutral	Slightly familiar
+Tausif	Drugs - 12AM	Chores	R&B/Soul	Yes	3	2	2	5	4	Late Evening	Completed as planned	As expected	Calm	Happy	Very familiar
+Tausif	Don't play - Ty Elliot	Chores	R&B/Soul	Yes	3	3	2	5	4	Late Evening	Completed as planned	Slightly easier than expected	Calm	Happy	Somewhat familiar
+Tausif	Die For You - The Weeknd	Commuting	R&B/Soul	Yes	2	4	1	3	3	Late Evening	Completed as planned	Slightly harder than expected	Neutral	More relaxed	Very familiar
+Tausif	No Friends In The Industry - Drake	Exercising	Hip-hop/Rap	Yes	5	5	5	5	5	Early Evening	Mostly completed	As expected	Stressed	More motivated	Very familiar
+Tausif	RATHER LIE (with The Weeknd) - Playboi Carti, The Weeknd	Exercising	Hip-hop/Rap	Yes	4	5	4	3	3	Late Afternoon	Mostly completed	As expected	Tired	More motivated	Somewhat familiar
+Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Commuting	R&B/Soul	Yes	3	4	1	2	3	Early Morning	Completed as planned	As expected	Neutral	More motivated	First time listening
+Tausif	Blinding Lights - The Weeknd	Exercising	Pop	Yes	5	5	4	3	3	Late Afternoon	Completed as planned	Slightly easier than expected	Tired	Happy	Slightly familiar
+Tausif	POWER - Kanye West	Exercising	Hip-hop/Rap	Yes	5	5	4	5	5	Early Evening	Completed as planned	As expected	Stressed	More motivated	Very familiar
+Tausif	Secondhand (feat. Rema) - Don Toliver, Rema	Exercising	Hip-hop/Rap	Yes	4	5	4	3	4	Late Evening	Completed as planned	Much easier than expected	Motivated	More motivated	Heard once or twice
+Tausif	Best Time - Brent Faiyaz	Commuting	R&B/Soul	Yes	3	4	2	4	4	Early Evening	Mostly completed	Much easier than expected	Neutral	Happy	Somewhat familiar
+Tausif	The Feeling (feat. Razah) - Simon Blaze, Razah	Studying	R&B/Soul	Yes	3	1	4	1	1	Early Morning	Partially completed	Slightly harder than expected	Stressed	More fatigued	Somewhat familiar
+Tausif	The Nights - Avicii	Studying	Electronic	Yes	5	2	4	1	1	Early Evening	Partially completed	Much harder than expected	Tired	Neutral	Heard once or twice
+Tausif	Wow. - Post Malone	Exercising	Hip-hop/Rap	Yes	3	5	4	2	4	Late Evening	Completed as planned	Slightly easier than expected	Motivated	More motivated	Very familiar
+Tausif	BAD4U - H33RA	Commuting	R&B/Soul	Yes	3	4	1	5	3	Early Morning	Completed as planned	As expected	Neutral	Happy	Heard once or twice
+Tausif	Drugs - 12AM	Commuting	R&B/Soul	Yes	3	3	2	5	4	Early Morning	Mostly completed	Slightly easier than expected	Calm	Happy	Very familiar
+Tausif	Best Time - Brent Faiyaz	Commuting	R&B/Soul	Yes	3	3	1	5	3	Late Evening	Completed as planned	As expected	Tired	More alert	Heard once or twice
+Tausif	Drugs - 12AM	Chores	R&B/Soul	Yes	3	3	2	5	5	Late Evening	Partially completed	Slightly harder than expected	Neutral	More alert	Somewhat familiar
+Tausif	Too Many Nights - Metro Boomin, Don Toliver, Future	Studying	Hip-hop/Rap	Yes	4	2	4	3	3	Early Evening	Mostly completed	Slightly easier than expected	Stressed	More alert	Very familiar
+Tausif	Type Shit - Future, Metro Boomin, Travis Scott, Playboi Carti	Exercising	Hip-hop/Rap	Yes	5	5	4	5	3	Early Evening	Completed as planned	As expected	Tired	More alert	Very familiar
+Tausif	SLOW DANCING IN THE DARK - Joji	Studying	R&B/Soul	Yes	2	1	5	4	3	Early Evening	Completed as planned	Slightly easier than expected	Neutral	Neutral	Somewhat familiar
+Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Commuting	R&B/Soul	Yes	4	4	1	5	3	Early Evening	Completed as planned	As expected	Neutral	Happy	Somewhat familiar
+Tausif	Drugs - 12AM	Chores	R&B/Soul	Yes	3	2	2	3	3	Late Evening	Completed as planned	As expected	Neutral	More relaxed	Somewhat familiar
+Tausif	Timeless - The Weeknd, Playboi Carti	Commuting	R&B/Soul	Yes	5	4	1	3	2	Late Evening	Not completed	Slightly harder than expected	Tired	Neutral	Very familiar
+Tausif	Wow. - Post Malone	Exercising	Hip-hop/Rap	Yes	4	5	4	4	4	Late Evening	Completed as planned	Slightly easier than expected	Motivated	Neutral	Heard once or twice
+Tausif	WY@ - Brent Faiyaz	Studying	R&B/Soul	Yes	4	2	5	1	2	Late Evening	Stopped midway	As expected	Neutral	More fatigued	Extremely familiar
+Tausif	Over-the-Ocean Call (Andrew) - Lizzy McAlpine	Studying	Pop	Yes	2	1	4	5	5	Late Evening	Mostly completed	Slightly easier than expected	Tired	Calm	First time listening
+Tausif	No Friends In The Industry - Drake	Studying	Hip-hop/Rap	Yes	5	1	4	2	2	Late Evening	Stopped midway	Slightly harder than expected	Neutral	More distracted	First time listening
+Tausif	Last One Left (feat. Missy Elliott & Lil Gray) - Brent Faiyaz	Commuting	R&B/Soul	Yes	4	4	1	4	5	Early Morning	Completed as planned	Slightly easier than expected	Happy	More motivated	Very familiar
+Tausif	Best Time - Brent Faiyaz	Studying	R&B/Soul	Yes	3	1	5	2	3	Late Evening	Mostly completed	As expected	Neutral	Calm	Somewhat familiar
+Tausif	Wow. - Post Malone	Exercising	Hip-hop/Rap	Yes	4	5	4	3	4	Late Afternoon	Completed as planned	Much easier than expected	Motivated	Happy	Extremely familiar
+Tausif	ANTIDOTE - RJ Pasin, SAHXL	Exercising	R&B/Soul	Yes	4	5	4	3	4	Late Afternoon	Completed as planned	Much easier than expected	Tired	More alert	Very familiar
+Tausif	An Ending (Ascent) - Brian Eno	Studying	Other	No	1	1	5	3	4	Late Evening	Completed as planned	Slightly easier than expected	Neutral	More alert	Slightly familiar
+Tausif	BAD4U - H33RA	Commuting	R&B/Soul	Yes	3	4	2	4	3	Late Evening	Completed as planned	As expected	Tired	More motivated	Very familiar
+Tausif	Upset (feat. Tommy Richman & FELIX!) - Brent Faiyaz	Commuting	R&B/Soul	Yes	4	4	2	5	3	Early Morning	Completed as planned	As expected	Neutral	Happy	Very familiar
+Tausif	Last One Left (feat. Missy Elliott & Lil Gray) - Brent Faiyaz	Studying	R&B/Soul	Yes	4	1	5	3	2	Late Evening	Stopped midway	Slightly harder than expected	Neutral	More distracted	Very familiar
+Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Exercising	R&B/Soul	Yes	3	5	4	3	4	Early Evening	Completed as planned	Much easier than expected	Tired	More alert	Extremely familiar
+Tausif	Drugs - 12AM	Chores	R&B/Soul	Yes	3	2	2	5	4	Late Evening	Completed as planned	As expected	Calm	Happy	Very familiar
+Tausif	Best Time - Brent Faiyaz	Studying	R&B/Soul	Yes	3	2	5	3	2	Late Evening	Mostly completed	Slightly harder than expected	Neutral	More distracted	Very familiar
+Tausif	OTW - Khalid, 6LACK, Ty Dolla $ign	Commuting	R&B/Soul	Yes	3	3	1	5	3	Early Morning	Completed as planned	Slightly easier than expected	Neutral	Neutral	Very familiar
+Tausif	Die For You - The Weeknd	Commuting	R&B/Soul	Yes	2	4	1	4	4	Early Morning	Mostly completed	Slightly easier than expected	Calm	Happy	Slightly familiar
+Tausif	The Feeling (feat. Razah) - Simon Blaze, Razah	Studying	R&B/Soul	Yes	3	1	4	1	1	Early Morning	Partially completed	Slightly harder than expected	Stressed	More fatigued	Somewhat familiar
+Tausif	Die For You - The Weeknd	Studying	R&B/Soul	Yes	2	1	4	3	4	Late Evening	Completed as planned	Slightly easier than expected	Stressed	Calm	Heard once or twice
+Tausif	Timeless - The Weeknd, Playboi Carti	Studying	R&B/Soul	Yes	5	1	5	1	1	Late Evening	Mostly completed	Much harder than expected	Neutral	More distracted	Very familiar
+Tausif	Timeless - The Weeknd, Playboi Carti	Exercising	R&B/Soul	Yes	5	5	4	5	3	Late Evening	Completed as planned	Slightly harder than expected	Neutral	More motivated	Very familiar
+Tausif	Type Shit - Future, Metro Boomin, Travis Scott, Playboi Carti	Exercising	Hip-hop/Rap	Yes	5	5	5	5	5	Early Evening	Completed as planned	As expected	Motivated	More alert	Slightly familiar
+Tausif	Back It Up #synthclub - Slowed - Fat Papi, prodshushy, prodvalen	Exercising	Electronic	Yes	5	4	4	4	4	Early Evening	Completed as planned	As expected	Motivated	More motivated	Heard once or twice
+Tausif	Don't play - Ty Elliot	Commuting	R&B/Soul	Yes	3	4	2	2	4	Late Evening	Completed as planned	As expected	Neutral	Neutral	Slightly familiar
+Tausif	Don't play - Ty Elliot	Chores	R&B/Soul	Yes	3	3	2	5	4	Late Evening	Completed as planned	Slightly easier than expected	Calm	Happy	Somewhat familiar
+Tausif	Best Time - Brent Faiyaz	Chores	R&B/Soul	Yes	2	3	3	3	4	Late Evening	Completed as planned	Slightly easier than expected	Tired	Happy	Extremely familiar
+Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Exercising	R&B/Soul	Yes	4	5	4	4	4	Late Evening	Completed as planned	Slightly easier than expected	Neutral	Neutral	First time listening
+Tausif	Praise The Lord (Da Shine) - A$AP Rocky, Skepta	Exercising	Hip-hop/Rap	Yes	4	5	4	2	2	Late Afternoon	Mostly completed	Slightly harder than expected	Tired	More motivated	Very familiar
+Tausif	Best Time - Brent Faiyaz	Studying	R&B/Soul	Yes	3	2	5	3	2	Late Evening	Mostly completed	Slightly harder than expected	Neutral	More distracted	Very familiar
+Tausif	Timeless - The Weeknd, Playboi Carti	Commuting	R&B/Soul	Yes	5	5	1	5	4	Early Evening	Completed as planned	Much easier than expected	Neutral	Happy	Very familiar
+Tausif	Superpowers - Daniel Caesar	Chores	R&B/Soul	Yes	2	3	2	3	4	Late Evening	Mostly completed	Much easier than expected	Neutral	Neutral	Somewhat familiar
+Tausif	WY@ - Brent Faiyaz	Commuting	R&B/Soul	Yes	4	4	1	4	3	Early Evening	Completed as planned	As expected	Neutral	Neutral	Extremely familiar
+Tausif	Always - Daniel Caesar	Studying	R&B/Soul	Yes	2	1	5	5	4	Early Morning	Completed as planned	As expected	Neutral	Calm	Extremely familiar
+Tausif	Pink Matter - Frank Ocean, André 3000	Studying	R&B/Soul	Yes	2	1	5	3	4	Late Evening	Mostly completed	Slightly easier than expected	Calm	More alert	Very familiar
+Tausif	Who Knows - Daniel Caesar	Studying	R&B/Soul	Yes	2	2	4	5	5	Late Evening	Mostly completed	Slightly easier than expected	Tired	More alert	Extremely familiar
+Tausif	A Walk - Tycho	Studying	Electronic	No	2	2	5	4	3	Early Evening	Completed as planned	As expected	Tired	Calm	Very familiar
+Tausif	Pink Matter - Frank Ocean, André 3000	Studying	R&B/Soul	Yes	2	2	4	3	4	Early Morning	Mostly completed	Slightly easier than expected	Calm	Calm	Very familiar
+Tausif	Best Time - Brent Faiyaz	Studying	R&B/Soul	Yes	3	2	5	2	1	Early Evening	Stopped midway	Much harder than expected	Calm	More fatigued	Very familiar
+Tausif	Forever Yours - Brent Faiyaz	Studying	R&B/Soul	Yes	3	2	5	1	2	Late Evening	Mostly completed	As expected	Calm	More fatigued	Very familiar
+Tausif	Moment Of Your Life (feat. Coco Jones) - Brent Faiyaz	Studying	R&B/Soul	Yes	3	1	4	1	2	Late Evening	Stopped midway	Slightly harder than expected	Calm	More fatigued	Very familiar
+Tausif	OTW - Khalid, 6LACK, Ty Dolla $ign	Studying	R&B/Soul	Yes	3	2	5	2	3	Late Evening	Completed as planned	Slightly easier than expected	Calm	Neutral	Very familiar
+Tausif	Moment Of Your Life (feat. Coco Jones) - Brent Faiyaz	Studying	R&B/Soul	Yes	3	2	4	5	4	Late Evening	Completed as planned	Slightly easier than expected	Tired	Neutral	Very familiar
+Tausif	Wow. - Post Malone	Studying	Hip-hop/Rap	Yes	4	2	4	2	1	Early Morning	Stopped midway	Slightly harder than expected	Stressed	More distracted	Extremely familiar
+Tausif	On This Side (feat. A$AP Ant & CruddyMurda) - Brent Faiyaz	Studying	R&B/Soul	Yes	4	2	5	3	2	Late Evening	Partially completed	Slightly harder than expected	Tired	More distracted	Extremely familiar
+Tausif	WY@ - Brent Faiyaz	Studying	R&B/Soul	Yes	4	2	5	1	2	Late Evening	Stopped midway	As expected	Neutral	More fatigued	Extremely familiar
+Tausif	Too Many Nights - Metro Boomin, Don Toliver, Future	Studying	Hip-hop/Rap	Yes	4	2	4	3	3	Early Evening	Mostly completed	Slightly easier than expected	Stressed	More alert	Very familiar
+Tausif	Last One Left (feat. Missy Elliott & Lil Gray) - Brent Faiyaz	Studying	R&B/Soul	Yes	4	1	5	3	2	Late Evening	Stopped midway	Slightly harder than expected	Neutral	More distracted	Very familiar
+Tausif	Timeless - The Weeknd, Playboi Carti	Studying	R&B/Soul	Yes	5	1	5	1	1	Late Evening	Mostly completed	Much harder than expected	Neutral	More distracted	Very familiar
+Tausif	Timeless - The Weeknd, Playboi Carti	Studying	R&B/Soul	Yes	5	2	5	3	2	Late Evening	Stopped midway	Slightly harder than expected	Stressed	More fatigued	Very familiar
+Tausif	Timeless - The Weeknd, Playboi Carti	Studying	R&B/Soul	Yes	5	1	4	1	2	Late Evening	Partially completed	As expected	Tired	More fatigued	Extremely familiar
+Tausif	Daddy Issues - The Neighbourhood	Studying	Rock	Yes	2	2	5	4	4	Early Evening	Completed as planned	Slightly easier than expected	Calm	Neutral	Somewhat familiar
+Tausif	Pink Matter - Frank Ocean, André 3000	Studying	R&B/Soul	Yes	2	2	4	5	4	Late Evening	Completed as planned	As expected	Tired	More alert	Somewhat familiar
+Tausif	Over-the-Ocean Call (Andrew) - Lizzy McAlpine	Studying	Pop	Yes	2	1	4	5	5	Late Evening	Mostly completed	Slightly easier than expected	Tired	Calm	First time listening
+Tausif	SLOW DANCING IN THE DARK - Joji	Studying	R&B/Soul	Yes	2	1	5	4	3	Early Evening	Completed as planned	Slightly easier than expected	Neutral	Neutral	Somewhat familiar
+Tausif	Die For You - The Weeknd	Studying	R&B/Soul	Yes	2	1	5	2	3	Late Evening	Completed as planned	As expected	Tired	Calm	Heard once or twice
+Tausif	Die For You - The Weeknd	Studying	R&B/Soul	Yes	2	1	4	3	4	Late Evening	Completed as planned	Slightly easier than expected	Stressed	Calm	Heard once or twice
+Tausif	Better - Khalid	Studying	R&B/Soul	Yes	3	2	5	3	2	Early Evening	Stopped midway	Much harder than expected	Calm	Neutral	Slightly familiar
+Tausif	DEVIL IS A LIE - Tommy Richman	Studying	Hip-hop/Rap	Yes	3	1	5	3	2	Early Morning	Mostly completed	As expected	Tired	Neutral	Somewhat familiar
+Tausif	The Feeling (feat. Razah) - Simon Blaze, Razah	Studying	R&B/Soul	Yes	3	1	4	1	1	Early Morning	Partially completed	Slightly harder than expected	Stressed	More fatigued	Somewhat familiar
+Tausif	Don't play - Ty Elliot	Studying	R&B/Soul	Yes	3	1	5	3	3	Late Evening	Completed as planned	Slightly easier than expected	Stressed	Neutral	Slightly familiar
+Tausif	Make Your Move - H33RA	Studying	R&B/Soul	Yes	3	1	5	5	4	Late Evening	Completed as planned	Slightly easier than expected	Tired	Neutral	Heard once or twice
+Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Studying	R&B/Soul	Yes	4	2	5	1	1	Early Evening	Mostly completed	As expected	Neutral	More distracted	Slightly familiar
+Tausif	Popular - The Weeknd, Playboi Carti, Madonna	Studying	R&B/Soul	Yes	4	2	5	3	2	Late Evening	Partially completed	As expected	Calm	More fatigued	Slightly familiar
+Tausif	WY@ - Brent Faiyaz	Studying	R&B/Soul	Yes	4	1	4	4	3	Late Evening	Completed as planned	Slightly easier than expected	Stressed	Neutral	Somewhat familiar
+Tausif	The Nights - Avicii	Studying	Electronic	Yes	5	2	4	1	1	Early Evening	Partially completed	Much harder than expected	Tired	Neutral	Heard once or twice
+Tausif	No Friends In The Industry - Drake	Studying	Hip-hop/Rap	Yes	5	1	4	2	2	Late Evening	Stopped midway	Slightly harder than expected	Neutral	More distracted	First time listening
+Tausif	OTW - Khalid, 6LACK, Ty Dolla $ign	Commuting	R&B/Soul	Yes	3	4	1	2	3	Late Evening	Mostly completed	As expected	Neutral	Neutral	Slightly familiar
+Tausif	Jhol - Maanu, Annural Khalid	Commuting	Pop	Yes	3	4	1	5	3	Late Evening	Stopped midway	Slightly easier than expected	Tired	More alert	Extremely familiar
+Tausif	Timeless - The Weeknd, Playboi Carti	Commuting	R&B/Soul	Yes	5	5	1	5	4	Late Evening	Completed as planned	Much easier than expected	Neutral	Happy	Very familiar
+Tausif	Timeless - The Weeknd, Playboi Carti	Commuting	R&B/Soul	Yes	4	5	2	3	4	Late Afternoon	Completed as planned	Much easier than expected	Happy	Happy	Extremely familiar
+Tausif	WY@ - Brent Faiyaz	Commuting	R&B/Soul	Yes	4	4	2	4	3	Early Evening	Mostly completed	Slightly harder than expected	Neutral	Happy	Somewhat familiar
+Tausif	Moment Of Your Life (feat. Coco Jones) - Brent Faiyaz	Chores	R&B/Soul	Yes	3	2	2	2	2	Early Morning	Completed as planned	Much harder than expected	Calm	Happy	Extremely familiar
+Tausif	Drugs - 12AM	Chores	R&B/Soul	Yes	3	3	2	5	5	Early Evening	Partially completed	Slightly harder than expected	Neutral	More alert	Somewhat familiar
+Tausif	Superpowers - Daniel Caesar	Chores	R&B/Soul	Yes	2	2	2	4	4	Late Afternoon	Partially completed	Slightly harder than expected	Tired	More motivated	Extremely familiar
+Tausif	SHOOK - H33RA	Chores	R&B/Soul	Yes	3	3	2	5	5	Early Evening	Completed as planned	As expected	Tired	Happy	Slightly familiar
+Tausif	OTW - Khalid, 6LACK, Ty Dolla $ign	Chores	R&B/Soul	Yes	3	2	2	4	4	Early Evening	Mostly completed	Slightly easier than expected	Tired	More relaxed	Slightly familiar
+Tausif	Timeless - The Weeknd, Playboi Carti	Chores	R&B/Soul	Yes	4	3	2	4	4	Early Evening	Completed as planned	Slightly easier than expected	Tired	Neutral	Very familiar
+Tausif	Pistachios - Brent Faiyaz	Chores	R&B/Soul	Yes	4	2	3	3	3	Late Afternoon	Completed as planned	As expected	Neutral	Neutral	Somewhat familiar
+Tausif	Type Shit - Future, Metro Boomin, Travis Scott, Playboi Carti	Exercising	Hip-hop/Rap	Yes	5	5	4	5	4	Early Evening	Partially completed	Much easier than expected	Motivated	Neutral	Very familiar
+Tausif	Timeless - The Weeknd, Playboi Carti	Exercising	R&B/Soul	Yes	5	5	4	5	5	Early Evening	Completed as planned	Slightly harder than expected	Tired	More motivated	Very familiar
+Tausif	Secondhand (feat. Rema) - Don Toliver, Rema	Exercising	Hip-hop/Rap	Yes	4	5	5	4	4	Early Afternoon	Completed as planned	Much easier than expected	Neutral	More motivated	Very familiar
+Tausif	Gimme More - Slowed + Reverb - draken	Exercising	Electronic	Yes	4	5	4	4	2	Early Evening	Completed as planned	Slightly harder than expected	Motivated	Happy	Somewhat familiar
