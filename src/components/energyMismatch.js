@@ -4,7 +4,7 @@
 // and the person comes from the global "Whose Wrapped?" selector.
 import * as Plot from "npm:@observablehq/plot";
 import * as d3 from "npm:d3";
-import {EASY, HARD, INK, MUTED, GRID, SURFACE, PERSON_COLOR, CREDITS, MIN_N, plotStyle, figure} from "./theme.js";
+import {EASY, HARD, INK, MUTED, GRID, SURFACE, PERSON_COLOR, CREDITS, MIN_N, plotStyle, figure, linkKey} from "./theme.js";
 
 const SERIES = ["Easy", "Hard"];
 const MM = [-3, -2, -1, 0, 1, 2, 3];
@@ -73,6 +73,11 @@ export function focusChart(allRows, {person = "Everyone", width = 760, minN = MI
       }))
     ]
   });
+
+  // Linked hover: tag each series' marks (lines, dots, CI rules) by task.
+  for (const t of SERIES) {
+    plot.querySelectorAll(`[stroke="${COLOR[t]}"], [fill="${COLOR[t]}"]`).forEach((e) => e.setAttribute("data-link", linkKey({task: t})));
+  }
 
   return figure({
     title: `${subject}${drops ? "On hard tasks, music more intense than you wanted cuts focus" : "Intense music didn’t clearly cut focus on hard tasks"}`,

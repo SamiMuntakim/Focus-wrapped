@@ -44,6 +44,15 @@ export const CREDITS = {
 
 export const MIN_N = 5;
 
+// Linked hover (dashboard page). Charts tag a mark with what it stands for:
+// el.dataset.link = linkKey({energy: 3, person: "Sami"}) → "energy:3 person:Sami".
+// While one mark is hovered, the dashboard dims every mark in the same
+// dimension that doesn't match. Nothing listens on the story page.
+export const linkKey = (keys) => Object.entries(keys)
+  .filter(([, v]) => v != null && v !== "Everyone")
+  .map(([k, v]) => `${k}:${String(v).replace(/\s+/g, "_")}`).join(" ");
+export const taskOfNeed = (k) => (k <= 2 ? "Easy" : k >= 4 ? "Hard" : "Medium");
+
 export const list = (arr) => (arr.length > 1 ? `${arr.slice(0, -1).join(", ")} and ${arr.at(-1)}` : arr[0] ?? "");
 
 export function el(tag, cls, text) {

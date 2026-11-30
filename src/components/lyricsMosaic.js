@@ -10,7 +10,7 @@
 // outcome colours were re-stepped to pass the validator, and phones get one row
 // per level instead of a sideways scroll.
 import * as d3 from "npm:d3";
-import {INK, MUTED, FAINT, CREDITS, MIN_N, OUTCOME_NAME, OUTCOME_COLOR, bucket, figure, pills, hoverTip, keyItem, el, list} from "./theme.js";
+import {INK, MUTED, FAINT, CREDITS, MIN_N, OUTCOME_NAME, OUTCOME_COLOR, bucket, figure, pills, hoverTip, keyItem, el, list, linkKey, taskOfNeed} from "./theme.js";
 import {LYRICS, PLAIN} from "./lyricsRings.js";
 
 const LEVELS = [1, 2, 3, 4, 5];
@@ -123,6 +123,7 @@ function grid(m, tip, onPick) {
       const s = m.cells.get(`${k}/${lyr}`);
       const b = el("button", "lm-mosaic");
       b.type = "button";
+      b.dataset.link = linkKey({lyrics: lyr, task: taskOfNeed(k)});
       const on = k === pick.need && lyr === pick.lyr;
       b.setAttribute("aria-pressed", String(on));
       if (s.n < MIN_N) b.classList.add("thin");
@@ -192,11 +193,12 @@ function detail(m, person) {
 }
 
 // Dashboard mode (`lock: true`): the dashboard has already filtered the rows, so the
-// controls that repeat a dashboard filter are hidden and set to "all". The story never passes it.
-export function lyricsMosaic(allRows, {person = "Everyone", width = 760, lock = false} = {}) {
+// controls that repeat a dashboard filter are hidden and follow the dashboard instead
+// ("all", or its activity). The story never passes it.
+export function lyricsMosaic(allRows, {person = "Everyone", width = 760, lock = false, activity: dashActivity = null} = {}) {
   const wrap = el("div");
   const render = () => {
-    const act = lock ? "All" : activity;
+    const act = lock ? (ACTS.includes(dashActivity) ? dashActivity : "All") : activity;
     const m = model(allRows, {person, activity: act});
     const controls = el("div", "chart-controls");
     if (!lock) controls.append(pills(ACTS, activity, (v) => { activity = v; render(); }, "Activity", actName));

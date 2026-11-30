@@ -13,7 +13,7 @@
 // songs are hidden and under 10 songs are hollow, per-song means get 95% CIs,
 // and the headline skips Manavpreet's rows (they look templated).
 import * as d3 from "npm:d3";
-import {INK, MUTED, FAINT, GRID, SURFACE, EASY, HARD, MIN_N, PERSON_COLOR, CREDITS, figure, toggle, pills, hoverTip, stat, el} from "./theme.js";
+import {INK, MUTED, FAINT, GRID, SURFACE, EASY, HARD, MIN_N, PERSON_COLOR, CREDITS, figure, toggle, pills, hoverTip, stat, el, linkKey} from "./theme.js";
 
 const MIN_GENRE = 10;
 const ACTS = ["All", "Studying", "Commuting", "Chores", "Relaxing or hobbies", "Socializing", "Exercising"];
@@ -102,7 +102,7 @@ function chart(m, {person, width, tip, onPick}) {
 
   rows.forEach((g, i) => {
     const cy = y(i), sel = g.genre === picked;
-    const row = svg.append("g").attr("class", "gd-row").attr("tabindex", 0).attr("role", "button")
+    const row = svg.append("g").attr("class", "gd-row").attr("data-link", linkKey({genre: g.genre})).attr("tabindex", 0).attr("role", "button")
       .attr("aria-pressed", String(sel)).attr("aria-label", `Show the rating mix for ${g.genre}`).style("cursor", "pointer");
     row.append("rect").attr("x", 0).attr("y", cy - rowH / 2).attr("width", width).attr("height", rowH)
       .attr("rx", 6).attr("fill", sel ? "#1e1e1e" : "transparent");
@@ -132,7 +132,7 @@ function chart(m, {person, width, tip, onPick}) {
       const mark = label === "Easy"
         ? row.append("circle").attr("cx", cx).attr("cy", cy).attr("r", 6)
         : row.append("path").attr("d", `M${cx},${cy - 7.5}L${cx + 7.5},${cy}L${cx},${cy + 7.5}L${cx - 7.5},${cy}Z`);
-      mark.attr("fill", hollow ? SURFACE : color).attr("stroke", color).attr("stroke-width", 2);
+      mark.attr("fill", hollow ? SURFACE : color).attr("stroke", color).attr("stroke-width", 2).attr("data-link", linkKey({task: label}));
       row.append("text").attr("x", cx).attr("y", cy + side * 15).attr("dy", side < 0 ? 0 : "0.7em").attr("text-anchor", "middle")
         .attr("font-size", 10.5).attr("font-weight", 600).attr("fill", color).text(f1(d.mean));
       const hit = row.append("circle").attr("cx", cx).attr("cy", cy).attr("r", 11).attr("fill", "transparent");
@@ -201,11 +201,12 @@ function mix(m, person, tip) {
 }
 
 // Dashboard mode (`lock: true`): the dashboard has already filtered the rows, so the
-// controls that repeat a dashboard filter are hidden and set to "all". The story never passes it.
+// controls that repeat a dashboard filter are hidden and follow the dashboard instead
+// ("all", or its activity). The story never passes it.
 // `genre` / `onGenre`: the dashboard's genre filter, kept in sync with this chart's pick.
-export function genreDemand(allRows, {person = "Everyone", width = 760, lock = false, genre = null, onGenre} = {}) {
+export function genreDemand(allRows, {person = "Everyone", width = 760, lock = false, genre = null, onGenre, activity: dashActivity = null} = {}) {
   const wrap = el("div");
-  if (lock) { activity = "All"; picked = genre; }
+  if (lock) { activity = (ACTS.includes(dashActivity) ? dashActivity : "All"); picked = genre; }
   const render = () => {
     const m = model(allRows, {person, activity, weight});
     m.activity = activity;

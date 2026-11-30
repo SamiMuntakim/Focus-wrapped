@@ -10,7 +10,7 @@
 // decision). Drop endpoints need MIN_N songs (her notebook used 2); faces under
 // MIN_N are greyed. Fill uses the shared "distracted" colour.
 import * as d3 from "npm:d3";
-import {INK, MUTED, FAINT, SURFACE, CREDITS, MIN_N, PEOPLE, PERSON_COLOR, OUTCOME_COLOR, figure, pills, hoverTip, stat, el, list} from "./theme.js";
+import {INK, MUTED, FAINT, SURFACE, CREDITS, MIN_N, PEOPLE, PERSON_COLOR, OUTCOME_COLOR, figure, pills, hoverTip, stat, el, list, linkKey} from "./theme.js";
 
 const LEVELS = [1, 2, 3, 4, 5];
 const LOW = 2; // median focus at or below this = low focus
@@ -86,6 +86,7 @@ function grid(m, person, tip, onPick) {
   const uid = Math.random().toString(36).slice(2);
   for (const r of m) {
     const row = el("div", "ff-row");
+    row.dataset.link = linkKey({person: r.person});
     const who = el("div", "ff-who");
     const name = el("strong");
     name.append(Object.assign(el("i", "dot-i"), {style: `background:${PERSON_COLOR[r.person]}`}), document.createTextNode(r.person));
@@ -100,6 +101,7 @@ function grid(m, person, tip, onPick) {
       }
       const b = el("button", "ff-face");
       b.type = "button";
+      b.dataset.link = linkKey({energy: g.energy});
       if (g.n < MIN_N) b.classList.add("thin");
       if (r.drop && r.drop.includes(g.energy)) b.classList.add("end");
       const on = picked && picked.person === r.person && picked.energy === g.energy;
@@ -141,7 +143,8 @@ function songs(m) {
 }
 
 // Dashboard mode (`lock: true`): the dashboard has already filtered the rows, so the
-// controls that repeat a dashboard filter are hidden and set to "all". The story never passes it.
+// controls that repeat a dashboard filter are hidden and follow the dashboard instead
+// ("all", or its activity). The story never passes it.
 // `onEnergy`: tells the dashboard which energy level was picked.
 export function focusFaces(allRows, {person = "Everyone", width = 760, lock = false, onEnergy} = {}) {
   const wrap = el("div");

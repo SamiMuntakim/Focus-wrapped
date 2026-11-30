@@ -10,7 +10,7 @@
 // gradient became plain ink, and every genre gets a 95% CI and its top
 // contributor in the tooltip (genre is partly confounded with person).
 import * as d3 from "npm:d3";
-import {INK, MUTED, FAINT, GRID, SURFACE, ACCENT, CREDITS, PERSON_COLOR, figure, toggle, pills, hoverTip, stat, el} from "./theme.js";
+import {INK, MUTED, FAINT, GRID, SURFACE, ACCENT, CREDITS, PERSON_COLOR, figure, toggle, pills, hoverTip, stat, el, linkKey} from "./theme.js";
 
 const MIN_GENRE = 10;
 const ACTS = ["Studying", "Commuting", "Chores", "Relaxing or hobbies", "Exercising", "Socializing", "All"];
@@ -86,7 +86,7 @@ function contour(m, width, tip, onPick) {
     .attr("fill", (d) => (d.ok ? (d === best ? INK : MUTED) : FAINT))
     .text((d) => (small ? d.genre.replace("/Rap", "").replace("/Soul", "") : d.genre));
 
-  const dots = svg.append("g").selectAll("g").data(m.ranked).join("g").attr("class", "gc-g")
+  const dots = svg.append("g").selectAll("g").data(m.ranked).join("g").attr("class", "gc-g").attr("data-link", (d) => linkKey({genre: d.genre}))
     .attr("tabindex", 0).attr("role", "button").attr("aria-label", (d) => `${d.genre}, ${f2(d.mean)}`)
     .style("cursor", "pointer").style("outline", "none");
   dots.append("circle").attr("cx", (d) => x(d.angle, radius(d.mean))).attr("cy", (d) => y(d.angle, radius(d.mean)))
@@ -113,6 +113,7 @@ function side(m, person, act, onPick) {
     const li = el("li", d === m.ranked[0] ? "top" : d.ok ? "" : "thin");
     const b = el("button");
     b.type = "button";
+    b.dataset.link = linkKey({genre: d.genre});
     b.setAttribute("aria-pressed", String(picked === d.genre));
     const v = el("span", "v");
     if (d.ok) v.append(el("b", "", f2(d.mean)), document.createTextNode(` · n ${d.n}`));
@@ -143,11 +144,12 @@ function songs(m, person) {
 }
 
 // Dashboard mode (`lock: true`): the dashboard has already filtered the rows, so the
-// controls that repeat a dashboard filter are hidden and set to "all". The story never passes it.
+// controls that repeat a dashboard filter are hidden and follow the dashboard instead
+// ("all", or its activity). The story never passes it.
 // `genre` / `onGenre`: the dashboard's genre filter, kept in sync with this chart's pick.
-export function genreContour(allRows, {person = "Everyone", width = 760, lock = false, genre = null, onGenre} = {}) {
+export function genreContour(allRows, {person = "Everyone", width = 760, lock = false, genre = null, onGenre, activity: dashActivity = null} = {}) {
   const wrap = el("div");
-  if (lock) { activity = "All"; picked = genre; }
+  if (lock) { activity = (ACTS.includes(dashActivity) ? dashActivity : "All"); picked = genre; }
   const render = () => {
     const m = model(allRows, {person, activity, rating});
     if (picked && !m.ranked.some((d) => d.genre === picked)) picked = null;

@@ -13,7 +13,7 @@
 // are greyed, and the outcome colours were re-stepped to pass the validator.
 import * as d3 from "npm:d3";
 import {INK, MUTED, FAINT, GRID, SURFACE, ACCENT, CREDITS, MIN_N, PEOPLE, PERSON_COLOR, OUTCOME_NAME, OUTCOME_COLOR, bucket,
-  figure, pills, hoverTip, el, list, choosePerson} from "./theme.js";
+  figure, pills, hoverTip, el, list, choosePerson, linkKey} from "./theme.js";
 
 const FAMILIAR = ["Very familiar", "Extremely familiar"];
 const LESS = ["First time listening", "Heard once or twice", "Slightly familiar", "Somewhat familiar"];
@@ -91,6 +91,7 @@ function chips(m, person) {
     const [a, b] = m.by.get(p);
     const btn = el("button", "fg-chip");
     btn.type = "button";
+    btn.dataset.link = linkKey({person: p});
     btn.setAttribute("aria-pressed", String(p === person));
     const t = el("strong");
     if (PERSON_COLOR[p]) t.append(Object.assign(el("i", "dot-i"), {style: `background:${PERSON_COLOR[p]}`}));
@@ -120,7 +121,7 @@ function deck(s, j, person, tip, onPick) {
   const arc = d3.arc().padAngle(0.025).cornerRadius(2);
   for (let k = 1; k <= 5; k++) {
     const r = RADII[k - 1], a = s.levels[k - 1];
-    const g = svg.append("g").attr("class", "fg-groove").attr("tabindex", 0).attr("role", "button")
+    const g = svg.append("g").attr("class", "fg-groove").attr("data-link", linkKey({energy: k})).attr("tabindex", 0).attr("role", "button")
       .attr("transform", `translate(${cx},${cy})`)
       .attr("aria-label", `Energy ${k}: ${a.n ? OUTCOME_NAME.map((o, i) => `${o} ${pct(a.counts[i], a.n)}`).join(", ") : "no songs"}, ${a.n} songs`);
     if (!a.n) {
@@ -171,6 +172,7 @@ function deck(s, j, person, tip, onPick) {
     const a = s.levels[k - 1];
     const b = el("button", s.threshold === k ? "cross" : "");
     b.type = "button";
+    b.dataset.link = linkKey({energy: k});
     b.setAttribute("aria-pressed", String(k === energy));
     b.append(document.createTextNode(`E${k}`), el("small", "", `n ${a.n}${a.n && a.n < MIN_N ? "*" : ""}`));
     b.addEventListener("click", () => onPick(k));
@@ -208,7 +210,8 @@ function detail(ss, person) {
 }
 
 // Dashboard mode (`lock: true`): the dashboard has already filtered the rows, so the
-// controls that repeat a dashboard filter are hidden and set to "all". The story never passes it.
+// controls that repeat a dashboard filter are hidden and follow the dashboard instead
+// ("all", or its activity). The story never passes it.
 // `energy` / `onEnergy`: the dashboard's energy filter, kept in sync with this chart's pick.
 export function familiarityGroove(allRows, {person = "Everyone", width = 760, lock = false, energy: pickedEnergy = null, onEnergy} = {}) {
   const wrap = el("div");

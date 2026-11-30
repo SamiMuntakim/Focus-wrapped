@@ -7,7 +7,7 @@
 // groups below MIN_N are hidden, verdicts need a 95% CI that excludes zero,
 // text uses text tokens, and the layout follows the page width.
 import * as d3 from "npm:d3";
-import {INK, MUTED, FAINT, GRID, CREDITS, MIN_N, figure, toggle, stat, hoverTip, keyItem} from "./theme.js";
+import {INK, MUTED, FAINT, GRID, CREDITS, MIN_N, figure, toggle, stat, hoverTip, keyItem, linkKey} from "./theme.js";
 
 // Validated on #121212 (dataviz validator: band, chroma, CVD ΔE 27.5, contrast all pass).
 export const LYRICS = "#e76624";
@@ -166,10 +166,11 @@ function rings({O, info}, width) {
 
     for (const [grp, r0, r1, color] of RINGS) {
       const q = a.g.find((d) => d.grp === grp);
-      g.append("path").attr("d", arc({innerRadius: r0, outerRadius: r1, endAngle: 2 * Math.PI})).attr("fill", GRID);
+      const ring = g.append("g").attr("data-link", linkKey({lyrics: grp === "With lyrics" ? "Yes" : "No"}));
+      ring.append("path").attr("d", arc({innerRadius: r0, outerRadius: r1, endAngle: 2 * Math.PI})).attr("fill", GRID);
       if (!q.ok) continue;
       const f = Math.max(0, Math.min(0.999, O.frac(q.mean)));
-      if (f > 0.004) g.append("path").attr("d", arc({innerRadius: r0, outerRadius: r1, endAngle: 2 * Math.PI * f})).attr("fill", color);
+      if (f > 0.004) ring.append("path").attr("d", arc({innerRadius: r0, outerRadius: r1, endAngle: 2 * Math.PI * f})).attr("fill", color);
     }
 
     // Centre: the gap between the two rings (with lyrics minus without).
@@ -181,7 +182,7 @@ function rings({O, info}, width) {
     text(g, R + 42, 11, 400, MUTED, `needs ${a.need.toFixed(1)}/5 focus`);
     [["With lyrics", LYRICS, 68], ["No lyrics", PLAIN, 88]].forEach(([grp, color, dy]) => {
       const q = a.g.find((d) => d.grp === grp);
-      const r = g.append("g").attr("transform", `translate(0,${R + dy})`);
+      const r = g.append("g").attr("transform", `translate(0,${R + dy})`).attr("data-link", linkKey({lyrics: grp === "With lyrics" ? "Yes" : "No"}));
       r.append("circle").attr("cx", -44).attr("cy", -4.5).attr("r", 4).attr("fill", color);
       text(r, 0, 15, 800, q.ok ? INK : FAINT, q.ok ? O.fmt(q.mean) : "–", -4, "end");
       text(r, 0, 11, 400, MUTED, grp === "With lyrics" ? "with lyrics" : "no lyrics", 2, "start");
