@@ -78,7 +78,7 @@ function face(median, energy, uid) {
   return svg;
 }
 
-function grid(m, person, tip, onPick) {
+function grid(m, person, tip, onPick, onPerson, selectedEnergy = null, dashboardMode = false) {
   const box = el("div", "ff");
   const head = el("div", "ff-head");
   head.append(el("span", "", ""), ...LEVELS.map((e) => el("span", "", e === 1 ? "Energy 1 · calm" : e === 5 ? "5 · intense" : String(e))));
@@ -87,9 +87,16 @@ function grid(m, person, tip, onPick) {
   for (const r of m) {
     const row = el("div", "ff-row");
     row.dataset.link = linkKey({person: r.person});
+    row.classList.toggle("selected-listener", person === r.person);
     const who = el("div", "ff-who");
-    const name = el("strong");
+    const name = el(onPerson ? "button" : "strong", onPerson ? "ff-listener" : "");
     name.append(Object.assign(el("i", "dot-i"), {style: `background:${PERSON_COLOR[r.person]}`}), document.createTextNode(r.person));
+    if (onPerson) {
+      name.type = "button";
+      name.dataset.link = linkKey({person: r.person});
+      name.setAttribute("aria-pressed", String(person === r.person));
+      name.addEventListener("click", () => onPerson(r.person));
+    }
     who.append(name, el("span", r.drop ? "drop" : "", r.n < MIN_N ? `${r.n} songs, too few` : r.drop ? `Drops at ${r.drop[0]} → ${r.drop[1]}` : "No clear drop"));
     row.append(who);
     for (const g of r.groups) {
@@ -104,7 +111,9 @@ function grid(m, person, tip, onPick) {
       b.dataset.link = linkKey({energy: g.energy});
       if (g.n < MIN_N) b.classList.add("thin");
       if (r.drop && r.drop.includes(g.energy)) b.classList.add("end");
-      const on = picked && picked.person === r.person && picked.energy === g.energy;
+      const on = dashboardMode
+        ? selectedEnergy === g.energy
+        : picked && picked.person === r.person && picked.energy === g.energy;
       b.setAttribute("aria-pressed", String(!!on));
       b.setAttribute("aria-label", `${r.person}, energy ${g.energy}: median focus ${g.median}, ${g.n} songs`);
       b.append(face(g.median, g.energy, `ff-${uid}-${r.person}-${g.energy}`),
@@ -146,25 +155,33 @@ function songs(m) {
 // controls that repeat a dashboard filter are hidden and follow the dashboard instead
 // ("all", or its activity). The story never passes it.
 // `onEnergy`: tells the dashboard which energy level was picked.
-export function focusFaces(allRows, {person = "Everyone", width = 760, lock = false, onEnergy} = {}) {
+export function focusFaces(allRows, {person = "Everyone", width = 760, lock = false, energy: selectedEnergy = null, task: dashboardTask = null, onEnergy, onPerson} = {}) {
   const wrap = el("div");
   if (lock) { task = "All tasks"; lyr = "Any lyrics"; }
   const render = () => {
-    const m = model(allRows, {person, task, lyr});
+    const m = model(allRows, {person: lock ? "Everyone" : person, task, lyr});
     const controls = el("div", "chart-controls");
     if (!lock) controls.append(pills(Object.keys(TASKS), task, (v) => { task = v; picked = null; render(); }, "Task"),
       pills(Object.keys(LYR), lyr, (v) => { lyr = v; picked = null; render(); }, "Lyrics"));
     const plot = el("div");
     const tip = hoverTip(plot);
-    plot.prepend(grid(m, person, tip, (p) => { picked = p; if (onEnergy) onEnergy(p.energy); else render(); }));
+    plot.prepend(grid(m, person, tip, (p) => { picked = p; if (onEnergy) onEnergy(p.energy); else render(); },
+      lock ? (p) => { picked = null; onPerson?.(p); } : null, lock ? selectedEnergy : null, lock));
     plot.append(songs(m));
+    const sessions = m.reduce((n, listener) => n + listener.n, 0);
     wrap.replaceChildren(figure({
-      title: headline(m, person, task),
-      sub: "Each face is the median focus rating at that song energy. More fill and a deeper frown mean weaker focus.",
+      title: lock ? "When does song energy affect focus?" : headline(m, person, task),
+      sub: lock
+        ? sessions
+          ? `${sessions} sessions across ${m.length} listeners match the filters. Select a listener name to filter the other charts, or an energy level to filter them by perceived song energy.`
+          : "No sessions match these filters. All listener rows and energy levels remain available."
+        : "Each face is the median focus rating at that song energy. More fill and a deeper frown mean weaker focus.",
       controls,
       plot,
       credit: CREDITS.q4a,
-      note: `A drop is the last energy where median focus is above ${LOW}, followed by the first where it is ${LOW} or below; both need at least ${MIN_N} songs (outlined). Greyed faces have under ${MIN_N} songs; dashed boxes have none. “Hard tasks” = focus required 4–5, without Exercise. Manavpreet’s ratings look templated, so his row isn’t used for the headline. Hover or focus a face for exact values.`
+      note: lock
+        ? `A drop is the last energy where median focus is above ${LOW}, followed by the first where it is ${LOW} or below; both need at least ${MIN_N} songs. Greyed faces have under ${MIN_N} songs; dashed boxes have none.${dashboardTask ? ` Current Task filter: ${dashboardTask}.` : ""} Manavpreet’s ratings look templated, so his row isn’t used for the takeaway. Hover or focus a face for exact values.`
+        : `A drop is the last energy where median focus is above ${LOW}, followed by the first where it is ${LOW} or below; both need at least ${MIN_N} songs (outlined). Greyed faces have under ${MIN_N} songs; dashed boxes have none. “Hard tasks” = focus required 4–5, without Exercise. Manavpreet’s ratings look templated, so his row isn’t used for the headline. Hover or focus a face for exact values.`
     }));
   };
   render();

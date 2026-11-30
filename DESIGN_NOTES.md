@@ -94,3 +94,11 @@ All eight slots are filled. `src/components/charts.js` is the registry; an empti
 - **Pin to compare:** any chart (up to 3) moves into a Compare strip above the grid at full size, side by side; its slot shows a dashed "pinned in Compare" stub. Pinning a fourth replaces the oldest. Pins persist per browser and are not cleared by Reset (Reset is for filters).
 - **Expand:** opens the chart full size (up to 1100px) in a modal `<dialog>` with every control and note. Clicking a genre or an energy level inside it still filters the page (the dialog redraws on each render). Esc or the backdrop closes it, and focus returns to the Expand button.
 - Filters, linked hover and click-to-filter work the same in all three layouts, in Compare and in Expand.
+
+## Dashboard revision (Nov 30)
+- The earlier dashboard layout above is historical. The current `/dashboard` has four coordinated charts only, in this order: q2a energy mismatch, q3b genre demand, q1b lyrics mosaic, q4a focus faces.
+- The grid is 60/40 on desktop, with q2a and q1b in the wide column, and stacks on narrow screens. Chart renderers receive the measured panel width.
+- Listener, Activity, Task and Lyrics filters share one state; active selections, matching session count and Reset are shown in the filter bar.
+- Task is intentionally skipped by q2a and q3b so Easy/Hard remain compared. Genre is skipped by q3b so its genre rows remain selectable. Task is applied to q1b because its columns represent focus-required levels; its dashboard presentation uses paired 100% stacked bars, while the story keeps the original mosaics.
+- q4a keeps every listener row and energy level visible; clicking a listener filters other views, and clicking an energy level filters other views by played energy. q2a still plots played energy minus wanted energy.
+- Linked hover and chart selections reuse `data-link`, `linkKey()`, and the existing genre/energy callbacks. Empty groups show no-data messaging rather than a zero-valued takeaway.

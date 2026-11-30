@@ -152,6 +152,68 @@ function grid(m, tip, onPick) {
   return g;
 }
 
+function stackedBars(m, tip, onPick) {
+  const wrap = el("div", "lm-bars");
+  for (const need of LEVELS) {
+    const level = el("section", "lm-bar-level");
+    const title = el("h4", "lm-bar-level-title", `Focus required ${need} · ${LEVEL_NAME[need - 1]}`);
+    level.append(title);
+    for (const [lyrics, name, color] of GROUPS) {
+      const s = m.cells.get(`${need}/${lyrics}`);
+      const selected = need === pick.need && lyrics === pick.lyr;
+      const row = el("button", "lm-bar-choice");
+      row.type = "button";
+      row.dataset.link = linkKey({lyrics, task: taskOfNeed(need)});
+      row.setAttribute("aria-pressed", String(selected));
+      row.setAttribute("aria-label", `Focus required ${need}, ${name}, ${s.n} sessions`);
+      const head = el("span", "lm-bar-head");
+      const label = el("span", "lm-name");
+      label.append(Object.assign(el("i"), {style: `background:${color}`}), document.createTextNode(name));
+      head.append(label, el("span", "lm-n", `n ${s.n}`));
+      row.append(head);
+
+      const bar = el("span", "lm-bar");
+      if (s.n) {
+        s.counts.forEach((count, i) => {
+          if (!count) return;
+          const segment = el("span", `lm-bar-seg outcome-${i}`);
+          segment.style.flexGrow = String(count);
+          const percent = `${Math.round((count / s.n) * 100)}%`;
+          const rowsTip = OUTCOME_NAME.map((outcome, j) => [
+            outcome,
+            `${Math.round((s.share[j] ?? 0) * 100)}% (${s.counts[j]} of ${s.n})`
+          ]);
+          const show = () => tip.show(segment, `Focus required ${need} · ${name.toLowerCase()}`, rowsTip);
+          segment.setAttribute("aria-label", `${OUTCOME_NAME[i]} ${percent}, ${count} of ${s.n} sessions`);
+          segment.addEventListener("pointerenter", show);
+          segment.addEventListener("focus", show);
+          segment.addEventListener("pointerleave", () => tip.hide());
+          segment.addEventListener("blur", () => tip.hide());
+          bar.append(segment);
+        });
+      } else {
+        bar.classList.add("empty");
+        bar.append(el("span", "lm-bar-empty", "No sessions"));
+      }
+      row.append(bar);
+      row.addEventListener("pointerenter", () => {
+        if (s.n) tip.show(row, `Focus required ${need} · ${name.toLowerCase()}`,
+          OUTCOME_NAME.map((outcome, i) => [outcome, `${Math.round((s.share[i] ?? 0) * 100)}% (${s.counts[i]} of ${s.n})`]));
+      });
+      row.addEventListener("pointerleave", () => tip.hide());
+      row.addEventListener("focus", () => {
+        if (s.n) tip.show(row, `Focus required ${need} · ${name.toLowerCase()}`,
+          OUTCOME_NAME.map((outcome, i) => [outcome, `${Math.round((s.share[i] ?? 0) * 100)}% (${s.counts[i]} of ${s.n})`]));
+      });
+      row.addEventListener("blur", () => tip.hide());
+      row.addEventListener("click", () => onPick(need, lyrics));
+      level.append(row);
+    }
+    wrap.append(level);
+  }
+  return wrap;
+}
+
 function detail(m, person) {
   const i = Math.max(0, OUT_OPTS.indexOf(outcome) - 1);
   const box = el("div", "lm-detail");
@@ -212,22 +274,38 @@ export function lyricsMosaic(allRows, {person = "Everyone", width = 760, lock = 
 
     const plot = el("div", "lm");
     const tip = hoverTip(plot);
-    plot.prepend(grid(m, tip, (k, lyr) => { pick = {need: k, lyr}; render(); }));
+    plot.prepend(lock
+      ? stackedBars(m, tip, (k, lyr) => { pick = {need: k, lyr}; render(); })
+      : grid(m, tip, (k, lyr) => { pick = {need: k, lyr}; render(); }));
     const axis = el("div", "lm-axis");
     axis.append(el("span", "", "← Less focus required"), el("span", "", "More focus required →"));
     plot.insertBefore(axis, plot.lastChild);
     plot.append(detail(m, person));
 
-    const everyone = person === "Everyone" ? ` Everyone: only people who logged both kinds of song (${list(m.people)}).` : "";
+    const everyone = person === "Everyone"
+      ? m.people.length
+        ? ` Everyone: only people who logged both kinds of song (${list(m.people)}).`
+        : " Everyone: no listener in this selection logged both lyrics types, so a within-person comparison isn’t available."
+      : "";
     const g = m.hardGap;
     const ci = g ? ` Hard tasks (focus required 4–5): gap ${Math.round(g.d * 100)} points, 95% CI ${Math.round(g.lo * 100)} to ${Math.round(g.hi * 100)}.` : "";
     wrap.replaceChildren(figure({
-      title: headline(m, person, act),
-      sub: subline(m, person),
+      title: lock ? "Do lyrics affect focus?" : headline(m, person, act),
+      sub: lock
+        ? allRows.length
+          ? m.rows.length
+            ? `${allRows.length} sessions match the filters; ${m.rows.length} eligible sessions are shown. Both lyric groups remain visible at every focus-required level; Task narrows the sessions without hiding the lyrics comparison.`
+            : person === "Everyone" && !m.people.length
+              ? `${allRows.length} sessions match the filters, but no listener logged both lyrics types in this selection. The within-person comparison can’t be calculated.`
+              : `${allRows.length} sessions match the filters, but none have a usable lyrics rating for this view.`
+          : "No sessions match these filters. Both lyric groups and the focus-required scale remain visible."
+        : subline(m, person),
       controls: ctl,
       plot,
       credit: CREDITS.q1b,
-      note: `Each mosaic is 100 tiles of percentage, not 100 songs. Focus 1–2 = distracted, 3 = no effect, 4–5 = helped. Greyed mosaics have under ${MIN_N} songs.${ci}${everyone} Exercise and “unsure” lyrics are left out. Hover or focus a mosaic for counts; select one for its songs.`
+      note: lock
+        ? `Bars show the share of focus ratings in each outcome, with session counts in the tooltips. Focus 1–2 = distracted, 3 = no effect, 4–5 = helped. Exercise and “unsure” lyrics are left out.`
+        : `Each mosaic is 100 tiles of percentage, not 100 songs. Focus 1–2 = distracted, 3 = no effect, 4–5 = helped. Greyed mosaics have under ${MIN_N} songs.${ci}${everyone} Exercise and “unsure” lyrics are left out. Hover or focus a mosaic for counts; select one for its songs.`
     }));
   };
   render();

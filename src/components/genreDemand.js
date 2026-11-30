@@ -13,7 +13,7 @@
 // songs are hidden and under 10 songs are hollow, per-song means get 95% CIs,
 // and the headline skips Manavpreet's rows (they look templated).
 import * as d3 from "npm:d3";
-import {INK, MUTED, FAINT, GRID, SURFACE, EASY, HARD, MIN_N, PERSON_COLOR, CREDITS, figure, toggle, pills, hoverTip, stat, el, linkKey} from "./theme.js";
+import {INK, MUTED, FAINT, GRID, SURFACE, EASY, HARD, ACCENT, MIN_N, PERSON_COLOR, CREDITS, figure, toggle, pills, hoverTip, stat, el, linkKey} from "./theme.js";
 
 const MIN_GENRE = 10;
 const ACTS = ["All", "Studying", "Commuting", "Chores", "Relaxing or hobbies", "Socializing", "Exercising"];
@@ -75,7 +75,7 @@ function headline(allRows, person, act) {
 function chart(m, {person, width, tip, onPick}) {
   const narrow = width < 560;
   const hardColor = person === "Everyone" ? HARD : PERSON_COLOR[person];
-  const labelW = narrow ? 92 : 132, countW = narrow ? 0 : 150, padR = narrow ? 16 : 24;
+  const labelW = narrow ? 88 : 132, countW = narrow ? 0 : 150, padR = narrow ? 12 : 24;
   const rowH = 48, top = 44, rows = m.stats;
   const H = top + rows.length * rowH + 36;
   const x = d3.scaleLinear().domain([1, 5]).range([labelW + 12, width - countW - padR]);
@@ -105,7 +105,8 @@ function chart(m, {person, width, tip, onPick}) {
     const row = svg.append("g").attr("class", "gd-row").attr("data-link", linkKey({genre: g.genre})).attr("tabindex", 0).attr("role", "button")
       .attr("aria-pressed", String(sel)).attr("aria-label", `Show the rating mix for ${g.genre}`).style("cursor", "pointer");
     row.append("rect").attr("x", 0).attr("y", cy - rowH / 2).attr("width", width).attr("height", rowH)
-      .attr("rx", 6).attr("fill", sel ? "#1e1e1e" : "transparent");
+      .attr("rx", 6).attr("fill", sel ? ACCENT : "transparent").attr("fill-opacity", sel ? 0.14 : 1)
+      .attr("stroke", sel ? ACCENT : "none");
     row.append("text").attr("x", labelW).attr("y", cy).attr("dy", "0.35em").attr("text-anchor", "end")
       .attr("font-size", narrow ? 12 : 13.5).attr("font-weight", sel ? 700 : 400)
       .attr("fill", solid(g.hard, person) || solid(g.easy, person) ? INK : FAINT)
@@ -146,8 +147,8 @@ function chart(m, {person, width, tip, onPick}) {
         .on("pointerleave", () => tip.hide());
     });
     row.on("focus", () => tip.show(row.node().querySelector("text"), g.genre, [
-      ["Easy", show(e) ? `${f2(e.mean)} · ${e.n} songs` : `${e.n} songs, too few`],
-      ["Hard", show(h) ? `${f2(h.mean)} · ${h.n} songs` : `${h.n} songs, too few`]
+      ["Easy", show(e) ? `${f2(e.mean)} (95% CI ${f1(e.lo)}–${f1(e.hi)}), ${e.n} songs` : `${e.n} songs, too few`],
+      ["Hard", show(h) ? `${f2(h.mean)} (95% CI ${f1(h.lo)}–${f1(h.hi)}), ${h.n} songs` : `${h.n} songs, too few`]
     ])).on("blur", () => tip.hide());
   });
   return svg.node();
@@ -204,7 +205,7 @@ function mix(m, person, tip) {
 // controls that repeat a dashboard filter are hidden and follow the dashboard instead
 // ("all", or its activity). The story never passes it.
 // `genre` / `onGenre`: the dashboard's genre filter, kept in sync with this chart's pick.
-export function genreDemand(allRows, {person = "Everyone", width = 760, lock = false, genre = null, onGenre, activity: dashActivity = null} = {}) {
+export function genreDemand(allRows, {person = "Everyone", width = 760, lock = false, genre = null, onGenre, activity: dashActivity = null, task: selectedTask = null} = {}) {
   const wrap = el("div");
   if (lock) { activity = (ACTS.includes(dashActivity) ? dashActivity : "All"); picked = genre; }
   const render = () => {
@@ -215,7 +216,7 @@ export function genreDemand(allRows, {person = "Everyone", width = 760, lock = f
       const va = a[sortKey].n >= MIN_N ? a[sortKey].mean : -1, vb = b[sortKey].n >= MIN_N ? b[sortKey].mean : -1;
       return d3.descending(va, vb) || d3.ascending(a.genre, b.genre);
     });
-    if (!picked || !m.stats.some((d) => d.genre === picked)) picked = m.stats[0]?.genre ?? null;
+    if (!lock && (!picked || !m.stats.some((d) => d.genre === picked))) picked = m.stats[0]?.genre ?? null;
 
     const c1 = el("div", "chart-controls");
     if (!lock) c1.append(pills(ACTS, activity, (v) => { activity = v; render(); }, "Activity", actName));
@@ -227,13 +228,15 @@ export function genreDemand(allRows, {person = "Everyone", width = 760, lock = f
 
     const plot = el("div");
     const tip = hoverTip(plot);
-    plot.prepend(chart(m, {person, width: Math.max(320, Math.min(width, 900)), tip, onPick: (g) => { picked = g; if (onGenre) onGenre(g); else render(); }}));
+    plot.prepend(chart(m, {person, width: Math.max(240, Math.min(width, 900)), tip, onPick: (g) => { picked = g; if (onGenre) onGenre(g); else render(); }}));
     plot.append(mix(m, person, tip));
 
     const perListener = person === "Everyone" && weight === WEIGHTS[1];
     wrap.replaceChildren(figure({
-      title: headline(allRows, person, activity),
-      sub: `Grey dot = easy tasks (focus required 1–2), ${person === "Everyone" ? "white" : person + "’s"} diamond = hard tasks (4–5). Select a genre for its rating mix.`,
+      title: lock ? "Which genres help focus?" : headline(allRows, person, activity),
+      sub: lock
+        ? `${headline(allRows, person, activity)}. Grey dots are Easy and diamonds are Hard. Task filtering is intentionally skipped here so both groups stay visible${selectedTask ? ` (Task filter: ${selectedTask})` : ""}.`
+        : `Grey dot = easy tasks (focus required 1–2), ${person === "Everyone" ? "white" : person + "’s"} diamond = hard tasks (4–5). Select a genre for its rating mix.`,
       controls: ctl,
       plot,
       credit: CREDITS.q3b,
