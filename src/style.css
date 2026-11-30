@@ -186,6 +186,127 @@ figure.chart svg { overflow: visible; }
 .e-chip-val span { font-size: 13px; font-weight: 400; color: var(--muted); }
 .e-chip-n { font-size: 11.5px; color: var(--faint); }
 
+/* Shared panel look for the Tausif / Ishika ports */
+.panel { background: #1a1a1a; border-radius: 8px; padding: 14px 16px; }
+.dot-i, .lm-name i, .lm-m-lab i, .lm-rate i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+button.tile-btn, .lm-mosaic, .ff-face, .gc-rank button, .fg-key button, .fg-chip {
+  font: inherit; color: var(--ink); background: #1a1a1a; border: 1px solid var(--line); border-radius: 8px; cursor: pointer;
+}
+.lm-mosaic:focus-visible, .ff-face:focus-visible, .gc-rank button:focus-visible, .fg-key button:focus-visible, .fg-chip:focus-visible, .fg-groove:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* Q1 chart 2: lyrics mosaics */
+.lm { margin-top: 12px; }
+.lm-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.lm-col { display: grid; gap: 8px; align-content: start; padding: 8px; border-radius: 8px; border: 1px solid transparent; }
+.lm-col.on { border-color: var(--line); }
+.lm-level { text-align: center; }
+.lm-level strong { display: block; font: 800 22px/1.1 var(--display); }
+.lm-level span { font-size: 11px; color: var(--muted); }
+.lm-mosaic { padding: 7px; text-align: left; width: 100%; }
+.lm-mosaic[aria-pressed="true"] { border: 2px solid var(--ink); padding: 6px; }
+.lm-mosaic.thin .lm-tiles { opacity: 0.35; }
+.lm-group { display: flex; justify-content: space-between; gap: 4px; flex-wrap: wrap; font-size: 11px; font-weight: 700; }
+.lm-name { display: inline-flex; align-items: center; gap: 5px; }
+.lm-n { color: var(--muted); font-weight: 400; }
+.lm-tiles { display: block; width: 100%; max-width: 140px; margin: 7px auto; }
+.lm-pcts { display: flex; justify-content: space-between; gap: 3px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lm-pcts .bad { color: var(--ink); font-weight: 700; }
+.lm-axis { display: flex; justify-content: space-between; font-size: 12px; color: var(--faint); margin: 6px 8px 12px; }
+.lm-detail { background: #1a1a1a; border-radius: 8px; padding: 14px 16px; }
+.lm-d-title { font-weight: 800; font-size: 15px; margin: 0 0 8px; }
+.lm-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.lm-metric { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.lm-m-lab { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.lm-m-val { font: 800 26px var(--body); font-variant-numeric: tabular-nums; }
+.lm-m-n { font-size: 12px; color: var(--faint); margin: 6px 0 0; }
+.lm-dist { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+.lm-rate { border: 1px solid var(--line); border-radius: 6px; padding: 6px 4px; text-align: center; font-size: 11px; color: var(--muted); }
+.lm-rate b { display: block; font-size: 16px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.lm-rate i { margin-bottom: 2px; }
+.lm-songs { list-style: none; padding: 0; margin: 6px 0 0; font-size: 13px; }
+.lm-songs li, .ff-songs li, .fg-songs li, .gc-songs li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--grid); }
+.lm-songs li span:first-child, .ff-songs li span:first-child, .fg-songs li span:first-child, .gc-songs li span:first-child { overflow-wrap: anywhere; }
+.lm-f, .ff-songs .f, .fg-songs .f, .gc-songs .f { color: var(--muted); flex: none; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .lm-grid { grid-template-columns: 1fr; gap: 4px; }
+  .lm-col { grid-template-columns: 52px 1fr 1fr; align-items: center; padding: 4px; }
+  .lm-tiles { max-width: 110px; }
+  .lm-axis { display: none; }
+}
+
+/* Q3 chart 1: genre focus contour */
+.gc { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; margin-top: 8px; }
+.gc-svg { flex: 1 1 340px; max-width: 560px; }
+.gc-side { flex: 1 1 220px; min-width: 0; }
+.gc-side-title { font-weight: 800; font-size: 15px; margin: 0 0 6px; }
+.gc-rank { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.gc-rank button { width: 100%; display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; text-align: left; font-size: 13px; }
+.gc-rank button[aria-pressed="true"] { border-color: var(--ink); }
+.gc-rank .v { font-variant-numeric: tabular-nums; color: var(--muted); }
+.gc-rank .v b { color: var(--ink); }
+.gc-rank .top .g::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #ffb000; margin-right: 6px; }
+.gc-rank .thin button { color: var(--faint); cursor: default; }
+.gc-songs { list-style: none; padding: 0; margin: 6px 0 0; font-size: 13px; max-height: 220px; overflow: auto; }
+.gc-detail { margin-top: 12px; }
+.gc-g:focus-visible circle { stroke: var(--ink); stroke-width: 2; }
+
+/* Q4 chart 1: focus faces */
+.ff { display: grid; gap: 10px; margin-top: 12px; }
+.ff-row { display: grid; grid-template-columns: 120px repeat(5, minmax(0, 1fr)); gap: 8px; align-items: stretch; }
+.ff-who { display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.ff-who strong { display: flex; align-items: center; gap: 6px; font-size: 15px; }
+.ff-who span { font-size: 12px; color: var(--muted); }
+.ff-who span.drop { color: var(--ink); font-weight: 700; }
+.ff-face { padding: 6px 4px 8px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+.ff-face svg { width: 100%; max-width: 84px; display: block; }
+.ff-face .e { font-size: 11px; color: var(--muted); }
+.ff-face .m { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ff-face .n { font-size: 11px; color: var(--faint); }
+.ff-face.thin svg { opacity: 0.3; }
+.ff-face.empty { border-style: dashed; background: transparent; cursor: default; justify-content: center; }
+.ff-face.end { border: 2px solid #ffb000; padding: 5px 3px 7px; }
+.ff-face[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
+.ff-head { display: grid; grid-template-columns: 120px repeat(5, minmax(0, 1fr)); gap: 8px; font-size: 12px; color: var(--faint); text-align: center; }
+.ff-songs { list-style: none; padding: 0; margin: 6px 0 0; font-size: 13px; max-height: 220px; overflow: auto; }
+@media (max-width: 640px) {
+  .ff-row, .ff-head { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .ff-who { grid-column: 1 / -1; flex-direction: row; align-items: baseline; gap: 10px; margin-top: 6px; }
+  .ff-head span:first-child { display: none; }
+  .ff-face .e { display: none; }
+}
+
+/* Q4 chart 2: familiarity grooves */
+.fg { margin-top: 12px; display: grid; gap: 12px; }
+.fg-chips { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.fg-chip { padding: 8px; text-align: left; min-width: 0; }
+.fg-chip strong { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.fg-chip small { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; }
+.fg-chip small.has { color: var(--ink); }
+.fg-chip[aria-pressed="true"] { border-color: var(--ink); background: #242424; }
+.fg-decks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.fg-deck { background: #1a1a1a; border-radius: 8px; padding: 14px; min-width: 0; }
+.fg-deck-title { font-weight: 800; font-size: 16px; margin: 0; }
+.fg-deck-sub { font-size: 12px; color: var(--muted); margin: 2px 0 6px; }
+.fg-deck svg { display: block; width: 100%; max-width: 380px; margin: 0 auto; }
+.fg-groove { cursor: pointer; outline: none; }
+.fg-read { margin-top: 6px; font-size: 13px; color: var(--muted); }
+.fg-read strong { display: block; color: var(--ink); font-size: 16px; }
+.fg-key { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: 8px; }
+.fg-key button { padding: 5px 2px; text-align: center; font-size: 12px; }
+.fg-key button small { display: block; font-size: 10px; color: var(--faint); }
+.fg-key button[aria-pressed="true"] { border-color: var(--ink); background: #242424; }
+.fg-key button.cross { border-color: #ffb000; }
+.fg-detail { background: #1a1a1a; border-radius: 8px; padding: 14px 16px; }
+.fg-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+.fg-res { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-width: 0; }
+.fg-res .t { font-size: 12px; color: var(--muted); }
+.fg-res .v { font: 800 24px var(--body); font-variant-numeric: tabular-nums; }
+.fg-res details { font-size: 12px; margin-top: 6px; }
+.fg-res summary { cursor: pointer; color: var(--muted); }
+.fg-songs { list-style: none; padding: 0; margin: 4px 0 0; max-height: 200px; overflow: auto; }
+@media (max-width: 760px) { .fg-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .fg-decks, .fg-detail-grid { grid-template-columns: 1fr; } }
+
 /* ---------- placeholder slots ---------- */
 .slot {
   border: 1.5px dashed var(--line); border-radius: 8px; padding: 32px 24px;

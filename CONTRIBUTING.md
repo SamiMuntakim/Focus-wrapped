@@ -1,14 +1,12 @@
 # Adding your chart to Focus Wrapped
 
-Each research question has two chart slots. Five slots are still placeholders:
+Each research question has two chart slots. One slot is still a placeholder:
 
 | Slot | Question |
 |---|---|
-| `q1b` | Q1 Lyrics and cognitive load (chart 2; `q1a` is done) |
-| `q3a`, `q3b` | Q3 Genre by task type |
-| `q4a`, `q4b` | Q4 Individual thresholds |
+| `q3b` | Q3 Genre by task type (chart 2; `q3a` is done) |
 
-Each placeholder on the live page shows what the data says for that question.
+The placeholder on the live page shows what the data says for that question.
 
 ## Run it locally
 You need Node 18 or later.

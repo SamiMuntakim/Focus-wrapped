@@ -21,19 +21,53 @@ export const SURFACE = "#121212";
 export const EASY = "#8a8f98";
 export const HARD = "#f2f2f2";
 
+// Focus outcome buckets (ratings 1–2 / 3 / 4–5), used by Tausif's and Ishika's
+// charts. Distracted/helped validated on #121212 (dataviz validator: band,
+// chroma, CVD ΔE 10.9, normal ΔE 27.7, contrast all pass); grey is the neutral.
+export const OUTCOME_NAME = ["Distracted", "No effect", "Helped focus"];
+export const OUTCOME_COLOR = ["#c95f8f", "#6b6b6b", "#6aa33a"];
+export const bucket = (d) => (d.focus <= 2 ? 0 : d.focus === 3 ? 1 : 2);
+// One accent for "the notable mark" (a tipping point, the top genre). Not identity.
+export const ACCENT = "#ffb000";
+
 // Chart authorship. Fill in names before submitting.
 export const CREDITS = {
   q1a: "Sneegha",
-  q1b: "Team member",
+  q1b: "Tausif",
   q2a: "Sami",
   q2b: "Sneegha",
-  q3a: "Team member",
+  q3a: "Ishika",
   q3b: "Team member",
-  q4a: "Team member",
-  q4b: "Team member"
+  q4a: "Ishika",
+  q4b: "Tausif"
 };
 
 export const MIN_N = 5;
+
+export const list = (arr) => (arr.length > 1 ? `${arr.slice(0, -1).join(", ")} and ${arr.at(-1)}` : arr[0] ?? "");
+
+export function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+// Wrapping pill toggle (same radio group as toggle(), pill-styled).
+export function pills(options, value, onChange, label, names = (o) => o) {
+  const t = toggle(options, value, onChange, label);
+  t.classList.add("pills");
+  t.querySelectorAll("label").forEach((l, i) => { l.lastChild.textContent = names(options[i]); });
+  return t;
+}
+
+// Set the global "Whose Wrapped?" selector from inside a chart.
+export function choosePerson(p) {
+  const sel = document.getElementById("whose");
+  if (!sel || sel.value === p) return;
+  sel.value = p;
+  sel.dispatchEvent(new Event("input", {bubbles: true}));
+}
 
 // Mean with a normal-approximation 95% CI, clamped to the scale (1–5 by
 // default; pass [0, 1] for shares). `se` is the standard error.
