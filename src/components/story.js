@@ -28,7 +28,11 @@ export function topbar(picker) {
   lab.htmlFor = picker.id;
   lab.textContent = "Whose Wrapped?";
   pick.append(lab, picker);
-  bar.append(brand, nav, pick);
+  const dash = document.createElement("a");
+  dash.className = "toplink";
+  dash.href = "./dashboard";
+  dash.textContent = "Dashboard";
+  bar.append(brand, nav, dash, pick);
 
   requestAnimationFrame(() => {
     const screens = [...document.querySelectorAll("section.screen")];

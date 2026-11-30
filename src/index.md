@@ -77,6 +77,7 @@ const slot = (id) => resize((width) => renderSlot(id, rows, {person, width}));
   <div class="inner">
     <h2 class="closing-title">${person === "Everyone" ? "Our Focus Wrapped" : `${person}’s Focus Wrapped`}</h2>
     ${closingCards(rows, {person})}
+    <p class="cta-row"><a class="cta" href="./dashboard">Mix your own Wrapped: every chart on one screen →</a></p>
     <div class="footnotes">
       <p>All ratings are self-reported at the moment of listening, so the dashboard shows what focus is linked to, not what causes it. Every song had music playing; there is no silent baseline.</p>
       <p>Exercise is excluded from hard-task analysis: workouts were sometimes rated as high-focus, but they demand physical, not cognitive, focus.</p>    </div>

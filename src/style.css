@@ -1,5 +1,6 @@
 @import url("observablehq:default.css");
 @import url("observablehq:theme-near-midnight.css");
+@import url("./dashboard.css");
 
 :root {
   --surface: #121212;

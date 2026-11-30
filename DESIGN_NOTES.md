@@ -72,3 +72,13 @@ Running log of design and implementation decisions, for the final report.
 
 ## Placeholder slots
 All eight slots are filled. `src/components/charts.js` is the registry; an emptied slot falls back to a dashed placeholder. CONTRIBUTING.md is the plug-in contract.
+
+## Dashboard page (src/dashboard.md, src/components/dashboard.js)
+- Inspired by the prof's WEST example (one screen, coordinated views, linked highlighting). The story stays as is; the dashboard is a second page linked from the top bar and the closing screen.
+- **Layout:** filter rail (sticky on desktop, stacks on phones), a headline that rewrites itself from the current filters, active-filter chips with the song count, a KPI strip, four tiles in a 2×2 grid (one per chapter, header band in that chapter's colour), then Top Tracks.
+- **Crossfilter:** one shared state. Every tile is filtered by every active filter except its own dimension, so it keeps showing the alternatives and highlights the current pick. Clicking a mark sets that filter page-wide: activity row and lyrics dot (A), energy-mismatch bar (B), genre row, task column or cell (C), person line and energy level (D). Hovering a person (rail, line, legend, single-listener track) dims everyone else in every view.
+- **Measure toggle** (focus / % helped / % distracted / fit) changes all tiles at once. Brighter in the heatmap always means better, so "% distracted" is flipped.
+- **Small-n rules:** marks need MIN_N (5) songs; tile titles only name a winner from groups of 10 or more and never "Other"; the headline needs 15 or more, falling back to the best energy level, then to a "not enough songs" message.
+- Tile A's Everyone view leaves out Manavpreet (no instrumental songs), the same confound handling as the story.
+- Colours reuse validated tokens: person colours, lyrics orange/blue, wanted/played pair, ACCENT for the best bar. The heatmap is one hue (the intro indigo), dark to light.
+- Presets ("Hard tasks", "Hard, no lyrics", "Easy tasks") and Shuffle (a random mix with at least 40 songs) keep the current person and measure.
