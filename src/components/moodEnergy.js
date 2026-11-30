@@ -3,8 +3,8 @@
 // activity, see the most common mood before and after listening, then compare
 // the energy people wanted with the energy of the songs they played.
 // House-rule changes: rows come from the shared loader, the person comes from
-// the global "Whose Wrapped?" selector, emoji faces became mood words (the
-// dashboard uses no emoji), wanted/played get 95% CIs and a tooltip, text uses
+// the global "Whose Wrapped?" selector, her emoji faces are kept with the mood
+// word under them, wanted/played get 95% CIs and a tooltip, text uses
 // text tokens, and the focus comparison shows songs close to vs far from the
 // wanted energy side by side (her notebook computed both, showed one).
 import * as d3 from "npm:d3";
@@ -37,9 +37,17 @@ function el(tag, cls, text) {
   return e;
 }
 
+// Sneegha's emoji faces, as in her notebook.
+const BEFORE = {Neutral: "😐", Tired: "😴", Stressed: "😫", Calm: "🙂", Anxious: "😟", Happy: "😄", Motivated: "💪", Sad: "😢"};
+const AFTER = {"More relaxed": "😌", Happy: "😄", Calm: "🙂", "More alert": "🧐", "More motivated": "💪", Neutral: "😐",
+  "More distracted": "😵", Stressed: "😫", "More fatigued": "🥱", Sad: "😢", Anxious: "😟"};
+const emoji = (mood) => BEFORE[mood] ?? AFTER[mood] ?? "";
+
 function moodFace(cap, mood, p) {
   const box = el("div", "mood-face");
-  box.append(el("div", "mood-cap", cap), el("div", "mood-word", mood), el("div", "mood-pct", `${pct(p)} of songs`));
+  const face = el("div", "mood-emoji", emoji(mood));
+  face.setAttribute("aria-hidden", "true");
+  box.append(el("div", "mood-cap", cap), face, el("div", "mood-word", mood), el("div", "mood-pct", `${pct(p)} of songs`));
   return box;
 }
 
@@ -141,7 +149,7 @@ export function moodEnergy(allRows, {person = "Everyone", lock = false, activity
     const key = el("div", "chart-key");
     key.append(keyItem(WANTED, "Energy wanted"), keyItem(PLAYED, "Energy played"));
     const chips = el("div", "e-chips");
-    chips.append(focusChip("Song within 1 step of what you wanted", close, d.length), focusChip("Song 2+ steps off what you wanted", off, d.length));
+    chips.append(focusChip("✅ Song within 1 step of what you wanted", close, d.length), focusChip("Song 2+ steps off what you wanted", off, d.length));
     energy.append(head, key, track, chips);
     body.append(journey, energy);
 
@@ -152,7 +160,7 @@ export function moodEnergy(allRows, {person = "Everyone", lock = false, activity
     const ends = person === "Everyone" ? "end" : "ends";
 
     wrap.replaceChildren(figure({
-      title: `${actLabel(act)}: ${subject} ${b.m.toLowerCase()} and ${ends} ${a.m.toLowerCase()}`,
+      title: `${actLabel(act)}: ${subject} ${emoji(b.m)} ${b.m.toLowerCase()} and ${ends} ${emoji(a.m)} ${a.m.toLowerCase()}`.replace(/ {2,}/g, " "),
       sub: `${verdict}. ${tail}`,
       controls,
       plot: body,
