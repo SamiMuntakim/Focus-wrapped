@@ -200,8 +200,12 @@ function mix(m, person, tip) {
   return box;
 }
 
-export function genreDemand(allRows, {person = "Everyone", width = 760} = {}) {
+// Dashboard mode (`lock: true`): the dashboard has already filtered the rows, so the
+// controls that repeat a dashboard filter are hidden and set to "all". The story never passes it.
+// `genre` / `onGenre`: the dashboard's genre filter, kept in sync with this chart's pick.
+export function genreDemand(allRows, {person = "Everyone", width = 760, lock = false, genre = null, onGenre} = {}) {
   const wrap = el("div");
+  if (lock) { activity = "All"; picked = genre; }
   const render = () => {
     const m = model(allRows, {person, activity, weight});
     m.activity = activity;
@@ -213,7 +217,7 @@ export function genreDemand(allRows, {person = "Everyone", width = 760} = {}) {
     if (!picked || !m.stats.some((d) => d.genre === picked)) picked = m.stats[0]?.genre ?? null;
 
     const c1 = el("div", "chart-controls");
-    c1.append(pills(ACTS, activity, (v) => { activity = v; render(); }, "Activity", actName));
+    if (!lock) c1.append(pills(ACTS, activity, (v) => { activity = v; render(); }, "Activity", actName));
     const c2 = el("div", "chart-controls");
     c2.append(toggle(ORDERS, order, (v) => { order = v; render(); }, "Sort genres by"));
     if (person === "Everyone") c2.append(toggle(WEIGHTS, weight, (v) => { weight = v; render(); }, "Weighting"));
@@ -222,7 +226,7 @@ export function genreDemand(allRows, {person = "Everyone", width = 760} = {}) {
 
     const plot = el("div");
     const tip = hoverTip(plot);
-    plot.prepend(chart(m, {person, width: Math.max(320, Math.min(width, 900)), tip, onPick: (g) => { picked = g; render(); }}));
+    plot.prepend(chart(m, {person, width: Math.max(320, Math.min(width, 900)), tip, onPick: (g) => { picked = g; if (onGenre) onGenre(g); else render(); }}));
     plot.append(mix(m, person, tip));
 
     const perListener = person === "Everyone" && weight === WEIGHTS[1];

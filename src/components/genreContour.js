@@ -142,18 +142,22 @@ function songs(m, person) {
   return box;
 }
 
-export function genreContour(allRows, {person = "Everyone", width = 760} = {}) {
+// Dashboard mode (`lock: true`): the dashboard has already filtered the rows, so the
+// controls that repeat a dashboard filter are hidden and set to "all". The story never passes it.
+// `genre` / `onGenre`: the dashboard's genre filter, kept in sync with this chart's pick.
+export function genreContour(allRows, {person = "Everyone", width = 760, lock = false, genre = null, onGenre} = {}) {
   const wrap = el("div");
+  if (lock) { activity = "All"; picked = genre; }
   const render = () => {
     const m = model(allRows, {person, activity, rating});
     if (picked && !m.ranked.some((d) => d.genre === picked)) picked = null;
     const controls = el("div", "chart-controls");
-    controls.append(pills(ACTS, activity, (v) => { activity = v; picked = null; render(); }, "Activity", actName));
+    if (!lock) controls.append(pills(ACTS, activity, (v) => { activity = v; picked = null; render(); }, "Activity", actName));
     const c2 = el("div", "chart-controls");
     c2.append(toggle(Object.keys(RATINGS), rating, (v) => { rating = v; render(); }, "Rating"));
     const ctl = el("div");
     ctl.append(controls, c2);
-    const onPick = (g) => { picked = g; render(); };
+    const onPick = (g) => { picked = g; if (onGenre) onGenre(g); else render(); };
     const plot = el("div");
     const row = el("div", "gc");
     const tip = hoverTip(plot);

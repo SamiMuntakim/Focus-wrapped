@@ -140,16 +140,20 @@ function songs(m) {
   return box;
 }
 
-export function focusFaces(allRows, {person = "Everyone", width = 760} = {}) {
+// Dashboard mode (`lock: true`): the dashboard has already filtered the rows, so the
+// controls that repeat a dashboard filter are hidden and set to "all". The story never passes it.
+// `onEnergy`: tells the dashboard which energy level was picked.
+export function focusFaces(allRows, {person = "Everyone", width = 760, lock = false, onEnergy} = {}) {
   const wrap = el("div");
+  if (lock) { task = "All tasks"; lyr = "Any lyrics"; }
   const render = () => {
     const m = model(allRows, {person, task, lyr});
     const controls = el("div", "chart-controls");
-    controls.append(pills(Object.keys(TASKS), task, (v) => { task = v; picked = null; render(); }, "Task"),
+    if (!lock) controls.append(pills(Object.keys(TASKS), task, (v) => { task = v; picked = null; render(); }, "Task"),
       pills(Object.keys(LYR), lyr, (v) => { lyr = v; picked = null; render(); }, "Lyrics"));
     const plot = el("div");
     const tip = hoverTip(plot);
-    plot.prepend(grid(m, person, tip, (p) => { picked = p; render(); }));
+    plot.prepend(grid(m, person, tip, (p) => { picked = p; if (onEnergy) onEnergy(p.energy); else render(); }));
     plot.append(songs(m));
     wrap.replaceChildren(figure({
       title: headline(m, person, task),

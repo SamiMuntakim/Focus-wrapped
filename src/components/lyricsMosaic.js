@@ -191,12 +191,15 @@ function detail(m, person) {
   return box;
 }
 
-export function lyricsMosaic(allRows, {person = "Everyone", width = 760} = {}) {
+// Dashboard mode (`lock: true`): the dashboard has already filtered the rows, so the
+// controls that repeat a dashboard filter are hidden and set to "all". The story never passes it.
+export function lyricsMosaic(allRows, {person = "Everyone", width = 760, lock = false} = {}) {
   const wrap = el("div");
   const render = () => {
-    const m = model(allRows, {person, activity});
+    const act = lock ? "All" : activity;
+    const m = model(allRows, {person, activity: act});
     const controls = el("div", "chart-controls");
-    controls.append(pills(ACTS, activity, (v) => { activity = v; render(); }, "Activity", actName));
+    if (!lock) controls.append(pills(ACTS, activity, (v) => { activity = v; render(); }, "Activity", actName));
     const controls2 = el("div", "chart-controls");
     controls2.append(pills(OUT_OPTS, outcome, (v) => { outcome = v; render(); }, "Highlight outcome"));
     const key = el("div", "chart-key");
@@ -217,7 +220,7 @@ export function lyricsMosaic(allRows, {person = "Everyone", width = 760} = {}) {
     const g = m.hardGap;
     const ci = g ? ` Hard tasks (focus required 4–5): gap ${Math.round(g.d * 100)} points, 95% CI ${Math.round(g.lo * 100)} to ${Math.round(g.hi * 100)}.` : "";
     wrap.replaceChildren(figure({
-      title: headline(m, person, activity),
+      title: headline(m, person, act),
       sub: subline(m, person),
       controls: ctl,
       plot,

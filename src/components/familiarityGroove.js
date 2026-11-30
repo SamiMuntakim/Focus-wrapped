@@ -207,13 +207,17 @@ function detail(ss, person) {
   return box;
 }
 
-export function familiarityGroove(allRows, {person = "Everyone", width = 760} = {}) {
+// Dashboard mode (`lock: true`): the dashboard has already filtered the rows, so the
+// controls that repeat a dashboard filter are hidden and set to "all". The story never passes it.
+// `energy` / `onEnergy`: the dashboard's energy filter, kept in sync with this chart's pick.
+export function familiarityGroove(allRows, {person = "Everyone", width = 760, lock = false, energy: pickedEnergy = null, onEnergy} = {}) {
   const wrap = el("div");
+  if (lock) { demand = "All tasks"; lyr = "All music"; if (pickedEnergy != null) energy = pickedEnergy; }
   const render = () => {
     const m = model(allRows, {demand, lyr});
     const ss = m.by.get(person);
     const controls = el("div", "chart-controls");
-    controls.append(pills(Object.keys(DEMAND), demand, (v) => { demand = v; render(); }, "Focus required"),
+    if (!lock) controls.append(pills(Object.keys(DEMAND), demand, (v) => { demand = v; render(); }, "Focus required"),
       pills(Object.keys(LYR), lyr, (v) => { lyr = v; render(); }, "Lyrics"));
     const c2 = el("div", "chart-controls");
     const key = el("div", "chart-key");
@@ -232,7 +236,7 @@ export function familiarityGroove(allRows, {person = "Everyone", width = 760} = 
     const plot = el("div", "fg");
     const tip = hoverTip(plot);
     const decks = el("div", "fg-decks");
-    decks.append(...ss.map((s, j) => deck(s, j, person, tip, (k) => { energy = k; render(); })));
+    decks.append(...ss.map((s, j) => deck(s, j, person, tip, (k) => { energy = k; if (onEnergy) onEnergy(k); else render(); })));
     plot.prepend(chips(m, person), decks);
     plot.append(detail(ss, person));
     wrap.replaceChildren(figure({

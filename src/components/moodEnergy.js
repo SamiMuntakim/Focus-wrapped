@@ -89,18 +89,21 @@ function focusChip(title, arr, total) {
   return c;
 }
 
-export function moodEnergy(allRows, {person = "Everyone"} = {}) {
+// Dashboard mode (`lock: true`): the dashboard has already filtered the rows, so the
+// controls that repeat a dashboard filter are hidden and set to "all". The story never passes it.
+export function moodEnergy(allRows, {person = "Everyone", lock = false} = {}) {
   const rows = allRows.filter((r) => ACTS.includes(r.activity) && r.moodBefore && r.moodAfter)
     .filter((r) => person === "Everyone" || r.name === person)
     .map((r) => ({...r, played: r.energy}));
   const wrap = el("div");
 
   const render = () => {
+    if (lock) act = "All";
     const opts = ["All", ...ACTS].map(actLabel);
     const controls = el("div", "chart-controls");
     const pills = toggle(opts, actLabel(act), (v) => { act = ["All", ...ACTS].find((a) => actLabel(a) === v); render(); }, "Activity");
     pills.classList.add("pills");
-    controls.append(pills);
+    if (!lock) controls.append(pills);
 
     const d = rows.filter((r) => act === "All" || r.activity === act);
     const who = person === "Everyone" ? "everyone" : person;
