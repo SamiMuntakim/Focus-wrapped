@@ -241,3 +241,14 @@
   .dash .viewbar { display: none; }
   .dashboard-topbar .brand { display: block; font-size: 15px; }
 }
+
+/* Shared selection context connects the original charts without re-encoding them. */
+.dash-selection { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin: 0 0 12px; }
+.dash-selection-status { margin: 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.dash-selection-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.dash-selection-chips .fchip { font-size: 13px; min-height: 32px; }
+.dash-empty { padding: 16px 20px; border: 1px solid #a8902a; border-radius: 8px; font-size: 14px; line-height: 1.5; background: #242214; }
+.dash-empty[hidden] { display: none; }
+.dash .panel-scope { margin: 0 76px 14px 0; color: var(--faint); font-size: 12px; line-height: 1.5; }
+.dash .q-rows.overview .panel-scope { display: none; }
+.dash .panel:focus-within { border-color: #737373; }

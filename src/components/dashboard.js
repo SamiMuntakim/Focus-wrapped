@@ -122,6 +122,15 @@ export function dashboard(raw) {
   const bar = h("div", "filterbar");
   bar.setAttribute("role", "region");
   bar.setAttribute("aria-label", "Filters");
+  const selection = h("section", "dash-selection");
+  selection.setAttribute("aria-label", "Active selection");
+  const status = h("p", "dash-selection-status");
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-live", "polite");
+  const selectionChips = h("div", "dash-selection-chips");
+  selection.append(status, selectionChips);
+  const empty = h("p", "dash-empty");
+  empty.hidden = true;
   const viewEl = h("div", "viewbar");
   const compareEl = h("section", "compare");
   compareEl.setAttribute("aria-label", "Pinned charts");
@@ -147,7 +156,7 @@ export function dashboard(raw) {
   for (const p of ["Everyone", ...PEOPLE]) whose.append(new Option(p, p));
   whose.addEventListener("input", () => { if (whose.value !== S.person) set({person: whose.value}); });
 
-  root.append(intro, stats, shortcuts, bar, guide, viewEl, compareEl, rowsEl, dlg, whose);
+  root.append(intro, stats, shortcuts, bar, selection, empty, guide, viewEl, compareEl, rowsEl, dlg, whose);
 
   const set = (patch) => { S = {...S, ...patch}; render(); };
   const togglePin = (slot) => {
@@ -157,6 +166,24 @@ export function dashboard(raw) {
   };
   const openExpanded = (slot) => { expanded = slot; render(); if (!dlg.open) dlg.showModal(); };
   const filtered = (skip = []) => rows.filter((d) => pass(d, skip, S));
+
+  function selectionContent() {
+    const count = filtered().length;
+    status.textContent = `${count.toLocaleString()} records selected · ${S.person === "Everyone" ? "All listeners" : S.person}`;
+    const labels = {person: "Listener", task: "Task", lyrics: "Lyrics", act: "Activity", genre: "Genre", energy: "Energy"};
+    const chips = Object.entries(S).filter(([k, v]) => v != null && !(k === "person" && v === "Everyone")).map(([k, v]) => {
+      const label = k === "lyrics" ? (v === "Yes" ? "With lyrics" : "Without lyrics") : v;
+      const chip = h("button", "fchip", `${labels[k]}: ${label} ×`);
+      chip.type = "button";
+      chip.dataset.key = `selection-${k}`;
+      chip.setAttribute("aria-label", `Clear ${labels[k].toLowerCase()} filter`);
+      chip.addEventListener("click", () => set({[k]: fresh()[k]}));
+      return chip;
+    });
+    selectionChips.replaceChildren(...chips);
+    empty.hidden = count > 0;
+    empty.textContent = "No records match all selected filters. Clear a filter above to broaden the selection. Comparison charts may still show the groups they compare.";
+  }
 
   function summaryContent() {
     const selected = filtered();
@@ -296,6 +323,11 @@ export function dashboard(raw) {
   function chartPanel(c, w, {inCompare = false, compact = false} = {}) {
     const panel = h("div", `panel ${c.q.id}`);
     panel.dataset.slot = c.slot;
+    const scope = h("p", "panel-scope");
+    const compared = c.skip.filter((k) => k === "person" ? S.person !== "Everyone" : S[k] != null);
+    const dimension = {person: "listeners", task: "task levels", lyrics: "lyrics groups", act: "activities", genre: "genres", energy: "energy levels"};
+    scope.textContent = `${filtered(c.skip).length.toLocaleString()} records available${compared.length ? ` · Compares all ${compared.map((k) => dimension[k]).join(", ")}` : " · Current selection"}`;
+    panel.append(scope);
     const pinned = pins.includes(c.slot);
     const tools = h("div", "ptools");
     if (inCompare) tools.append(h("span", "ptag", `Q${c.qi + 1}`));
@@ -444,13 +476,14 @@ export function dashboard(raw) {
   root.addEventListener("pointerover", (e) => applyLink(keysAt(e.target)));
   root.addEventListener("pointerleave", () => applyLink(new Map()));
   root.addEventListener("focusin", (e) => applyLink(keysAt(e.target)));
-  root.addEventListener("focusout", (e) => { if (!root.contains(e.relatedTarget)) applyLink(new Map()); });
+  root.addEventListener("focusout", (e) => applyLink(keysAt(e.relatedTarget ?? {})));
 
   // ---------- render ----------
   function render() {
     const key = document.activeElement?.dataset?.key;
     whose.value = S.person;
     stats.replaceChildren(...summaryContent());
+    selectionContent();
     bar.replaceChildren(...barContent());
     viewEl.replaceChildren(...viewContent());
     const G = 16;
