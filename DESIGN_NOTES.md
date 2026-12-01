@@ -35,7 +35,7 @@ Running log of design and implementation decisions, for the final report.
 - **Task type:** Easy `#8a8f98` grey (recessive), Hard `#f2f2f2` near-white. When a person is selected, Hard takes that person's colour, which is how "Whose Wrapped?" re-colours the story.
 - **Closing cards** pick white or ink text per card, whichever has more contrast.
 - **Type:** Figtree 800/900 for display (a free geometric face close to the portfolio's intended Circular), Inter for body and charts (what the portfolio actually renders).
-- **Motion:** one moment, the chapter-opener reveal. It's disabled under `prefers-reduced-motion`.
+- **Motion:** see "Motion pass" below (Nov 30). Charts never animate; everything is off under `prefers-reduced-motion`.
 
 ## Q2 chart 1 (Sami): port notes
 - Encoding and logic unchanged from the notebook cell. Restyled for the dark surface: dot ring is the surface colour instead of white, Hard line is near-white or the person's colour, ticks print as integers.
@@ -94,3 +94,19 @@ All eight slots are filled. `src/components/charts.js` is the registry; an empti
 - **Pin to compare:** any chart (up to 3) moves into a Compare strip above the grid at full size, side by side; its slot shows a dashed "pinned in Compare" stub. Pinning a fourth replaces the oldest. Pins persist per browser and are not cleared by Reset (Reset is for filters).
 - **Expand:** opens the chart full size (up to 1100px) in a modal `<dialog>` with every control and note. Clicking a genre or an energy level inside it still filters the page (the dialog redraws on each render). Esc or the backdrop closes it, and focus returns to the Expand button.
 - Filters, linked hover and click-to-filter work the same in all three layouts, in Compare and in Expand.
+
+## Story structure: questions, then charts, then answers (Nov 30)
+- **Problem:** each chapter opened with its finding, the numbers were typed into the page (still 1,231 songs after the data grew to 1,281), and the story never said what we collected or what we asked.
+- **Order now:** intro → how we collected the data (the fields and the five 1–5 ratings) → the dataset (totals, top activities and genres, one row per listener) → the four research questions in full → for each question: an opener with the question and how we tested it, the two charts, then a written answer → a summary of all four answers → personal cards → caveats.
+- **No extra charts.** The eight team charts are the evidence. The answer screens are text only and name the charts they summarise, so the story can't be confused with the charts.
+- **Numbers are computed, not typed:** `src/components/discoveries.js` works them out from the shared rows and follows "Whose Wrapped?". It uses the same rules as the charts: Exercise left out of task comparisons, a gap claimed only when its 95% CI excludes zero, MIN_N, lyrics compared within each person (centred on their own average in the Everyone view), genres need n ≥ 10 and ≥ 2 people, and Manavpreet left out of thresholds.
+- **Data cache:** the Framework loader cache doesn't watch `music.tsv`. After editing the TSV, run `npm run clean` before previewing.
+- Framework's default 1440px body cap is removed so the colour fields reach the screen edges on wide monitors.
+
+## Motion pass (Nov 30)
+- **Goal:** more of the Wrapped feel without adding any graphics that could be mistaken for the eight charts.
+- **Screen entrances:** each text screen and colour field plays once when its top quarter is in view. Headlines rise word by word from behind a mask, then the rest follows in order (80 ms stagger). The answer headline lands with a slight overshoot. Picking a new person in "Whose Wrapped?" replays the entrance for the redrawn screens.
+- **Numbers:** the dataset totals count up from zero. The real value is in the markup and a timer restores it, so a paused tab never shows a wrong number.
+- **Decoration, not data:** two flat shapes drift behind the intro title; a strip of the most logged activities and genres scrolls along the bottom of the intro; each chapter opener and answer screen has its question number as a huge outlined numeral that slides up and drifts slowly. The closing cards deal in with alternating tilts.
+- **Easing** is the portfolio's `cubic-bezier(0.16, 1, 0.3, 1)`, plus `cubic-bezier(0.34, 1.56, 0.64, 1)` for the overshoot.
+- Code: `prepare()` and `countUp()` in `story.js` (word splitting, stagger order, counters, replay via a MutationObserver); the CSS sits under "motion" in `style.css`.

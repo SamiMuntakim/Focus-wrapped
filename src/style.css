@@ -30,7 +30,7 @@ html { scroll-behavior: smooth; }
 @media (min-width: 900px) {
   html { scroll-snap-type: y proximity; }
 }
-body { background: var(--surface); color: var(--ink); font-family: var(--body); }
+body { background: var(--surface); color: var(--ink); font-family: var(--body); max-width: none; margin: 0; }
 
 /* Framework chrome off: the page is one full-bleed story. */
 #observablehq-main, #observablehq-center { max-width: none; margin: 0; padding: 0; }
@@ -82,7 +82,7 @@ section.screen > .inner { width: 100%; max-width: 1040px; margin: 0 auto; }
 
 /* Chapter openers: flat color field, one finding in big type. */
 section.field { color: var(--f-ink); }
-section.field.intro { background: var(--f-intro); color: #fff; }
+section.field.intro { background: var(--f-intro); color: #fff; padding-bottom: 120px; }
 section.field.q1 { background: var(--f-q1); }
 section.field.q2 { background: var(--f-q2); color: #fff; }
 section.field.q3 { background: var(--f-q3); }
@@ -96,15 +96,73 @@ section.field h1 { font-size: clamp(64px, 13vw, 168px); }
 section.field h2 { font-size: clamp(44px, 7vw, 92px); }
 section.field .lede { font: 500 clamp(18px, 2vw, 24px)/1.35 var(--body); margin: 28px 0 0; max-width: 40ch; color: inherit; }
 
-/* The one motion moment: chapter reveal, ported from the portfolio's fadeInScale. */
-@media (prefers-reduced-motion: no-preference) {
-  section.field .reveal { opacity: 0; transform: scale(0.94); filter: blur(8px); }
-  section.field.is-in .reveal {
-    opacity: 1; transform: none; filter: none;
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  section.field.is-in .reveal + .reveal { transition-delay: 0.15s; }
+/* ---------- motion ----------
+   Each story screen plays an entrance when it arrives: headlines rise word by
+   word from behind a mask, then the rest of the screen follows in order.
+   The eight charts themselves don't animate. Everything here is off under
+   prefers-reduced-motion. Easing is the portfolio's cubic-bezier(0.16, 1, 0.3, 1). */
+:root { --ease: cubic-bezier(0.16, 1, 0.3, 1); --bounce: cubic-bezier(0.34, 1.56, 0.64, 1); }
+.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.04em 0.1em; margin: 0 -0.04em -0.1em; }
+.split .w > span { display: inline-block; }
+
+/* Text screens and colour fields get their own layer for the big background numerals. */
+section.field, section.dark { position: relative; overflow: hidden; isolation: isolate; }
+.ghost {
+  position: absolute; z-index: -1; right: -0.04em; top: calc(var(--header-h) + 2vh); pointer-events: none; user-select: none;
+  font: 900 clamp(260px, 42vw, 620px)/0.8 var(--display); letter-spacing: -0.06em;
+  color: transparent; -webkit-text-stroke: 2px currentColor; opacity: 0.22;
 }
+.disc .ghost { -webkit-text-stroke-color: var(--c); opacity: 0.3; }
+
+/* Intro: two flat shapes drifting behind the title, and a strip of what we logged. */
+section.field.intro::before, section.field.intro::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
+section.field.intro::before { width: 62vmax; height: 62vmax; right: -18vmax; top: -22vmax; background: #4a4ddb; }
+section.field.intro::after { width: 30vmax; height: 30vmax; right: 14vmax; bottom: -12vmax; border: 3vmax solid #7d80ff; }
+.ticker { position: absolute; left: 0; right: 0; bottom: 28px; overflow: hidden; white-space: nowrap; pointer-events: none; }
+.ticker-track { display: inline-flex; }
+.ticker span { font: 900 clamp(26px, 3.6vw, 44px)/1 var(--display); letter-spacing: -0.03em; padding-right: 0.9em; color: rgba(255, 255, 255, 0.28); }
+.ticker span::after { content: "•"; padding-left: 0.9em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* headline words */
+  section.screen .split .w > span { transform: translateY(110%); }
+  section.screen.is-in .split .w > span { transform: none; transition: transform 0.9s var(--ease); transition-delay: calc(var(--w, 0) * 0.07s); }
+  section.screen.is-in .split.pop .w > span { transition: transform 0.75s var(--bounce); transition-delay: calc(0.1s + var(--w, 0) * 0.08s); }
+
+  /* everything else, in order */
+  section.screen .reveal { opacity: 0; transform: translateY(28px); }
+  section.screen.is-in .reveal {
+    opacity: 1; transform: none;
+    transition: opacity 0.7s var(--ease), transform 0.9s var(--ease);
+    transition-delay: calc(0.3s + var(--i, 0) * 0.08s);
+  }
+
+  /* big numbers land with a bounce */
+  section.screen .bn.reveal { transform: translateY(40px) scale(0.85); }
+  section.screen.is-in .bn.reveal { transform: none; transition: opacity 0.6s var(--ease), transform 0.8s var(--bounce); transition-delay: calc(0.3s + var(--i, 0) * 0.12s); }
+
+  /* background numerals slide up, then keep drifting */
+  section.screen .ghost { transform: translateY(30%); opacity: 0; }
+  section.screen.is-in .ghost { transform: none; opacity: 0.22; transition: transform 1.6s var(--ease), opacity 1.2s var(--ease); animation: drift 9s ease-in-out 1.6s infinite alternate; }
+  section.screen.is-in .disc .ghost { opacity: 0.3; }
+
+  /* closing cards deal in like a hand of cards */
+  section.screen .pcard.reveal { transform: translateY(60px) rotate(-6deg) scale(0.9); }
+  section.screen .pcard.reveal:nth-child(even) { transform: translateY(60px) rotate(6deg) scale(0.9); }
+  section.screen.is-in .pcard.reveal { transform: none; transition: opacity 0.6s var(--ease), transform 0.9s var(--bounce); transition-delay: calc(0.35s + var(--i, 0) * 0.12s); }
+
+  /* intro shapes and ticker keep moving */
+  section.field.intro::before { animation: float 16s ease-in-out infinite alternate; }
+  section.field.intro::after { animation: float 12s ease-in-out -4s infinite alternate-reverse; }
+  .ticker-track { animation: ticker 40s linear infinite; }
+
+  /* the current progress segment fills as you arrive */
+  .progress button[aria-current="true"]::before { animation: fill 0.6s var(--ease); transform-origin: left; }
+}
+@keyframes drift { to { transform: translate(-2%, -4%) rotate(-3deg); } }
+@keyframes float { to { transform: translate(-6vmax, 5vmax) scale(1.08); } }
+@keyframes ticker { to { transform: translateX(-50%); } }
+@keyframes fill { from { transform: scaleX(0); } }
 
 /* ---------- charts ---------- */
 figure.chart { margin: 0; max-width: none; }
@@ -357,3 +415,64 @@ button.tile-btn, .lm-mosaic, .ff-face, .gc-rank button, .fg-key button, .fg-chip
 section.closing .closing-title {
   font: 900 clamp(44px, 7vw, 92px)/0.95 var(--display); letter-spacing: -0.04em; margin: 0 0 32px; color: var(--ink);
 }
+
+/* ---------- text screens around the charts ---------- */
+section.field .qfull { font: 500 clamp(16px, 1.5vw, 19px)/1.5 var(--body); margin: 28px 0 0; max-width: 62ch; }
+section.field .method { font: 400 15px/1.5 var(--body); margin: 20px 0 0; max-width: 62ch; padding-top: 16px; border-top: 1.5px solid currentColor; }
+h2.big { font: 900 clamp(34px, 5vw, 64px)/1 var(--display); letter-spacing: -0.04em; margin: 0 0 24px; max-width: 20ch; color: inherit; }
+.body { font: 400 clamp(16px, 1.5vw, 18px)/1.55 var(--body); color: var(--muted); max-width: 64ch; margin: 16px 0 0; }
+.fineprint { font-size: 13px; color: var(--faint); max-width: 72ch; margin: 12px 0 0; line-height: 1.5; }
+
+/* how we collected the data */
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 32px; }
+.fields h3 { font: 800 18px var(--display); margin: 0 0 12px; color: var(--ink); }
+.fields ul { margin: 0; padding-left: 18px; color: var(--muted); line-height: 1.8; }
+.fields dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; }
+.fields dt { font-weight: 700; }
+.fields dd { margin: 0; color: var(--muted); }
+@media (max-width: 720px) { .fields { grid-template-columns: 1fr; gap: 28px; } }
+
+/* the dataset */
+.bignums { display: flex; flex-wrap: wrap; gap: 16px 56px; margin: 8px 0 0; }
+.bn strong { display: block; font: 900 clamp(48px, 7vw, 96px)/0.95 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.bn span { font-size: 15px; color: var(--muted); }
+.body.wide { margin-top: 28px; }
+.who-table { width: 100%; max-width: 760px; border-collapse: collapse; margin-top: 40px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.who-table th, .who-table td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--grid); }
+.who-table thead th { color: var(--faint); font-weight: 600; font-size: 12px; }
+.who-table tbody th { font-weight: 700; }
+.who-table td { color: var(--muted); }
+.who-table tr.sel th, .who-table tr.sel td { color: var(--ink); font-weight: 700; }
+@media (max-width: 560px) { .who-table th:nth-child(3), .who-table td:nth-child(3) { display: none; } }
+
+/* research questions */
+.qlist { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 22px; max-width: 72ch; }
+.qlist li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; }
+.qlist b { font: 900 36px/1 var(--display); }
+.qlist li.q1 b, .recap li.q1 b { color: var(--f-q1); }
+.qlist li.q2 b, .recap li.q2 b { color: #7f97ff; }
+.qlist li.q3 b, .recap li.q3 b { color: var(--f-q3); }
+.qlist li.q4 b, .recap li.q4 b { color: var(--f-q4); }
+.qlist strong { display: block; font: 800 18px/1.2 var(--display); margin-bottom: 4px; }
+.qlist span { font-size: 15px; line-height: 1.5; color: var(--muted); }
+
+/* answers */
+.disc { --c: var(--f-q1); }
+.disc.q2 { --c: #7f97ff; }
+.disc.q3 { --c: var(--f-q3); }
+.disc.q4 { --c: var(--f-q4); }
+.disc .num { font: 800 clamp(16px, 1.8vw, 20px)/1 var(--display); margin: 0 0 18px; color: var(--c); }
+.disc .lead { font: 600 clamp(18px, 2vw, 24px)/1.35 var(--body); max-width: 40ch; margin: 0 0 8px; }
+.disc .see { font-size: 14px; color: var(--faint); margin: 24px 0 0; }
+.people { margin: 20px 0 0; padding-left: 18px; max-width: 72ch; color: var(--muted); font-size: 15px; line-height: 1.6; display: grid; gap: 6px; }
+.people b { color: var(--ink); }
+.people li.sel { color: var(--ink); }
+
+/* what we found */
+.recap { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 24px; max-width: 72ch; }
+.recap li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; }
+.recap b { font: 900 36px/1 var(--display); }
+.recap p { margin: 0; }
+.rc-q { font-size: 14px; color: var(--faint); }
+.rc-a { font: 800 clamp(20px, 2.4vw, 28px)/1.15 var(--display); letter-spacing: -0.02em; margin: 2px 0 4px !important; }
+.rc-v { font-size: 15px; color: var(--muted); line-height: 1.5; }
