@@ -108,6 +108,9 @@ export function activityRings(dashRows, dash, toggle) {
                     : Math.abs(gdelta) < small ? ["about the same", T.ink2]
                     : gdelta * O.good < 0 ? ["lyrics worse", T.worse] : ["lyrics better", T.ink];
       const g = svg.append("g").attr("transform", `translate(${x},${row * PITCH + TOP})`).style("transition", "opacity .15s");
+      // When an activity is selected in the dashboard, keep it bright and fade the rest.
+      g.node().__op = (dash.activity && dash.activity !== a.act) ? 0.35 : 1;
+      g.style("opacity", g.node().__op);
       cols.push(g);
       g.style("cursor", "pointer").on("click", () => toggle({ activity: a.act }));
 
@@ -148,7 +151,7 @@ export function activityRings(dashRows, dash, toggle) {
 
       // hover: spotlight one activity
       g.on("pointerenter", () => cols.forEach(c => c.style("opacity", c === g ? 1 : 0.28)))
-       .on("pointerleave", () => cols.forEach(c => c.style("opacity", 1)));
+       .on("pointerleave", () => cols.forEach(c => c.style("opacity", c.node().__op)));
     });
     svg.selectAll("text").style("stroke", "none");
     wrap.appendChild(svg.node());
