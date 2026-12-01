@@ -50,6 +50,10 @@ root.innerHTML = `
       <span><i class="low"></i>Low (1–2)</span>
       <span><i class="high"></i>High (4–5)</span>
     </span>
+    <span class="legend outcome-legend"><strong>Lyrics</strong>
+      <span><i style="background:#9333ea"></i>With lyrics</span>
+      <span><i style="background:#059669"></i>No lyrics</span>
+    </span>
     <span class="note">White outline = selected</span>
   </div>
 
