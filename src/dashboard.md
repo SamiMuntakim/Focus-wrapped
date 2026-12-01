@@ -50,6 +50,10 @@ root.innerHTML = `
       <span><i class="low"></i>Low (1–2)</span>
       <span><i class="high"></i>High (4–5)</span>
     </span>
+    <span class="legend outcome-legend"><strong>Lyrics</strong>
+      <span><i style="background:#9333ea"></i>With lyrics</span>
+      <span><i style="background:#059669"></i>No lyrics</span>
+    </span>
     <span class="note">White outline = selected</span>
   </div>
 
@@ -86,10 +90,6 @@ root.innerHTML = `
           <header><h4>Genre and task demand</h4><small>Manavpreet</small></header>
           <div id="genre-demand"></div>
         </section>
-        <section class="panel">
-          <header><h4>Lyrics by activity</h4><small>Sneegha</small></header>
-          <div id="activity-rings"></div>
-        </section>
       </div>
       <div class="detail-column">
         <h3>Energy and familiarity</h3>
@@ -103,6 +103,10 @@ root.innerHTML = `
         </section>
       </div>
     </div>
+    <section class="panel" style="margin-top: 12px">
+      <header><h4>Lyrics by activity</h4><small>Sneegha</small></header>
+      <div id="activity-rings"></div>
+    </section>
   </section>
 
   <section class="story-cta" aria-labelledby="story-cta-heading">
