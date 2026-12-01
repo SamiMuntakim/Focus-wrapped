@@ -3,7 +3,7 @@
 // and averages in between blend linearly. Colours come from the CSS tokens in
 // team-dashboard/style.css so the charts and the legend can't drift apart.
 
-const fallback = { bad: "#ff5a4e", neutral: "#5e5e5e", good: "#7f97ff" };
+const fallback = { bad: "#ff5a4e", neutral: "#5e5e5e", good: "#2747c9" };
 
 function token(name) {
   const value = typeof document === "undefined"

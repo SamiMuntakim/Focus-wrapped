@@ -197,7 +197,8 @@ export function transitionChart(container, next) {
   if (!tweens.length) return;
   const start = performance.now();
   const frame = (now) => {
-    const t = Math.min(1, (now - start) / DURATION);
+    // rAF timestamps can predate `start` slightly; clamp so tweens never undershoot.
+    const t = Math.min(1, Math.max(0, (now - start) / DURATION));
     const eased = ease(t);
     for (const tween of tweens) tween(eased);
     if (t < 1) running.set(container, requestAnimationFrame(frame));

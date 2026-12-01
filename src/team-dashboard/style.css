@@ -35,7 +35,7 @@
      Lyrics are told apart by label, never by colour. */
   --bad: #ff5a4e;     /* Q1 coral */
   --neutral: #5e5e5e;
-  --good: #7f97ff;    /* Q2 blue, lightened for dark */
+  --good: #2747c9;    /* Q2 cobalt, same as the question colour (2.5:1 on #121212; charts are labelled) */
   --low: #ffb000;     /* Q3 amber */
   --high: #ff8fc7;    /* Q4 pink */
   --select: #ffffff;
@@ -619,3 +619,81 @@ summary:focus-visible,
 
 .site-nav a:hover { color: #ffffff; border-color: var(--muted); }
 .site-nav a[aria-current="page"] { color: #121212; background: var(--accent); border-color: var(--accent); }
+
+/* ---------- Look of the previous dashboard: colours and type only ----------
+   Matches the old filter bar and question columns (the story's chapter
+   colours, outlined pills that fill white when selected, flat #181818 cards,
+   Figtree 900 headings). Nothing here changes a size, padding, gap or border
+   width, so the chart layout stays exactly as fitted. */
+:root {
+  --f-q1: #ff5a4e;   /* 1 · Do lyrics hurt focus? */
+  --f-q2: #2747c9;   /* 2 · Do we play the energy we want? */
+  --f-q3: #ffb000;   /* 3 · Which genres help us focus? */
+  --f-q4: #ff8fc7;   /* 4 · When does energy start to distract? */
+  --control-line: #3a3a3a;
+}
+
+/* Flat page like the old dashboard: no indigo glow or drifting waves. */
+body { background: var(--surface); }
+body::before, body::after { display: none; }
+
+h1, h2, h3, h4 {
+  font-family: var(--display);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+h1 { letter-spacing: -0.04em; }
+
+/* Cards: flat #181818, border kept (same width) but invisible. */
+.panel, .color-key {
+  background: #181818;
+  border-color: transparent;
+  border-radius: 10px;
+}
+
+/* Controls: outlined pills that fill white when selected. */
+.filters label { color: var(--muted); }
+.filters select {
+  background: #1e1e1e;
+  border-color: var(--control-line);
+  border-radius: 8px;
+}
+#reset,
+.site-nav a,
+.chart-button:not([class*="tile"]) {
+  color: var(--ink, #ffffff);
+  background: transparent;
+  border-color: var(--control-line);
+  border-radius: 999px;
+}
+#reset, .site-nav a { color: var(--muted); }
+#reset:hover,
+.site-nav a:hover,
+.chart-button:not([class*="tile"]):hover { color: #ffffff; border-color: var(--muted); }
+.site-nav a[aria-current="page"],
+.chart-button:not([class*="tile"])[aria-pressed="true"] {
+  color: #121212;
+  background: #ffffff;
+  border-color: #ffffff;
+}
+.chips button {
+  color: #ffffff;
+  background: #2a2a2a;
+  border-color: #2a2a2a;
+  border-radius: 999px;
+}
+.chips button:hover { border-color: var(--muted); }
+.detail-charts summary { color: var(--muted); }
+
+/* Legends in the old style: round dots (same 9px size, so nothing shifts),
+   muted text, and white Figtree labels on the shared colour key. */
+.outcome-legend i { border-radius: 50%; }
+.outcome-legend i.scale { border-radius: 999px; }
+.color-key strong {
+  color: #ffffff;
+  font-weight: 900;
+  letter-spacing: -0.005em; /* keeps the labels at their 800-weight width */
+}
+.color-key .outcome-legend,
+.color-key .note,
+.legend { color: var(--muted); }
