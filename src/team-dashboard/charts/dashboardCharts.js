@@ -257,16 +257,64 @@ export function moodJourney(rows, state, toggle) {
   return wrapper;
 }
 
-export function mosaic(rows, state, toggle) {
+export function mosaic(rows, state, toggle, mosaicView = { highlight: null }) {
   const wrapper = element("div");
   const strip = element("div", "mosaic-grid");
   const outcomes = ["Distracted", "No effect", "Helped focus"];
   const classes = ["bad", "neutral", "good"];
 
+  // This state is presentation-only and is never passed to the global filter.
+  const syncHighlight = () => {
+    strip.dataset.highlight = mosaicView.highlight ?? "";
+    for (const control of legend.querySelectorAll("button")) {
+      control.setAttribute("aria-pressed", String(control.dataset.outcome === mosaicView.highlight));
+    }
+  };
+
+  // Integer remainders avoid floating-point tie errors. Always exactly 100 cells.
+  function allocateTiles(counts, total) {
+    const allocation = counts.map((count) => Math.floor(count * 100 / total));
+    const order = [0, 1, 2].sort((a, b) =>
+      (counts[b] * 100 % total) - (counts[a] * 100 % total) || a - b);
+    const remaining = 100 - allocation.reduce((sum, count) => sum + count, 0);
+    for (let i = 0; i < remaining; i++) allocation[order[i]]++;
+    return allocation;
+  }
+
+  function comparison(withLyrics, withoutLyrics) {
+    const card = element("div", "mosaic-comparison");
+    if (withLyrics.n < 5 || withoutLyrics.n < 5) {
+      card.textContent = "—";
+      card.title = "Comparison requires at least five rated songs in each lyrics group.";
+      card.setAttribute("aria-label", card.title);
+      return card;
+    }
+    const a = withLyrics.distracted / withLyrics.n;
+    const b = withoutLyrics.distracted / withoutLyrics.n;
+    const higher = a > b ? "with lyrics" : "without lyrics";
+    const base = Math.min(a, b);
+    const high = Math.max(a, b);
+    const rate = (v) => `${(v * 100).toFixed(1)}%`;
+    card.title = `Reported distraction: ${rate(a)} with lyrics; ${rate(b)} without lyrics. ` +
+      "Relative difference compared with the lower distraction rate.";
+    if (withLyrics.distracted * withoutLyrics.n === withoutLyrics.distracted * withLyrics.n) {
+      card.append(element("span", "", "Same distraction rate"));
+    } else if (base === 0) {
+      card.append(element("strong", "", "Distraction only"), element("span", "", higher));
+      card.title += " Relative percentage is undefined when the lower rate is zero.";
+    } else {
+      const increase = (high - base) / base * 100;
+      const label = increase < 0.1 ? "<0.1" : increase < 10 ? String(Number(increase.toFixed(1))) : String(Math.round(increase));
+      card.append(element("strong", "mosaic-comparison-main", `${label}% more distracted`), element("span", "", higher));
+    }
+    return card;
+  }
+
   for (const need of levels) {
     const column = element("div", "mosaic-column");
     column.append(element("strong", "", `Focus required ${need}`));
 
+    const summaries = [];
     for (const lyrics of ["Yes", "No"]) {
       const scores = rows.filter((d) => d.need === need && d.lyrics === lyrics && d.focus !== null)
         .map((d) => d.focus);
@@ -275,6 +323,7 @@ export function mosaic(rows, state, toggle) {
         scores.filter((score) => score === 3).length,
         scores.filter((score) => score >= 4).length,
       ];
+      summaries.push({ n: scores.length, distracted: counts[0] });
       const shares = counts.map((count) => scores.length ? count / scores.length : 0);
       const name = lyrics === "Yes" ? "With lyrics" : "No lyrics";
       const details = scores.length
@@ -291,8 +340,9 @@ export function mosaic(rows, state, toggle) {
 
       if (scores.length) {
         const grid = element("span", "waffle");
-        const split1 = Math.round(shares[0] * 100);
-        const split2 = Math.round((shares[0] + shares[1]) * 100);
+        const allocation = allocateTiles(counts, scores.length);
+        const split1 = allocation[0];
+        const split2 = allocation[0] + allocation[1];
         for (let i = 0; i < 100; i++) {
           const cell = element("i", classes[i < split1 ? 0 : i < split2 ? 1 : 2]);
           cell.dataset.motionKey = `${need}:${lyrics}:${i}`;
@@ -306,15 +356,27 @@ export function mosaic(rows, state, toggle) {
       column.append(tile);
     }
 
+    column.append(comparison(...summaries));
     strip.append(column);
   }
 
-  const legend = element("div", "legend outcome-legend");
+  const legend = element("div", "legend outcome-legend mosaic-outcome-controls");
+  legend.setAttribute("role", "group");
+  legend.setAttribute("aria-label", "Highlight Mosaic outcomes only");
   outcomes.forEach((outcome, i) => {
-    const item = element("span", "", outcome);
+    const item = element("button", "mosaic-outcome-control", outcome);
+    item.type = "button";
+    item.dataset.outcome = classes[i];
+    item.title = `Highlight ${outcome.toLowerCase()} in Mosaic only. Click again to clear.`;
     item.prepend(element("i", classes[i]));
+    item.addEventListener("click", (event) => {
+      event.stopPropagation();
+      mosaicView.highlight = mosaicView.highlight === classes[i] ? null : classes[i];
+      syncHighlight();
+    });
     legend.append(item);
   });
   wrapper.append(strip, legend);
+  syncHighlight();
   return wrapper;
 }

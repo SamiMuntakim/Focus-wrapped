@@ -66,6 +66,8 @@ const fresh = () => ({
 });
 
 let state = fresh();
+// Local presentation state; never included in dashboard filters.
+const mosaicView = { highlight: null };
 
 function filtered(skip = []) {
   const filters = Object.entries(state).filter(
@@ -123,6 +125,7 @@ for (const [key, [placeholder, values]] of Object.entries(controls)) {
 
 byId("reset").addEventListener("click", () => {
   state = fresh();
+  mosaicView.highlight = null;
   render();
 });
 
@@ -184,7 +187,7 @@ for (const [key, value] of Object.entries(state)) {
 
   replaceChart(
     "mosaic",
-    mosaic(filtered(["need", "lyrics"]), state, toggle),
+    mosaic(filtered(["need", "lyrics"]), state, toggle, mosaicView),
   );
 
   for (const { id, draw, skip } of detailCharts) {

@@ -326,7 +326,12 @@ summary:focus-visible,
   gap: 2px;
 }
 
-.waffle i { height: 5px; border-radius: 1px; }
+#mosaic .waffle i {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 1px;
+}
 .bad { background: var(--bad); }
 .outcome-legend i.low { background: var(--low); }
 .outcome-legend i.high { background: var(--high); }
@@ -779,4 +784,46 @@ h1 { letter-spacing: -0.04em; }
 @media (prefers-reduced-motion: reduce) {
   .story-cta-button, .story-cta-button span { transition: none; }
   .story-cta-button:hover, .story-cta-button:hover span { transform: none; }
+}
+
+
+/* Mosaic-only outcome highlighting and compact comparisons. */
+#mosaic .mosaic-grid[data-highlight="bad"] .waffle i:not(.bad),
+#mosaic .mosaic-grid[data-highlight="neutral"] .waffle i:not(.neutral),
+#mosaic .mosaic-grid[data-highlight="good"] .waffle i:not(.good) {
+  opacity: 0.16 !important;
+}
+#mosaic .mosaic-outcome-controls { gap: 5px; }
+#mosaic .mosaic-outcome-control {
+  font-size: inherit;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 3px 6px;
+  white-space: nowrap;
+}
+#mosaic .mosaic-outcome-control:hover { border-color: var(--muted); }
+#mosaic .mosaic-outcome-control[aria-pressed="true"] {
+  color: #fff;
+  border-color: var(--select);
+  background: var(--raised);
+}
+#mosaic .mosaic-comparison {
+  display: grid;
+  place-content: center;
+  gap: 1px;
+  min-width: 0;
+  min-height: 38px;
+  padding: 4px 3px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  text-align: center;
+  font-size: 0.71rem;
+  line-height: 1.25;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+#mosaic .mosaic-comparison .mosaic-comparison-main {
+  color: var(--bad);
 }
