@@ -1,6 +1,5 @@
 @import url("observablehq:default.css");
 @import url("observablehq:theme-near-midnight.css");
-@import url("./dashboard.css");
 
 :root {
   --surface: #121212;
@@ -476,3 +475,20 @@ h2.big { font: 900 clamp(34px, 5vw, 64px)/1 var(--display); letter-spacing: -0.0
 .rc-q { font-size: 14px; color: var(--faint); }
 .rc-a { font: 800 clamp(20px, 2.4vw, 28px)/1.15 var(--display); letter-spacing: -0.02em; margin: 2px 0 4px !important; }
 .rc-v { font-size: 15px; color: var(--muted); line-height: 1.5; }
+
+/* ---------- links from the story to the dashboard page ---------- */
+.toplink, .toplinks a {
+  font: 600 14px var(--body); color: var(--muted); text-decoration: none; white-space: nowrap;
+  padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line);
+}
+.toplink:hover, .toplinks a:hover { color: var(--ink); border-color: var(--muted); }
+.toplinks { display: flex; gap: 8px; margin-left: auto; }
+.toplinks a[aria-current="page"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.topbar a.brand { color: var(--ink); text-decoration: none; }
+.cta-row { margin: 32px 0 0; }
+.cta {
+  display: inline-block; font: 800 18px/1.2 var(--display); color: var(--surface); background: var(--ink);
+  padding: 14px 22px; border-radius: 999px; text-decoration: none;
+}
+.cta:hover { background: var(--f-q3); }
+@media (max-width: 640px) { .toplink { display: none; } }
