@@ -42,7 +42,7 @@ export function closingCards(rows, {person = "Everyone"} = {}) {
   for (const name of names) {
     const s = personSummary(rows, name);
     const card = document.createElement("article");
-    card.className = "pcard";
+    card.className = "pcard reveal";
     card.style.background = s.color;
     card.style.color = textOn(s.color);
     card.innerHTML = `

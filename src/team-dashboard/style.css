@@ -1,0 +1,782 @@
+/* Palette follows the story (src/style.css): near-black surfaces, white ink,
+   Figtree/Inter, and the chapter colours (indigo, coral, blue, amber, pink)
+   for the marks so the charts stay colourful. Text-safe tints of each chapter
+   colour are used where the colour sits on dark. */
+@property --listener-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #8b8eff;
+}
+
+@property --listener-secondary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #5b5ef0;
+}
+
+:root {
+  color-scheme: dark;
+  font: 15px/1.45 "Inter", system-ui, sans-serif;
+  color: #ffffff;
+  background: #121212;
+
+  --surface: #121212;
+  --panel: #1a1a1a;
+  --raised: #242424;
+  --line: #2f2f2f;
+  --muted: #b3b3b3;
+  --display: "Figtree", "Inter", system-ui, sans-serif;
+
+  /* One colour legend for every chart (see charts/palette.js and the key
+     under the filters). Each colour means one thing everywhere:
+       focus      coral = distracted · grey = no effect · blue = helped
+       demand     amber = low (1–2) · pink = high (4–5)
+       selection  white
+     Lyrics are told apart by label, never by colour. */
+  --bad: #ff5a4e;     /* Q1 coral */
+  --neutral: #5e5e5e;
+  --good: #2747c9;    /* Q2 cobalt, same as the question colour (2.5:1 on #121212; charts are labelled) */
+  --low: #ffb000;     /* Q3 amber */
+  --high: #ff8fc7;    /* Q4 pink */
+  --select: #ffffff;
+  /* Played vs wanted energy split (not focus, not demand), so kept grey */
+  --split-lower: #3a3a3a;
+  --split-matched: #5e5e5e;
+  --split-higher: #9a9a9a;
+
+  --listener-accent: #8b8eff;      /* intro indigo */
+  --listener-secondary: #5b5ef0;
+  --listener-glow: color-mix(in srgb, var(--listener-accent) 16%, transparent);
+  /* The background tint is decoration only; it is never data. */
+  --accent: var(--select);
+  transition: --listener-accent 750ms ease, --listener-secondary 750ms ease;
+}
+
+/* No per-listener colours: coral/amber/blue/pink each mean one thing in the charts,
+   so the background tint stays the story's intro indigo for everyone. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at top left, var(--listener-glow), transparent 55%),
+    var(--surface);
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  width: min(62vw, 800px);
+  height: 230px;
+  border-radius: 50%;
+  background: linear-gradient(
+    120deg,
+    transparent 8%,
+    var(--listener-accent) 48%,
+    var(--listener-secondary) 72%,
+    transparent 95%
+  );
+  filter: blur(48px);
+  opacity: 0.14;
+  animation: wave-drift 22s ease-in-out infinite alternate;
+}
+
+body::before { left: -16vw; bottom: -135px; }
+body::after { right: -18vw; bottom: -155px; animation-delay: -11s; }
+
+@keyframes wave-drift {
+  from { transform: translate3d(-2vw, 0, 0) rotate(-10deg); }
+  to { transform: translate3d(4vw, -24px, 0) rotate(9deg); }
+}
+
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 800; letter-spacing: -0.02em; }
+h1 { font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 900; letter-spacing: -0.04em; }
+h2, h3 { font-size: 1.05rem; }
+small, #session-count, .legend { color: var(--muted); }
+
+button, select {
+  font: inherit;
+  color: inherit;
+  background: #1e1e1e;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+
+button, summary { cursor: pointer; }
+
+button:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+.mark:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.dashboard {
+  max-width: 1480px;
+  margin: auto;
+  padding: 20px clamp(12px, 3vw, 40px);
+}
+
+.page-header,
+.panel > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.page-header { flex-wrap: wrap; }
+.panel > header { margin-bottom: 10px; }
+
+.dashboard-intro {
+  max-width: 60ch;
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.filters {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 0 10px;
+}
+
+.filters label {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.filters select, #reset {
+  padding: 7px 10px;
+  min-height: 36px;
+  color: #ffffff;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.chips button {
+  padding: 3px 9px;
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-areas: "contour mismatch" "contour faces" "mosaic mosaic";
+  gap: 12px;
+}
+
+.panel {
+  min-width: 0;
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.contour { grid-area: contour; }
+.mismatch { grid-area: mismatch; }
+.faces { grid-area: faces; }
+.mosaic { grid-area: mosaic; }
+
+.detail-section { margin-top: 28px; }
+.detail-section > h2 { margin-bottom: 12px; font-size: 1.25rem; }
+
+.detail-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.detail-charts details {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+.detail-charts summary { color: var(--accent); }
+
+.plot { display: block; width: 100%; height: auto; }
+.contour .plot { max-height: 410px; }
+.mismatch .plot { max-height: 230px; }
+
+.grid-line { fill: none; stroke: var(--line); }
+.zero-line { stroke: var(--muted); stroke-dasharray: 3 4; }
+.axis { fill: var(--muted); font-size: 12px; }
+
+.contour-edge, .contour-ring {
+  fill: none;
+  stroke: var(--muted);
+  stroke-linejoin: round;
+}
+
+.contour-edge { stroke-width: 2.5; }
+.contour-ring { opacity: 0.3; }
+
+.genre-label { fill: #ffffff; font-size: 13px; }
+.genre-dot { fill: var(--neutral); stroke: var(--panel); stroke-width: 2px; }
+.mark { cursor: pointer; }
+
+.mark:hover .genre-label,
+.mark.active .genre-label {
+  fill: var(--accent);
+  font-weight: 800;
+}
+
+.mark.active .genre-dot,
+.mark.active .series-dot {
+  stroke: var(--accent);
+  stroke-width: 4px;
+}
+
+.series-low { color: var(--low); }
+.series-high { color: var(--high); }
+.series-line { stroke: currentColor; stroke-width: 2; }
+
+.series-dot {
+  fill: currentColor;
+  stroke: var(--panel);
+  stroke-width: 1.5px;
+}
+
+.series-low .series-dot { fill: var(--low); }
+.series-high .series-dot { fill: var(--high); }
+
+.series-low .mark > circle[fill="transparent"],
+.series-high .mark > circle[fill="transparent"] {
+  fill: transparent;
+}
+
+.face-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.chart-button:hover { border-color: var(--muted); }
+.chart-button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--raised);
+}
+
+.face-tile {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 6px 2px;
+  overflow-wrap: anywhere;
+}
+
+.face-tile svg { width: min(42px, 85%); }
+.face-outline, .face-mouth { fill: none; stroke: currentColor; stroke-width: 2px; }
+.face-mouth { stroke-linecap: round; }
+
+.mood-journey {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.mood-tile {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 8px 4px;
+  text-align: center;
+}
+
+.mood-tile small { font-size: 0.72rem; }
+.mood-emoji { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.1; }
+.mood-tile strong { font-size: 1.1rem; }
+.mood-arrow { color: var(--muted); font-size: 1.35rem; }
+
+.mosaic-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mosaic-column { display: grid; gap: 5px; min-width: 0; }
+.mosaic-column > strong { font-size: 0.78rem; }
+.mosaic-tile { display: grid; gap: 5px; padding: 6px; text-align: left; }
+
+.waffle {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.waffle i { height: 5px; border-radius: 1px; }
+.bad { background: var(--bad); }
+.outcome-legend i.low { background: var(--low); }
+.outcome-legend i.high { background: var(--high); }
+.outcome-legend i.scale {
+  width: 44px;
+  background: linear-gradient(90deg, var(--bad), var(--neutral), var(--good));
+}
+
+/* Shared key: the one legend every chart follows */
+.color-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  font-size: 0.8rem;
+}
+.color-key strong { font-family: var(--display); font-weight: 800; margin-right: 2px; }
+.color-key .outcome-legend { margin: 0; color: var(--muted); }
+.color-key .note { color: var(--muted); }
+.neutral { background: var(--neutral); }
+.good { background: var(--good); }
+.empty { color: var(--muted); font-size: 0.78rem; }
+.legend { margin-top: 7px; font-size: 0.75rem; }
+.outcome-legend { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.outcome-legend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 2px;
+}
+
+@media (max-width: 900px) {
+  .detail-charts { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 800px) {
+  .charts {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "contour" "mismatch" "faces" "mosaic";
+  }
+
+  .mosaic-grid { grid-template-columns: repeat(auto-fit, minmax(106px, 1fr)); }
+}
+
+@media (max-width: 420px) {
+  .page-header { align-items: start; flex-direction: column; gap: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { transition: none; }
+  body::before, body::after { animation: none; }
+}
+/* Overview composition */
+.charts {
+  display: grid;
+  grid-template-columns:
+    minmax(160px, 0.75fr)
+    minmax(0, 1.8fr)
+    minmax(0, 1.45fr);
+  grid-template-areas:
+    "faces contour mismatch"
+    "mosaic mosaic mosaic";
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 40% 25%, var(--listener-glow), transparent 55%),
+    var(--panel);
+}
+
+.charts > .panel {
+  min-width: 0;
+  padding: clamp(12px, 1.5vw, 22px);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.charts > .panel > header {
+  flex-wrap: wrap;
+  column-gap: 10px;
+  row-gap: 2px;
+  margin-bottom: 14px;
+}
+
+.charts > .contour,
+.charts > .mismatch {
+  border-left: 1px solid var(--line);
+}
+
+.charts > .mosaic {
+  border-top: 1px solid var(--line);
+}
+
+.charts .contour .plot {
+  width: 100%;
+  max-height: 420px;
+  margin-inline: auto;
+}
+
+.charts .mismatch .plot {
+  width: 100%;
+  max-height: 320px;
+  margin-inline: auto;
+}
+
+/* The narrow desktop column stacks Before and After. */
+.charts .mood-journey {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.charts .mood-tile {
+  width: 100%;
+  padding: 12px 6px;
+  background: color-mix(in srgb, var(--panel) 80%, transparent);
+}
+
+.charts .mood-tile[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--panel));
+}
+
+.charts .mood-arrow {
+  justify-self: center;
+  transform: rotate(90deg);
+}
+
+@media (max-width: 1100px) {
+  .charts {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-areas:
+      "faces faces"
+      "contour mismatch"
+      "mosaic mosaic";
+  }
+
+  .charts > .faces {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .charts > .contour {
+    border-left: 0;
+  }
+
+  .charts .mood-journey {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .charts .mood-arrow {
+    transform: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .charts {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "faces"
+      "contour"
+      "mismatch"
+      "mosaic";
+  }
+
+  .charts > .mismatch {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}
+.detail-section {
+  padding: clamp(14px, 2.5vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at bottom right, var(--listener-glow), transparent 50%),
+    var(--panel);
+}
+
+.detail-section > h2 {
+  margin-bottom: 12px;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+}
+
+.detail-context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 10px 0;
+  border-block: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.detail-context .chips { margin: 0; }
+.detail-context .chips:empty { display: none; }
+#detail-count { margin-inline-start: auto; }
+
+.detail-charts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 16px;
+  align-items: stretch;
+}
+
+.detail-column {
+  min-width: 0;
+  padding-inline-end: clamp(12px, 2vw, 24px);
+}
+
+.detail-column + .detail-column {
+  padding-inline: clamp(12px, 2vw, 24px) 0;
+  border-inline-start: 1px solid var(--line);
+}
+
+.detail-column > h3 {
+  margin: 0 0 12px;
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+}
+
+.detail-column > .panel {
+  padding: 12px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.detail-column > .panel + .panel {
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+}
+
+.detail-column > .panel > header {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+
+.detail-column h4 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+#activity-rings .panel,
+#focus-vinyl .panel {
+  padding: 8px;
+  background: transparent;
+  border-color: transparent;
+}
+
+#focus-drop .face-tile[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+@media (max-width: 900px) {
+  .detail-charts { grid-template-columns: minmax(0, 1fr); }
+  .detail-column { padding: 0; }
+
+  .detail-column + .detail-column {
+    padding: 16px 0 0;
+    border-inline-start: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+/* ---------- Focus Wrapped site additions: link back to the story ---------- */
+.site-nav {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.site-nav a {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-nav a:hover { color: #ffffff; border-color: var(--muted); }
+.site-nav a[aria-current="page"] { color: #121212; background: var(--accent); border-color: var(--accent); }
+
+/* ---------- Look of the previous dashboard: colours and type only ----------
+   Matches the old filter bar and question columns (the story's chapter
+   colours, outlined pills that fill white when selected, flat #181818 cards,
+   Figtree 900 headings). Nothing here changes a size, padding, gap or border
+   width, so the chart layout stays exactly as fitted. */
+:root {
+  --f-q1: #ff5a4e;   /* 1 · Do lyrics hurt focus? */
+  --f-q2: #2747c9;   /* 2 · Do we play the energy we want? */
+  --f-q3: #ffb000;   /* 3 · Which genres help us focus? */
+  --f-q4: #ff8fc7;   /* 4 · When does energy start to distract? */
+  --control-line: #3a3a3a;
+}
+
+/* Flat page like the old dashboard: no indigo glow or drifting waves. */
+body { background: var(--surface); }
+body::before, body::after { display: none; }
+
+h1, h2, h3, h4 {
+  font-family: var(--display);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+h1 { letter-spacing: -0.04em; }
+
+/* Cards: flat #181818, border kept (same width) but invisible. */
+.panel, .color-key {
+  background: #181818;
+  border-color: transparent;
+  border-radius: 10px;
+}
+
+/* Controls: outlined pills that fill white when selected. */
+.filters label { color: var(--muted); }
+.filters select {
+  background: #1e1e1e;
+  border-color: var(--control-line);
+  border-radius: 8px;
+}
+#reset,
+.site-nav a,
+.chart-button:not([class*="tile"]) {
+  color: var(--ink, #ffffff);
+  background: transparent;
+  border-color: var(--control-line);
+  border-radius: 999px;
+}
+#reset, .site-nav a { color: var(--muted); }
+#reset:hover,
+.site-nav a:hover,
+.chart-button:not([class*="tile"]):hover { color: #ffffff; border-color: var(--muted); }
+.site-nav a[aria-current="page"],
+.chart-button:not([class*="tile"])[aria-pressed="true"] {
+  color: #121212;
+  background: #ffffff;
+  border-color: #ffffff;
+}
+.chips button {
+  color: #ffffff;
+  background: #2a2a2a;
+  border-color: #2a2a2a;
+  border-radius: 999px;
+}
+.chips button:hover { border-color: var(--muted); }
+.detail-charts summary { color: var(--muted); }
+
+/* Legends in the old style: round dots (same 9px size, so nothing shifts),
+   muted text, and white Figtree labels on the shared colour key. */
+.outcome-legend i { border-radius: 50%; }
+.outcome-legend i.scale { border-radius: 999px; }
+.color-key strong {
+  color: #ffffff;
+  font-weight: 900;
+  letter-spacing: -0.005em; /* keeps the labels at their 800-weight width */
+}
+.color-key .outcome-legend,
+.color-key .note,
+.legend { color: var(--muted); }
+
+/* ---------- Closing call-to-action: send readers to the story ----------
+   An indigo field like the story's intro screen, with the same circle shapes. */
+.story-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  margin: 48px 0 24px;
+  padding: clamp(28px, 5vw, 56px);
+  border-radius: 16px;
+  background: #5b5ef0;
+  color: #ffffff;
+}
+.story-cta::before,
+.story-cta::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.story-cta::before { width: 520px; height: 520px; right: -140px; top: -260px; background: #4a4ddb; }
+.story-cta::after { width: 220px; height: 220px; right: 22%; bottom: -120px; border: 24px solid #7d80ff; }
+.story-cta-text { flex: 1 1 420px; max-width: 640px; }
+.story-cta-kicker { margin: 0 0 6px; font-weight: 700; opacity: 0.85; }
+.story-cta h2 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+.story-cta-text > p:not(.story-cta-kicker) { margin: 0 0 18px; font-size: 1.05rem; opacity: 0.92; }
+.story-cta-questions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.story-cta-questions li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(18, 18, 18, 0.28);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.story-cta-questions li::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--q);
+  box-shadow: 0 0 0 2px #ffffff; /* keeps the cobalt dot visible on indigo */
+}
+.story-cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 34px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #121212;
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease;
+}
+.story-cta-button span { transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1); }
+.story-cta-button:hover { transform: scale(1.04); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35); }
+.story-cta-button:hover span { transform: translateX(4px); }
+.story-cta-button:focus-visible { outline: 3px solid #121212; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .story-cta-button { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-cta-button, .story-cta-button span { transition: none; }
+  .story-cta-button:hover, .story-cta-button:hover span { transform: none; }
+}

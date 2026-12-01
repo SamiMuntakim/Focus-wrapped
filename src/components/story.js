@@ -45,11 +45,28 @@ export function topbar(picker) {
       return b;
     });
     nav.replaceChildren(...buttons);
-    // Chapter reveal: fires once per opener when it scrolls into view.
+    // Screen reveal: each screen plays its entrance once, when its top quarter
+    // is in view. If its content is redrawn later (a new person picked in
+    // "Whose Wrapped?"), the entrance plays again for the new content.
+    const play = (s) => {
+      prepare(s);
+      s.classList.remove("is-in");
+      void s.offsetWidth; // restart CSS transitions
+      s.classList.add("is-in");
+      countUp(s);
+    };
     const io = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
-    }, {threshold: 0.35});
-    screens.forEach((s) => io.observe(s));
+      for (const e of entries) if (e.isIntersecting) { play(e.target); io.unobserve(e.target); }
+    }, {threshold: 0, rootMargin: "0px 0px -25% 0px"});
+    screens.forEach((s) => { prepare(s); io.observe(s); });
+    new MutationObserver((records) => {
+      const hit = new Set();
+      for (const r of records) {
+        const s = r.target.closest?.("section.screen");
+        if (s && s.classList.contains("is-in") && [...r.addedNodes].some((n) => n.nodeType === 1 && (n.matches(".reveal, .split, [data-count]") || n.querySelector?.(".reveal, .split, [data-count]")))) hit.add(s);
+      }
+      hit.forEach(play);
+    }).observe(document.querySelector("#observablehq-main") || document.body, {childList: true, subtree: true});
     // Progress: current = last screen whose top is above mid-viewport.
     let raf = 0;
     const update = () => {
@@ -65,4 +82,42 @@ export function topbar(picker) {
     update();
   });
   return bar;
+}
+
+const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Give a screen's animated items their order (--i drives the stagger), and
+// split .split headlines into words so they can rise in one at a time.
+function prepare(s) {
+  s.querySelectorAll(".split:not([data-split])").forEach((el) => {
+    el.dataset.split = "";
+    const words = el.textContent.trim().split(/\s+/);
+    el.replaceChildren(...words.flatMap((w, i) => {
+      const outer = document.createElement("span");
+      outer.className = "w";
+      const inner = document.createElement("span");
+      inner.textContent = w;
+      inner.style.setProperty("--w", i);
+      outer.append(inner);
+      return i ? [" ", outer] : [outer];
+    }));
+  });
+  s.querySelectorAll(".reveal").forEach((r, i) => r.style.setProperty("--i", Math.min(i, 10)));
+}
+
+// Big numbers count up from zero. The real value is already in the markup, and
+// a timer puts it back in case animation frames are paused (background tab).
+function countUp(s) {
+  if (reduced()) return;
+  s.querySelectorAll("[data-count]").forEach((el) => {
+    const to = +el.dataset.count, suf = el.dataset.suffix || "", final = el.textContent;
+    const t0 = performance.now(), dur = 1400;
+    const tick = (t) => {
+      const k = Math.min(1, (t - t0) / dur);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - k, 4))).toLocaleString("en-US") + suf;
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    setTimeout(() => { el.textContent = final; }, dur + 200);
+  });
 }

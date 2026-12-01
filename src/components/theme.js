@@ -18,14 +18,18 @@ export const MUTED = "#b3b3b3";
 export const FAINT = "#8a8f98";
 export const GRID = "#2a2a2a";
 export const SURFACE = "#121212";
-export const EASY = "#8a8f98";
-export const HARD = "#f2f2f2";
+// Task demand, same as the dashboard key: easy (focus required 1–2) = --low,
+// hard (4–5) = --high in team-dashboard/style.css.
+export const EASY = "#ffb000";
+export const HARD = "#ff8fc7";
 
-// Focus outcome buckets (ratings 1–2 / 3 / 4–5), used by Tausif's and Ishika's
-// charts. Distracted/helped validated on #121212 (dataviz validator: band,
-// chroma, CVD ΔE 10.9, normal ΔE 27.7, contrast all pass); grey is the neutral.
+// Focus outcome buckets (ratings 1–2 / 3 / 4–5). Same colours as the dashboard
+// (--bad / --neutral / --good in team-dashboard/style.css) so a rating reads the
+// same on both pages.
 export const OUTCOME_NAME = ["Distracted", "No effect", "Helped focus"];
-export const OUTCOME_COLOR = ["#c95f8f", "#6b6b6b", "#6aa33a"];
+export const OUTCOME_COLOR = ["#ff5a4e", "#5e5e5e", "#2747c9"];
+// Continuous version for a 1–5 mean (coral → grey → cobalt), shared with the dashboard.
+export {focusColor} from "../team-dashboard/charts/palette.js";
 export const bucket = (d) => (d.focus <= 2 ? 0 : d.focus === 3 ? 1 : 2);
 // One accent for "the notable mark" (a tipping point, the top genre). Not identity.
 export const ACCENT = "#ffb000";

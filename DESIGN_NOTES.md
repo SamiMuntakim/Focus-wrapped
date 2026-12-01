@@ -35,14 +35,12 @@ Running log of design and implementation decisions, for the final report.
 - **Task type:** Easy `#8a8f98` grey (recessive), Hard `#f2f2f2` near-white. When a person is selected, Hard takes that person's colour, which is how "Whose Wrapped?" re-colours the story.
 - **Closing cards** pick white or ink text per card, whichever has more contrast.
 - **Type:** Figtree 800/900 for display (a free geometric face close to the portfolio's intended Circular), Inter for body and charts (what the portfolio actually renders).
-- **Motion:** one moment, the chapter-opener reveal. It's disabled under `prefers-reduced-motion`.
+- **Motion:** see "Motion pass" below (Nov 30). Story charts never animate. Dashboard charts animate on filter changes only (Dec 1, `src/team-dashboard/motion.js`): marks matched by `data-motion-key` tween from old to new values (dots glide, radar morphs, vinyl segments and rings sweep, numbers count, changed cells flip), and the energy-match Plot redraws. Everything is off under `prefers-reduced-motion`.
 
-## Q2 chart 1 (Sami): port notes
-- Encoding and logic unchanged from the notebook cell. Restyled for the dark surface: dot ring is the surface colour instead of white, Hard line is near-white or the person's colour, ticks print as integers.
-- The person selector moved to the global "Whose Wrapped?" control.
-- Fix: when a person's easy line sits just above the matched hard point (e.g. Sami: 4.3 vs 4.1), the peak callout moves below the dot to avoid a collision.
-- On narrow screens the x-axis end labels shorten to "Calmer" and "More intense", and the right margin shrinks.
-- Title rewrite verified: Sami shows the drop; Sneegha, Ishika, Tausif and Manavpreet get the "didn't clearly cut focus" title, matching the per-person analysis.
+## Q2 chart 1 (Sami) (updated Dec 1)
+- One chart, `energyMatch(rows, {width})` in `src/components/energyMatch.js`, used in both places: the story's Q2 chart 1 slot (via `energyMismatch.js`, which applies "Whose Wrapped?" and adds the credit line) and the dashboard's "Focus by energy match" panel (fed the fully filtered rows).
+- Two parts: a stacked bar of lower / matched / higher energy than wanted (hard-task songs when there are at least 10), then mean focus by energy match for easy and hard tasks, with the focus lost after "matched" shaded. Averages from fewer than 3 songs are hidden; exercise is left out unless it is the only activity selected.
+- The dashboard panel no longer has click-to-filter on gap or demand (the new chart has no clickable marks).
 
 ## Q1 chart 1 and Q2 chart 2 (Sneegha): port notes
 - Source: Sneegha's notebook `@sneegha-mr/group-11-sneeghas-visuals` (v56). Design kept: activity rings (outer = no lyrics, inner = with lyrics, centre = gap, sorted by focus needed, outcome switch) and mood journey + energy check (activity pills, most common start/end mood, wanted vs played energy track).
@@ -73,41 +71,32 @@ Running log of design and implementation decisions, for the final report.
 ## Placeholder slots
 All eight slots are filled. `src/components/charts.js` is the registry; an emptied slot falls back to a dashed placeholder. CONTRIBUTING.md is the plug-in contract.
 
-## Dashboard page (src/dashboard.md, src/components/dashboard.js)
-- Inspired by the prof's WEST example (coordinated views, linked highlighting). The story is unchanged; the dashboard is a second page linked from the top bar and the closing screen.
-- **Simplified on purpose.** A first version (filter rail, generated headline, KPI strip, chips, tabs, Top Tracks, Shuffle) was too busy. It now has three parts: a short intro to the data, one sticky filter bar, and one row per research question with that question's two charts side by side. The row pairs share dimensions, so linked hover is visible without scrolling.
-- **Only the team's own charts**, a size down, with methodology footnotes folded into "How to read this".
-- **Coordinated filtering:** Whose Wrapped?, task difficulty, lyrics and activity in the bar; genre and energy level by clicking inside the question 3 and 4 charts (shown as removable chips). Each chart gets rows filtered by everything except what it compares (rings skip activity + lyrics, mosaic skips task + lyrics, mismatch skips task, contour skips genre, demand skips task + genre, faces skip energy, grooves skip person + energy).
-- **Dashboard mode in the charts** (`lock: true`, opt-in; the story never passes it) hides controls that repeat a dashboard filter and follows the dashboard instead (activity passes through so chart titles name it). Chart-specific controls stay. Genre and energy picks report back through `onGenre` / `onEnergy`; person picks go through `choosePerson()` and a hidden `#whose` select.
-- **Linked hover:** charts tag marks with what they stand for (`data-link`, built with `linkKey()` in theme.js): rings and mosaics by lyrics, mosaics and mismatch lines and demand marks by task, contour and demand by genre, faces and grooves by energy, face rows and groove chips by person. The filter buttons are tagged too. Hovering or focusing a tagged mark dims non-matching marks in the same dimension across every chart. One delegated listener on the page; the innermost tagged mark decides. The tags do nothing on the story page.
-- If a filter mix leaves a chart unable to draw, its panel says so instead of breaking the page.
+## Dashboard page (src/dashboard.md, src/team-dashboard/) (Dec 1)
+- Replaced our own dashboard (src/components/dashboard.js, src/dashboard.css) with the group's version from ishikaghosh04/CPSC-482-Final-Project--Data-Viz, ported from Vite to Framework.
+- Same route (`./dashboard`), so the story's top-bar link and closing CTA still point at it.
+- Chart files in `src/team-dashboard/charts/` are copied unchanged. `main.js` lost the `import.meta.glob` (static imports now) and became `mount(root, rows)`; `load.js` became `parseRows(text)` and reads our cleaned `data/music.tsv` instead of the repo's `music.txt` (same rows, but ours has the quoting and encoding fixes).
+- The page sets `style: team-dashboard/style.css` in its front matter, so this page's CSS replaces the story stylesheet here only. That file keeps the group's layout and chart classes but uses the story's look: #121212 surface, Figtree/Inter, the story top bar, a flat colour-field hero like the chapter openers (intro blue, then the picked listener's PERSON_COLOR), white pill buttons, and the story's demand (EASY/HARD) and outcome colours. The per-listener purple-hue glow and drifting waves were dropped.
+- Three hard-coded colours in focusDrop.js / focusVinyl.js now use CSS variables (`--bad`, `--accent`, `--surface`) so they follow the theme.
+- The `lock` / `onGenre` / `onEnergy` dashboard-mode options in `src/components/*` and the linked-hover helpers in `theme.js` came from the old dashboard and are no longer used by any page.
 
-## Dashboard layout: many charts on one screen (Nov 29)
-- **Problem:** one row per question showed about two charts per screen, so comparing question 1 with question 4 meant scrolling the whole page.
-- **Measured first.** Rendered at a column width (~310px) with their side panels hidden, the charts are still 400–800px tall (the rings ~1,200px), so a plain 4-column grid doesn't fit them on one screen.
-- **Layout switch** above the charts (kept out of the sticky bar so the bar stays one line), remembered per browser:
-  - *4 per screen* (default): one column per question, colour-coded top rule, both charts stacked. The cards are as tall as the screen under the sticky bar, so a row of four (all the "A" charts, then all the "B" charts) fits on one screen. On a 1536×864 screen five charts draw at full size and the rest at 0.5–0.8.
-  - *All 8:* two rows of cards, so all eight fit on one screen as live miniatures (0.3–0.7 scale): good for shapes and patterns at a glance.
-  - *Detail:* the previous layout (one row per question, two charts side by side).
-  - Phones (under 720px) always get one full-size column and no switch.
-- **Overview cards** show the chart's own finding title at full size and a live miniature underneath, scaled to fit (`fitCard`). A chart much taller than wide is also tried at twice the width (its wide layout) and the better fit is kept. Within 5% of full size it draws at full size for crisp text. Controls, side/detail panels, the person row, the genre ranking and footnotes are hidden in miniatures: they repeat the filter bar or wait for Expand. A MutationObserver refits a card when a chart redraws itself.
-- **Pin to compare:** any chart (up to 3) moves into a Compare strip above the grid at full size, side by side; its slot shows a dashed "pinned in Compare" stub. Pinning a fourth replaces the oldest. Pins persist per browser and are not cleared by Reset (Reset is for filters).
-- **Expand:** opens the chart full size (up to 1100px) in a modal `<dialog>` with every control and note. Clicking a genre or an energy level inside it still filters the page (the dialog redraws on each render). Esc or the backdrop closes it, and focus returns to the Expand button.
-- Filters, linked hover and click-to-filter work the same in all three layouts, in Compare and in Expand.
+## Story structure: questions, then charts, then answers (Nov 30)
+- **Problem:** each chapter opened with its finding, the numbers were typed into the page (still 1,231 songs after the data grew to 1,281), and the story never said what we collected or what we asked.
+- **Order now:** intro → how we collected the data (the fields and the five 1–5 ratings) → the dataset (totals, top activities and genres, one row per listener) → the four research questions in full → for each question: an opener with the question and how we tested it, the two charts, then a written answer → a summary of all four answers → personal cards → caveats.
+- **No extra charts.** The eight team charts are the evidence. The answer screens are text only and name the charts they summarise, so the story can't be confused with the charts.
+- **Numbers are computed, not typed:** `src/components/discoveries.js` works them out from the shared rows and follows "Whose Wrapped?". It uses the same rules as the charts: Exercise left out of task comparisons, a gap claimed only when its 95% CI excludes zero, MIN_N, lyrics compared within each person (centred on their own average in the Everyone view), genres need n ≥ 10 and ≥ 2 people, and Manavpreet left out of thresholds.
+- **Data cache:** the Framework loader cache doesn't watch `music.tsv`. After editing the TSV, run `npm run clean` before previewing.
+- Framework's default 1440px body cap is removed so the colour fields reach the screen edges on wide monitors.
 
-## Dashboard refresh (Nov 30)
-- Widened the dashboard canvas to 1,920px with responsive gutters; new visitors start with full-size charts. Existing browser layout choices remain respected. The 4-per-screen and All 8 layouts remain available.
-- Added a music-themed intro with a CSS record, four research-question jump links, and selection-driven totals for records, listeners, average reported focus and average fit. Empty selections show a dash for means. These are descriptive summaries of the selected records, with no new data or causal inference.
-- Kept the eight chart implementations, credits, filtering exceptions, linked highlighting, Compare and expanded views. The guide explains that comparison charts may retain records outside a filtered total.
-- The story finale now fills its container: three cards followed by two wider cards on desktops, five columns on very wide screens, two columns on tablets, and one on phones.
-- No dataset values or analysis definitions were changed.
-- Validation: Observable production build; browser checks at desktop and phone sizes; listener filtering and summary updates; pin/unpin; expand/close; overview toggle; question navigation.
+## Motion pass (Nov 30)
+- **Goal:** more of the Wrapped feel without adding any graphics that could be mistaken for the eight charts.
+- **Screen entrances:** each text screen and colour field plays once when its top quarter is in view. Headlines rise word by word from behind a mask, then the rest follows in order (80 ms stagger). The answer headline lands with a slight overshoot. Picking a new person in "Whose Wrapped?" replays the entrance for the redrawn screens.
+- **Numbers:** the dataset totals count up from zero. The real value is in the markup and a timer restores it, so a paused tab never shows a wrong number.
+- **Decoration, not data:** two flat shapes drift behind the intro title; a strip of the most logged activities and genres scrolls along the bottom of the intro; each chapter opener and answer screen has its question number as a huge outlined numeral that slides up and drifts slowly. The closing cards deal in with alternating tilts.
+- **Easing** is the portfolio's `cubic-bezier(0.16, 1, 0.3, 1)`, plus `cubic-bezier(0.34, 1.56, 0.64, 1)` for the overshoot.
+- Code: `prepare()` and `countUp()` in `story.js` (word splitting, stagger order, counters, replay via a MutationObserver); the CSS sits under "motion" in `style.css`.
 
-## Coordinated dashboard selection
-- All original visualization modules and encodings remain unchanged. Shared controls operate through the existing per-chart filter contracts.
-- A common selection strip shows the selected record count and removable chips for every active filter, including chart-driven genre and energy selections. An empty-selection message explains how to recover.
-- Each full-size chart states its record count and explicitly identifies comparison dimensions retained outside the active selection. This prevents the global total from being mistaken for every chart's sample size.
-- Keyboard focus leaving a linked mark now clears or transfers highlighting, matching pointer behavior.
-
-## Final story accuracy check
-- The introduction reads the current record count from the loaded data instead of a stale literal. Chapter narration now describes the comparison being made without stale numeric summaries or causal claims. The original eight visualization components are unchanged.
+## Dashboard branch reconciliation (Dec 1)
+- Retained the current team dashboard in `src/team-dashboard/`, its coordinated filters, animations, chart credits and story links. Removed the superseded dashboard renderer and stylesheet instead of restoring a second implementation.
+- Preserved the responsive closing-card layout from the dashboard-refresh branch: three plus two cards at desktop sizes, five across on wide screens, two columns on tablets and one on phones.
+- The earlier dashboard-refresh commits remain in Git history; their summaries, comparison controls and layout modes describe that earlier implementation, not the replacement team dashboard.
+- Retained the updated story structure and computed findings from main. No dataset values or chart analysis definitions were changed during conflict resolution.

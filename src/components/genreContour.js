@@ -10,7 +10,7 @@
 // gradient became plain ink, and every genre gets a 95% CI and its top
 // contributor in the tooltip (genre is partly confounded with person).
 import * as d3 from "npm:d3";
-import {INK, MUTED, FAINT, GRID, SURFACE, ACCENT, CREDITS, PERSON_COLOR, figure, toggle, pills, hoverTip, stat, el, linkKey} from "./theme.js";
+import {INK, MUTED, FAINT, GRID, SURFACE, focusColor, CREDITS, PERSON_COLOR, figure, toggle, pills, hoverTip, stat, el, linkKey} from "./theme.js";
 
 const MIN_GENRE = 10;
 const ACTS = ["Studying", "Commuting", "Chores", "Relaxing or hobbies", "Exercising", "Socializing", "All"];
@@ -92,8 +92,8 @@ function contour(m, width, tip, onPick) {
   dots.append("circle").attr("cx", (d) => x(d.angle, radius(d.mean))).attr("cy", (d) => y(d.angle, radius(d.mean)))
     .attr("r", 14).attr("fill", "transparent");
   dots.append("circle").attr("cx", (d) => x(d.angle, radius(d.mean))).attr("cy", (d) => y(d.angle, radius(d.mean)))
-    .attr("r", (d) => (d === best ? 7 : 5)).attr("fill", (d) => (d === best ? ACCENT : INK))
-    .attr("stroke", SURFACE).attr("stroke-width", 2);
+    .attr("r", (d) => (d === best ? 7 : 5)).attr("fill", (d) => focusColor(d.mean))
+    .attr("stroke", (d) => (d === best ? INK : SURFACE)).attr("stroke-width", 2);
   const show = (event, d) => tip.show(event.currentTarget.lastChild, d.genre, [
     ["Average", `${f2(d.mean)} (95% CI ${f1(d.lo)}–${f1(d.hi)})`],
     ["Songs", String(d.n)],
