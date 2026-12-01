@@ -11,6 +11,7 @@ import { genreDemand } from "./charts/genreDemand.js";
 import { focusDrop } from "./charts/focusDrop.js";
 import { activityRings } from "./charts/activityRings.js";
 import { focusVinyl } from "./charts/focusVinyl.js";
+import { transitionChart } from "./motion.js";
 
 const detailCharts = [
   {
@@ -65,13 +66,6 @@ const fresh = () => ({
 });
 
 let state = fresh();
-
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const motion = {
-  duration: 320,
-  easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-};
-const dotSelector = "circle[data-motion-key]";
 
 function filtered(skip = []) {
   const filters = Object.entries(state).filter(
@@ -133,66 +127,7 @@ byId("reset").addEventListener("click", () => {
 });
 
 function replaceChart(id, next) {
-  const container = byId(id);
-  const previous = container.firstElementChild;
-
-  if (!previous || reduceMotion.matches) {
-    container.replaceChildren(next);
-    return;
-  }
-
-  // Capture the visible positions, including any transition in progress.
-  const positions = new Map(
-    [...previous.querySelectorAll(dotSelector)].map((dot) => {
-      const rect = dot.getBoundingClientRect();
-      return [
-        dot.dataset.motionKey,
-        { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 },
-      ];
-    }),
-  );
-
-  container.replaceChildren(next);
-
-  const dots = next.querySelectorAll(dotSelector);
-
-  for (const dot of dots) {
-    const start = positions.get(dot.dataset.motionKey);
-    const matrix = dot.getScreenCTM();
-
-    if (!start || !matrix) {
-      dot.animate([{ opacity: 0 }, { opacity: 1 }], motion);
-      continue;
-    }
-
-    const localStart = new DOMPoint(start.x, start.y)
-      .matrixTransform(matrix.inverse());
-    const dx = localStart.x - dot.cx.baseVal.value;
-    const dy = localStart.y - dot.cy.baseVal.value;
-
-    if (Math.hypot(dx, dy) < 0.5) continue;
-
-    dot.animate(
-      [
-        { transform: `translate(${dx}px, ${dy}px)` },
-        { transform: "translate(0, 0)" },
-      ],
-      motion,
-    );
-  }
-
-  const fadeTargets = dots.length
-    ? next.querySelectorAll(".contour-edge, .contour-ring, .series-line")
-    : [next];
-
-  for (const target of fadeTargets) {
-    const opacity = Number(getComputedStyle(target).opacity);
-
-    target.animate(
-      [{ opacity: opacity * 0.35 }, { opacity }],
-      { duration: 240, easing: "ease-out" },
-    );
-  }
+  transitionChart(byId(id), next);
 }
 
 function render() {

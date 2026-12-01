@@ -113,15 +113,22 @@ export function activityRings(rows, state, toggle) {
           width:46px;
           height:46px;
           border-radius:50%;
-          background:conic-gradient(${color} ${(mean ?? 0) * 100}%, var(--line) 0);
+          --pct:${(mean ?? 0) * 100}%;
+          background:conic-gradient(${color} var(--pct), var(--line) 0);
         `;
+        ring.dataset.motionKey = `${activity}:${lyrics}:ring`;
         const centre = element("strong", formatted);
+        centre.dataset.motionKey = `${activity}:${lyrics}:value`;
+        centre.dataset.motionText = "";
         centre.style.cssText = `
           display:grid;place-items:center;width:36px;height:36px;
           border-radius:50%;background:var(--panel);font-size:.72rem;
         `;
         ring.append(centre);
-        tile.append(ring, element("small", name), element("small", `n = ${values.length}`));
+        const countText = element("small", `n = ${values.length}`);
+        countText.dataset.motionKey = `${activity}:${lyrics}:n`;
+        countText.dataset.motionText = "";
+        tile.append(ring, element("small", name), countText);
         rings.append(tile);
       }
 

@@ -56,8 +56,9 @@ function drawGroove(record, sessions, energy, familiarityGroup, state, toggle) {
 
   let offset = 0;
   for (const [index, share] of shares.entries()) {
+    // Zero-length segments are kept (they draw nothing) so they can sweep
+    // to and from zero when filters change.
     const length = share * 100;
-    if (!length) continue;
 
     groove.append(svg("circle", {
       r: radius,
@@ -68,6 +69,7 @@ function drawGroove(record, sessions, energy, familiarityGroup, state, toggle) {
       "stroke-dasharray": `${length} ${100 - length}`,
       "stroke-dashoffset": -offset,
       transform: "rotate(-90)",
+      "data-motion-key": `${familiarityGroup}:${energy}:${index}`,
     }));
 
     offset += length;

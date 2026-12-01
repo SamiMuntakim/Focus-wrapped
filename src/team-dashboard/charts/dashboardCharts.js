@@ -80,6 +80,7 @@ export function contour(rows, genres, state, toggle) {
       svg(root, "polygon", {
         points: groups.map(({ position: [x, y] }) => `${x * scale},${y * scale}`).join(" "),
         class: scale === 1 ? "contour-edge" : "contour-ring",
+        "data-motion-key": `ring-${scale}`,
       });
     }
   } else if (groups.length > 1) {
@@ -88,7 +89,7 @@ export function contour(rows, genres, state, toggle) {
       if (!group.position || !next.position) return;
       const [x1, y1] = group.position;
       const [x2, y2] = next.position;
-      svg(root, "line", { x1, y1, x2, y2, class: "contour-ring" });
+      svg(root, "line", { x1, y1, x2, y2, class: "contour-ring", "data-motion-key": `edge-${i}` });
     });
   }
 
@@ -241,12 +242,15 @@ export function moodJourney(rows, state, toggle) {
     tile.classList.add("mood-tile");
     const icon = element("span", "mood-emoji", moodEmoji[mood] ?? "🎵");
     icon.setAttribute("aria-hidden", "true");
-    tile.append(
-      element("small", "", caption),
-      icon,
-      element("strong", "", `${share}%`),
-      element("span", "", mood),
-    );
+    icon.dataset.motionKey = `${key}:emoji`;
+    icon.dataset.motionText = "";
+    const shareText = element("strong", "", `${share}%`);
+    shareText.dataset.motionKey = `${key}:share`;
+    shareText.dataset.motionText = "";
+    const moodText = element("span", "", mood);
+    moodText.dataset.motionKey = `${key}:mood`;
+    moodText.dataset.motionText = "";
+    tile.append(element("small", "", caption), icon, shareText, moodText);
     wrapper.append(tile);
   }
 
@@ -280,14 +284,19 @@ export function mosaic(rows, state, toggle) {
       const tile = button(`${name} · Focus required ${need} · ${details} · n = ${scores.length}`,
         state.need === need && state.lyrics === lyrics, () => toggle({ need, lyrics }));
       tile.classList.add("mosaic-tile");
-      tile.append(element("small", "", `${name} · n = ${scores.length}`));
+      const countText = element("small", "", `${name} · n = ${scores.length}`);
+      countText.dataset.motionKey = `${need}:${lyrics}:n`;
+      countText.dataset.motionText = "";
+      tile.append(countText);
 
       if (scores.length) {
         const grid = element("span", "waffle");
         const split1 = Math.round(shares[0] * 100);
         const split2 = Math.round((shares[0] + shares[1]) * 100);
         for (let i = 0; i < 100; i++) {
-          grid.append(element("i", classes[i < split1 ? 0 : i < split2 ? 1 : 2]));
+          const cell = element("i", classes[i < split1 ? 0 : i < split2 ? 1 : 2]);
+          cell.dataset.motionKey = `${need}:${lyrics}:${i}`;
+          grid.append(cell);
         }
         grid.setAttribute("aria-hidden", "true");
         tile.append(grid);

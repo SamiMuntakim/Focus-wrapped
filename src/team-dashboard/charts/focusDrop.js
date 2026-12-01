@@ -75,12 +75,21 @@ export function focusDrop(rows, state, toggle) {
     tile.append(element("small", `Energy ${energy}`));
 
     if (score !== null) {
-      tile.append(makeFace(score), element("strong", `${score}/5`));
+      const face = makeFace(score);
+      face.dataset.motionKey = `face-${energy}`;
+      face.dataset.motionText = "";
+      const scoreText = element("strong", `${score}/5`);
+      scoreText.dataset.motionKey = `score-${energy}`;
+      scoreText.dataset.motionText = "";
+      tile.append(face, scoreText);
     } else {
       tile.append(element("span", "—"));
     }
 
-    tile.append(element("small", `n = ${sessions.length}`));
+    const countText = element("small", `n = ${sessions.length}`);
+    countText.dataset.motionKey = `n-${energy}`;
+    countText.dataset.motionText = "";
+    tile.append(countText);
     tile.addEventListener("click", () => toggle({ energy }));
 
     if (hasDrop && (group === lastAboveCutoff || group === firstAtOrBelowCutoff)) {

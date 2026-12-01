@@ -141,6 +141,7 @@ export function genreDemand(rows, state, toggle) {
         x1: x(low.score), y1: y - 4,
         x2: x(high.score), y2: y + 4,
         stroke: "var(--muted)", opacity: 0.65,
+        "data-motion-key": `${genre}:link`,
       });
     }
 

@@ -35,7 +35,7 @@ Running log of design and implementation decisions, for the final report.
 - **Task type:** Easy `#8a8f98` grey (recessive), Hard `#f2f2f2` near-white. When a person is selected, Hard takes that person's colour, which is how "Whose Wrapped?" re-colours the story.
 - **Closing cards** pick white or ink text per card, whichever has more contrast.
 - **Type:** Figtree 800/900 for display (a free geometric face close to the portfolio's intended Circular), Inter for body and charts (what the portfolio actually renders).
-- **Motion:** see "Motion pass" below (Nov 30). Charts never animate; everything is off under `prefers-reduced-motion`.
+- **Motion:** see "Motion pass" below (Nov 30). Story charts never animate. Dashboard charts animate on filter changes only (Dec 1, `src/team-dashboard/motion.js`): marks matched by `data-motion-key` tween from old to new values (dots glide, radar morphs, vinyl segments and rings sweep, numbers count, changed cells flip), and the energy-match Plot redraws. Everything is off under `prefers-reduced-motion`.
 
 ## Q2 chart 1 (Sami) (updated Dec 1)
 - One chart, `energyMatch(rows, {width})` in `src/components/energyMatch.js`, used in both places: the story's Q2 chart 1 slot (via `energyMismatch.js`, which applies "Whose Wrapped?" and adds the credit line) and the dashboard's "Focus by energy match" panel (fed the fully filtered rows).
