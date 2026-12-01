@@ -8,14 +8,14 @@ import * as Plot from "npm:@observablehq/plot";
 import * as d3 from "npm:d3";
 
 const STORY = {
-  hard: "#f2a7ff", easy: "#8e8a9c", ink: "#ece9f5", muted: "#9d98ad",
-  grid: "rgba(255,255,255,0.07)", lost: "rgba(242,167,255,0.18)",
-  lower: "#4a4558", matched: "#7a7489", higher: "#f2a7ff"
+  hard: "#ff8fc7", easy: "#ffb000", ink: "#ece9f5", muted: "#9d98ad",
+  grid: "rgba(255,255,255,0.07)", lost: "rgba(255,143,199,0.18)",
+  lower: "#3a3a3a", matched: "#5e5e5e", higher: "#9a9a9a"
 };
 
 // The dashboard defines a shared colour legend as CSS variables (task demand:
 // --high / --low; energy split: --split-*). Use it when present; the story
-// doesn't define these, so it keeps the original colours above.
+// doesn't define these, so it uses the same values hard-coded above.
 function palette() {
   const css = getComputedStyle(document.documentElement);
   const v = (name, fallback) => css.getPropertyValue(name).trim() || fallback;

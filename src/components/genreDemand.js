@@ -13,7 +13,7 @@
 // songs are hidden and under 10 songs are hollow, per-song means get 95% CIs,
 // and the headline skips Manavpreet's rows (they look templated).
 import * as d3 from "npm:d3";
-import {INK, MUTED, FAINT, GRID, SURFACE, EASY, HARD, MIN_N, PERSON_COLOR, CREDITS, figure, toggle, pills, hoverTip, stat, el, linkKey} from "./theme.js";
+import {INK, MUTED, FAINT, GRID, SURFACE, EASY, HARD, focusColor, MIN_N, PERSON_COLOR, CREDITS, figure, toggle, pills, hoverTip, stat, el, linkKey} from "./theme.js";
 
 const MIN_GENRE = 10;
 const ACTS = ["All", "Studying", "Commuting", "Chores", "Relaxing or hobbies", "Socializing", "Exercising"];
@@ -21,7 +21,8 @@ const actName = (a) => (a === "All" ? "All activities" : a === "Relaxing or hobb
 const WEIGHTS = ["Each song equal", "Each listener equal"];
 const ORDERS = ["Hard-task focus", "Easy-task focus", "A–Z"];
 // Rating mix ramp, 1 (dark) → 5 (light) on the #121212 surface.
-const RAMP = ["#3a3a3a", "#5a5d63", "#8a8f98", "#c2c5ca", "#f2f2f2"];
+// Ratings 1–5 on the dashboard's focus scale (coral → grey → cobalt).
+const RAMP = [1, 2, 3, 4, 5].map(focusColor);
 const f1 = (v) => v.toFixed(1), f2 = (v) => v.toFixed(2);
 
 let activity = "All", weight = WEIGHTS[0], order = ORDERS[0], picked = null; // survive re-renders
@@ -74,7 +75,7 @@ function headline(allRows, person, act) {
 
 function chart(m, {person, width, tip, onPick}) {
   const narrow = width < 560;
-  const hardColor = person === "Everyone" ? HARD : PERSON_COLOR[person];
+  const hardColor = HARD;
   const labelW = narrow ? 92 : 132, countW = narrow ? 0 : 150, padR = narrow ? 16 : 24;
   const rowH = 48, top = 44, rows = m.stats;
   const H = top + rows.length * rowH + 36;
@@ -178,7 +179,7 @@ function mix(m, person, tip) {
       const seg = el("span", "gd-seg", n / d.n >= 0.07 ? String(n) : "");
       seg.style.flex = String(n);
       seg.style.background = RAMP[i];
-      seg.style.color = i >= 3 ? SURFACE : INK;
+      seg.style.color = i <= 1 ? SURFACE : INK;
       seg.tabIndex = 0;
       const pct = `${Math.round((100 * n) / d.n)}%`;
       seg.setAttribute("aria-label", `${label} tasks, rating ${i + 1}: ${n} of ${d.n} songs (${pct})`);

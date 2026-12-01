@@ -103,6 +103,21 @@ root.innerHTML = `
         </section>
       </div>
     </div>
+  </section>
+
+  <section class="story-cta" aria-labelledby="story-cta-heading">
+    <div class="story-cta-text">
+      <p class="story-cta-kicker">Seen the numbers?</p>
+      <h2 id="story-cta-heading">Now hear the story behind them.</h2>
+      <p>Four questions, five listeners, ${rows.length.toLocaleString("en-US")} songs. Scroll through what we found, Wrapped-style.</p>
+      <ul class="story-cta-questions" aria-label="Questions in the story">
+        <li style="--q: var(--f-q1)">Do lyrics hurt focus?</li>
+        <li style="--q: var(--f-q2)">Do we play the energy we want?</li>
+        <li style="--q: var(--f-q3)">Which genres help us focus?</li>
+        <li style="--q: var(--f-q4)">When does energy start to distract?</li>
+      </ul>
+    </div>
+    <a class="story-cta-button" href="./">Play the story <span aria-hidden="true">→</span></a>
   </section>`;
 
 // Show the markup first so charts can measure their panel width.

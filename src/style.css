@@ -303,7 +303,7 @@ button.tile-btn, .lm-mosaic, .ff-face, .gc-rank button, .fg-key button, .fg-chip
 .gc-rank button[aria-pressed="true"] { border-color: var(--ink); }
 .gc-rank .v { font-variant-numeric: tabular-nums; color: var(--muted); }
 .gc-rank .v b { color: var(--ink); }
-.gc-rank .top .g::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #ffb000; margin-right: 6px; }
+.gc-rank .top .g::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #ffffff; margin-right: 6px; }
 .gc-rank .thin button { color: var(--faint); cursor: default; }
 .gc-songs { list-style: none; padding: 0; margin: 6px 0 0; font-size: 13px; max-height: 220px; overflow: auto; }
 .gc-detail { margin-top: 12px; }
