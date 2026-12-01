@@ -83,7 +83,7 @@ export function activityRings(dashRows, dash, toggle) {
         wrap.appendChild(msg);
       }
     }
-    const PER_ROW = Math.max(2, Math.min(9, Math.floor(width / 140))), R = 64, PITCH = 292, TOP = 78;
+    const PER_ROW = Math.max(2, Math.min(9, Math.floor(width / 140))), R = 64, PITCH = 308, TOP = 78;
     const perRow = Math.min(PER_ROW, info.length), colW = Math.min(190, width / PER_ROW);
     const nRows = Math.ceil(info.length / PER_ROW), W = colW * perRow, H = nRows * PITCH + 8;
     const gaps = info.map(a => (a.g[0].stat != null && a.g[1].stat != null) ? a.g[0].stat - a.g[1].stat : null);
@@ -141,9 +141,10 @@ export function activityRings(dashRows, dash, toggle) {
         r.append("text").attr("x", -6).attr("text-anchor", "end").attr("font-size", 14).attr("font-weight", 800).attr("fill", color).text(s.stat == null ? "–" : O.fmt(s.stat));
         r.append("text").attr("x", 2).attr("font-size", 12).attr("fill", T.ink2).text(grp === "With lyrics" ? "with lyrics" : "no lyrics");
       });
-      text(g, R + 128, 11, 400, "#8a8f98", `${a.g[0].n} with · ${a.g[1].n} without lyrics`);
-      text(g, R + 146, 12, 700, verdict[1], verdict[0]);
-      if (a.g.some(q => q.n < 10)) text(g, R + 162, 11, 400, "#8a8f98", "small sample");
+      text(g, R + 128, 11, 400, "#8a8f98", `${a.g[0].n} with lyrics`);
+      text(g, R + 142, 11, 400, "#8a8f98", `${a.g[1].n} without lyrics`);
+      text(g, R + 162, 12, 700, verdict[1], verdict[0]);
+      if (a.g.some(q => q.n < 10)) text(g, R + 178, 11, 400, "#8a8f98", "small sample");
 
       // hover: spotlight one activity
       g.on("pointerenter", () => cols.forEach(c => c.style("opacity", c === g ? 1 : 0.28)))
@@ -156,6 +157,12 @@ export function activityRings(dashRows, dash, toggle) {
     note.style.cssText = `margin:6px 0 0;color:${T.ink2};font-size:0.75rem;line-height:1.5`;
     note.textContent = O.ring;
     wrap.appendChild(note);
+    if (opts.outcome && opts.outcome !== "focus") {
+      const tend = document.createElement("p");
+      tend.style.cssText = `margin:2px 0 0;color:${T.ink2};font-size:0.68rem;line-height:1.5`;
+      tend.textContent = "Task completion and felt difficulty usually move in opposite directions: a longer completion ring tends to go with a shorter difficulty ring. It's a tendency, not an exact match.";
+      wrap.appendChild(tend);
+    }
     return wrap;
   }
 
