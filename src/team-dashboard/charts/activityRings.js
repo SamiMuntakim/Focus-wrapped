@@ -2,7 +2,7 @@ import * as d3 from "npm:d3";
 let savedOutcome = "focus";
 export function activityRings(dashRows, dash, toggle) {
   const musicData = dashRows.map(r => ({ "Participant ID": r.person, "Activity": r.activity, "Lyrics present": r.lyrics, "Focus required": r.need, "Perceived effect on focus": r.focus, "Task_Completion_Status": r.completion, "Task_Difficulty_Experienced": r.difficulty }));
-  const T = { bg: "#111111", ink: "#f2f2f2", ink2: "#a8a8a8", track: "#262626", lyrics: "#9333ea", plain: "#059669", worse: "#eb6263" };
+  const T = { bg: "#111111", ink: "#f2f2f2", ink2: "#a8a8a8", track: "#262626", lyrics: "#e76624", plain: "#338ced", worse: "#eb6263" };
   const FONT = "Inter, system-ui, sans-serif";
 
   const DONE = ["Unable to continue the planned task", "Not completed", "Stopped midway",
@@ -49,7 +49,7 @@ export function activityRings(dashRows, dash, toggle) {
   }
 
   const GROUPS = ["With lyrics", "No lyrics"];
-  const SHOW = ["Studying", "Exercising", "Chores", "Socializing", "Commuting", "Relaxing or hobbies", "Sleeping"];   // “Other” and “Listening to music” are left out
+  const SHOW = ["Studying", "Exercising", "Chores", "Socializing", "Commuting", "Relaxing or hobbies", "Sleeping", "Listening to music", "Other"];
 
   function model(rows, { outcome = "focus", pid = "All" } = {}) {
     const O = OUTCOMES[outcome];
@@ -83,7 +83,7 @@ export function activityRings(dashRows, dash, toggle) {
         wrap.appendChild(msg);
       }
     }
-    const PER_ROW = Math.max(2, Math.min(7, Math.floor(width / 150))), R = 64, PITCH = 292, TOP = 78;
+    const PER_ROW = Math.max(2, Math.min(9, Math.floor(width / 140))), R = 64, PITCH = 292, TOP = 78;
     const perRow = Math.min(PER_ROW, info.length), colW = Math.min(190, width / PER_ROW);
     const nRows = Math.ceil(info.length / PER_ROW), W = colW * perRow, H = nRows * PITCH + 8;
     const gaps = info.map(a => (a.g[0].stat != null && a.g[1].stat != null) ? a.g[0].stat - a.g[1].stat : null);
@@ -238,12 +238,11 @@ export function activityRings(dashRows, dash, toggle) {
   const key = document.createElement("div"); key.style.cssText = `font-size:0.75rem;color:${T.ink2};margin-bottom:6px`;
   key.innerHTML = `<span style="color:${T.lyrics}">●</span> With lyrics &nbsp;&nbsp; <span style="color:${T.plain}">●</span> No lyrics`;
   const box = document.createElement("div");
-  root.append(bar, h, howEl, key, box);
+  root.append(bar, howEl, key, box);
 
   function render() {
     savedOutcome = state.outcome; const o = { outcome: state.outcome, pid: state.pid };
     const i = insight(musicData, o);
-    h.textContent = state.outcome === "focus" ? i.title : ""; h.style.display = state.outcome === "focus" ? "block" : "none";
     howEl.textContent = i.how;
     box.replaceChildren(chart(musicData, o, (document.getElementById("activity-rings")?.clientWidth || 520) - 44));
   }
