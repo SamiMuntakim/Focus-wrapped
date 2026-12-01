@@ -12,8 +12,10 @@
 // motion is the chapter reveal), the uppercase label text went, small grooves
 // are greyed, and the outcome colours were re-stepped to pass the validator.
 import * as d3 from "npm:d3";
-import {INK, MUTED, FAINT, GRID, SURFACE, ACCENT, CREDITS, MIN_N, PEOPLE, PERSON_COLOR, OUTCOME_NAME, OUTCOME_COLOR, bucket,
+import {INK, MUTED, FAINT, GRID, SURFACE, ACCENT, CREDITS, PEOPLE, PERSON_COLOR, OUTCOME_NAME, OUTCOME_COLOR, bucket,
   figure, pills, hoverTip, el, list, choosePerson, linkKey} from "./theme.js";
+
+const MIN_N = 3;
 
 const FAMILIAR = ["Very familiar", "Extremely familiar"];
 const LESS = ["First time listening", "Heard once or twice", "Slightly familiar", "Somewhat familiar"];
