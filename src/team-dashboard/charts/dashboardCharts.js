@@ -284,7 +284,7 @@ export function mosaic(rows, state, toggle, mosaicView = { highlight: null }) {
   function comparison(withLyrics, withoutLyrics) {
     const card = element("div", "mosaic-comparison");
     if (withLyrics.n < 5 || withoutLyrics.n < 5) {
-      card.textContent = "—";
+      card.textContent = "Insufficient data";
       card.title = "Comparison requires at least five rated songs in each lyrics group.";
       card.setAttribute("aria-label", card.title);
       return card;
@@ -376,7 +376,17 @@ export function mosaic(rows, state, toggle, mosaicView = { highlight: null }) {
     });
     legend.append(item);
   });
-  wrapper.append(strip, legend);
+
+const footer = element("div", "mosaic-footer");
+
+const hint = element(
+  "small",
+  "mosaic-interaction-hint",
+  "Click a mosaic to filter the dashboard · Click a legend item to highlight an outcome · Click again to clear"
+);
+
+footer.append(legend, hint);
+wrapper.append(strip, footer);
   syncHighlight();
   return wrapper;
 }

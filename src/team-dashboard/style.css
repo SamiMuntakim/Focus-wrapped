@@ -827,3 +827,23 @@ h1 { letter-spacing: -0.04em; }
 #mosaic .mosaic-comparison .mosaic-comparison-main {
   color: var(--bad);
 }
+#mosaic .mosaic-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 7px;
+}
+
+#mosaic .mosaic-footer .legend {
+  margin-top: 0;
+}
+
+#mosaic .mosaic-interaction-hint {
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-align: right;
+  margin-left: auto;
+  line-height: 1.4;
+}
