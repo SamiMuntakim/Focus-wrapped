@@ -2,7 +2,7 @@ import * as d3 from "npm:d3";
 let savedOutcome = "focus";
 export function activityRings(dashRows, dash, toggle) {
   const musicData = dashRows.map(r => ({ "Participant ID": r.person, "Activity": r.activity, "Lyrics present": r.lyrics, "Focus required": r.need, "Perceived effect on focus": r.focus, "Task_Completion_Status": r.completion, "Task_Difficulty_Experienced": r.difficulty }));
-  const T = { bg: "#111111", ink: "#f2f2f2", ink2: "#a8a8a8", track: "#262626", lyrics: "#e76624", plain: "#338ced", worse: "#eb6263" };
+  const T = { bg: "#111111", ink: "#f2f2f2", ink2: "#a8a8a8", track: "#262626", lyrics: "#9333ea", plain: "#059669", worse: "#eb6263" };
   const FONT = "Inter, system-ui, sans-serif";
 
   const DONE = ["Unable to continue the planned task", "Not completed", "Stopped midway",
