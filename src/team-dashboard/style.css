@@ -780,3 +780,11 @@ h1 { letter-spacing: -0.04em; }
   .story-cta-button, .story-cta-button span { transition: none; }
   .story-cta-button:hover, .story-cta-button:hover span { transform: none; }
 }
+
+/* Keep the filter bar (Listener / Activity / Genre / Lyrics / Reset) visible while scrolling. */
+.filters {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface);
+}
