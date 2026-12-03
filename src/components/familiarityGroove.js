@@ -8,9 +8,8 @@
 // House-rule changes: rows come from the shared loader, and his listener tabs
 // now drive the global "Whose Wrapped?" selector. His Activity dropdown was
 // dropped (Focus required already splits by task); "Hard (4–5)" leaves out
-// Exercise (team decision). The tonearm no longer animates (the dashboard's only
-// motion is the chapter reveal), the uppercase label text went, small grooves
-// are greyed, and the outcome colours were re-stepped to pass the validator.
+// Exercise (team decision). The tonearm animates between tipping points.
+// Small grooves are greyed, and the outcome colours follow the shared palette.
 import * as d3 from "npm:d3";
 import {INK, MUTED, FAINT, GRID, SURFACE, ACCENT, CREDITS, PEOPLE, PERSON_COLOR, OUTCOME_NAME, OUTCOME_COLOR, bucket,
   figure, pills, hoverTip, el, list, choosePerson, linkKey} from "./theme.js";
@@ -114,7 +113,45 @@ function armAngle(k) {
   return (Math.atan2(dy, dx) - Math.acos(Math.max(-1, Math.min(1, (D * D + ARM * ARM - r * r) / (2 * D * ARM))))) * 180 / Math.PI;
 }
 
-function deck(s, j, person, tip, onPick) {
+const storyArms = [];
+
+function animateStoryArm(arm, j, threshold) {
+  const target = armAngle(threshold);
+  const previous = storyArms[j];
+
+  if (previous) previous.arm.interrupt("fg-tonearm");
+
+  const start = previous?.angle ?? 90;
+  const current = { arm, angle: start };
+  storyArms[j] = current;
+
+  const rotation = (angle) => `rotate(${angle} ${px} ${py})`;
+
+  const reduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (reduced || Math.abs(start - target) < 0.01) {
+    current.angle = target;
+    arm.attr("transform", rotation(target));
+    return;
+  }
+
+  arm.attr("transform", rotation(start))
+    .transition("fg-tonearm")
+    .duration(850)
+    .ease(d3.easeCubicInOut)
+    .attrTween("transform", () => {
+      const interpolate = d3.interpolateNumber(start, target);
+
+      return (t) => {
+        current.angle = interpolate(t);
+        return rotation(current.angle);
+      };
+    });
+}
+
+function deck(s, j, person, tip, onPick, animate) {
   const card = el("article", "fg-deck");
   card.append(el("p", "fg-deck-title", DECKS[j]), el("p", "fg-deck-sub", `${DECK_SUB[j]} · ${s.n} songs`));
   const svg = d3.create("svg").attr("viewBox", "0 0 365 334").attr("role", "group")
@@ -162,6 +199,7 @@ function deck(s, j, person, tip, onPick) {
   arm.append("circle").attr("cx", px + ARM).attr("cy", py).attr("r", 4.5).attr("fill", s.threshold ? ACCENT : "#777").attr("stroke", SURFACE).attr("stroke-width", 1.5);
   svg.append("circle").attr("cx", px).attr("cy", py).attr("r", 5).attr("fill", "#aaa");
   card.append(svg.node());
+  if (animate) animateStoryArm(arm, j, s.threshold);
 
   const read = el("div", "fg-read");
   read.append(el("strong", "", s.threshold ? `Tipping point: energy ${s.threshold}` : !s.n ? "No songs" : !s.pairs ? "Too few songs" : "No tipping point"), document.createTextNode(explain(s)));
@@ -241,7 +279,7 @@ export function familiarityGroove(allRows, {person = "Everyone", width = 760, lo
     const plot = el("div", "fg");
     const tip = hoverTip(plot);
     const decks = el("div", "fg-decks");
-    decks.append(...ss.map((s, j) => deck(s, j, person, tip, (k) => { energy = k; if (onEnergy) onEnergy(k); else render(); })));
+    decks.append(...ss.map((s, j) => deck(s, j, person, tip, (k) => { energy = k; if (onEnergy) onEnergy(k); else render(); }, !lock)));
     plot.prepend(chips(m, person), decks);
     plot.append(detail(ss, person));
     wrap.replaceChildren(figure({
