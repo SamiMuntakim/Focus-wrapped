@@ -492,3 +492,28 @@ h2.big { font: 900 clamp(34px, 5vw, 64px)/1 var(--display); letter-spacing: -0.0
 }
 .cta:hover { background: var(--f-q3); }
 @media (max-width: 640px) { .toplink { display: none; } }
+
+/* Let the story's finale use the same generous canvas as the dashboard. */
+section.closing > .inner { max-width: 1680px; }
+section.closing { padding-inline: clamp(16px, 3vw, 64px); }
+section.closing .cards:not(.single) { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
+section.closing .cards:not(.single) .pcard { grid-column: span 2; border-radius: 12px; min-width: 0; padding: 30px; min-height: 320px; }
+section.closing .cards:not(.single) .pcard:nth-last-child(-n+2) { grid-column: span 3; }
+section.closing .pcard .who { font-size: clamp(32px, 3vw, 52px); overflow-wrap: anywhere; }
+section.closing .pcard dl { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+section.closing .pcard dd { overflow-wrap: anywhere; }
+@media (min-width: 1700px) {
+  section.closing .cards:not(.single) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  section.closing .cards:not(.single) .pcard, section.closing .cards:not(.single) .pcard:nth-last-child(-n+2) { grid-column: auto; padding: 24px; }
+  section.closing .pcard .who { font-size: 36px; }
+}
+@media (max-width: 900px) {
+  section.closing .cards:not(.single) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  section.closing .cards:not(.single) .pcard, section.closing .cards:not(.single) .pcard:nth-last-child(-n+2) { grid-column: auto; }
+  section.closing .cards:not(.single) .pcard:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  section.closing .cards:not(.single) { grid-template-columns: minmax(0, 1fr); }
+  section.closing .cards:not(.single) .pcard { min-height: 300px; padding: 24px; }
+}
+

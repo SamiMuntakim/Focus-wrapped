@@ -94,3 +94,9 @@ All eight slots are filled. `src/components/charts.js` is the registry; an empti
 - **Decoration, not data:** two flat shapes drift behind the intro title; a strip of the most logged activities and genres scrolls along the bottom of the intro; each chapter opener and answer screen has its question number as a huge outlined numeral that slides up and drifts slowly. The closing cards deal in with alternating tilts.
 - **Easing** is the portfolio's `cubic-bezier(0.16, 1, 0.3, 1)`, plus `cubic-bezier(0.34, 1.56, 0.64, 1)` for the overshoot.
 - Code: `prepare()` and `countUp()` in `story.js` (word splitting, stagger order, counters, replay via a MutationObserver); the CSS sits under "motion" in `style.css`.
+
+## Dashboard branch reconciliation (Dec 1)
+- Retained the current team dashboard in `src/team-dashboard/`, its coordinated filters, animations, chart credits and story links. Removed the superseded dashboard renderer and stylesheet instead of restoring a second implementation.
+- Preserved the responsive closing-card layout from the dashboard-refresh branch: three plus two cards at desktop sizes, five across on wide screens, two columns on tablets and one on phones.
+- The earlier dashboard-refresh commits remain in Git history; their summaries, comparison controls and layout modes describe that earlier implementation, not the replacement team dashboard.
+- Retained the updated story structure and computed findings from main. No dataset values or chart analysis definitions were changed during conflict resolution.
